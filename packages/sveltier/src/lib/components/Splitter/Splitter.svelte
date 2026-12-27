@@ -1,5 +1,6 @@
 <script lang="ts">
 	// The line between two panes, which resizes one of them. See SplitterProps.
+	import { untrack } from 'svelte';
 	import type { KeyboardEventHandler, PointerEventHandler } from 'svelte/elements';
 	import { checkValue, DEV } from '#dev';
 	import { useDefaults } from '../../core/defaults/context.js';
@@ -110,6 +111,13 @@
 			own?.(event);
 			if (drag?.pointer === event.pointerId) end();
 		};
+
+	// So does becoming disabled, which lets go of the pointer as well.
+	$effect(() => {
+		if (!p.disabled || !drag) return;
+		if (ref?.hasPointerCapture(drag.pointer)) ref.releasePointerCapture(drag.pointer);
+		untrack(end);
+	});
 
 	const keyed: KeyboardEventHandler<HTMLDivElement> = (event) => {
 		onkeydown?.(event);
