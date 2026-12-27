@@ -1,7 +1,24 @@
 # Contributing to Sveltier
 
 Thanks for helping. This guide covers the setup, what a change includes, and how it is checked
-and released.
+and released. Everyone taking part follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+## Your first contribution
+
+- **Pick something small.** Issues labelled
+  [good first issue](https://github.com/sveltier/sveltier/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+  name the files to change and how to check the result. The ones labelled
+  [help wanted](https://github.com/sveltier/sveltier/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+  are larger. Comment on the issue before you start, so two people do not do the same work.
+- **A typo or a docs fix needs no issue.** Open the pull request.
+- **A new component or prop starts as an issue.** The API is agreed there first, because a name
+  that is released stays until the next major version.
+- **Not code?** Reading a component with a screen reader, or telling us
+  [what your agent got wrong](https://github.com/sveltier/sveltier/discussions/71), helps as much.
+
+The short path: fork the repository, follow [Setup](#setup), make the change, run the
+[checks](#checks) that cover what you touched, add a changeset when the package changed, and open
+the pull request. Someone answers within a few days, usually sooner.
 
 ## Setup
 

@@ -182,8 +182,10 @@ development, until the next major version. Upgrade notes are in the
 
 Tried it? [Tell us what worked and what got in your way](https://github.com/sveltier/sveltier/discussions/71), or
 [show what you built](https://github.com/sveltier/sveltier/discussions/72). Issues and pull requests
-are welcome too: [CONTRIBUTING.md](./CONTRIBUTING.md) covers the setup, the checks and the
-conventions a change follows.
+are welcome too: start with a
+[good first issue](https://github.com/sveltier/sveltier/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22),
+and [CONTRIBUTING.md](./CONTRIBUTING.md) covers the setup, the checks and the conventions a change
+follows.
 
 ## License
 
