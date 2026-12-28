@@ -201,6 +201,29 @@ describe('Splitter', () => {
 		expect(onchange).toHaveBeenCalledExactlyOnceWith(240);
 	});
 
+	it('ends a drag when it becomes disabled, and lets go of the pointer', async () => {
+		const onchange = vi.fn();
+		const screen = await render(SplitterHarness, { value: 200, onchange });
+		const start = line().getBoundingClientRect().left;
+		// The browser holds no pointer made by a test, so the line only says that it does.
+		vi.spyOn(line(), 'hasPointerCapture').mockReturnValue(true);
+		const release = vi.spyOn(line(), 'releasePointerCapture').mockReturnValue();
+		line().dispatchEvent(pointer('pointerdown', { x: start }));
+		line().dispatchEvent(pointer('pointermove', { x: start + 40 }));
+		// A rerender sets every prop again, so it is given the value the drag has reached.
+		await screen.rerender({ value: 240, disabled: true });
+		await expect.element(splitter()).not.toHaveClass('sv-splitter--dragging');
+		expect(release).toHaveBeenCalledExactlyOnceWith(7);
+		line().dispatchEvent(pointer('pointermove', { x: start + 90 }));
+		line().dispatchEvent(pointer('pointerup', { x: start + 90 }));
+		expect(value()).toBe(240);
+		expect(onchange).toHaveBeenCalledExactlyOnceWith(240);
+		// Enabled again with the button still down, it waits for a new press.
+		await screen.rerender({ value: 240, disabled: false });
+		line().dispatchEvent(pointer('pointermove', { x: start + 90 }));
+		expect(value()).toBe(240);
+	});
+
 	it('follows a real pointer past its own edges, as it holds the pointer', async () => {
 		await render(SplitterHarness, { value: 200, min: 100, max: 400 });
 		await userEvent.dragAndDrop(splitter(), shown('after'), {
