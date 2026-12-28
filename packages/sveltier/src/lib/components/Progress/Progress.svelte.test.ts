@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { page } from 'vitest/browser';
+import { cdp, page, server } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import ProgressHarness from '../../../tests/fixtures/ProgressHarness.svelte';
 
@@ -56,4 +56,27 @@ describe('Progress', () => {
 		expect(circular().textContent?.trim()).toBe('50%');
 		expect(circular().getBoundingClientRect().width).toBeCloseTo(2.618 * 16, 1);
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'draws the track and the bar in forced colours',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				const screen = await render(ProgressHarness, { value: 40 });
+				for (const indeterminate of [false, true]) {
+					await screen.rerender({ indeterminate });
+					expect(getComputedStyle(linear()).outlineStyle).toBe('solid');
+					const painted = getComputedStyle(bar()).backgroundColor;
+					bar().style.backgroundColor = 'Canvas';
+					expect(painted).not.toBe(getComputedStyle(bar()).backgroundColor);
+					bar().style.backgroundColor = '';
+				}
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 });

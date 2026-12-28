@@ -64,4 +64,16 @@
 			opacity: 1;
 		}
 	}
+
+	/* Forced colours replace both backgrounds with the page's. An outline marks the track, as
+	   a border would take its room from a bar this thin. */
+	@media (forced-colors: active) {
+		.sv-progress-linear {
+			outline: 1px solid;
+		}
+
+		.sv-progress-linear__bar {
+			background-color: Highlight;
+		}
+	}
 }
