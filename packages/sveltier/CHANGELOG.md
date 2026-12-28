@@ -1,5 +1,12 @@
 # @sveltier/ui
 
+## 1.2.1
+
+### Patch Changes
+
+- 767dce0: `ProgressLinear` is drawn in forced colours (Windows High Contrast): an outline marks the track, and the bar takes the system highlight colour.
+- 3ca20f8: `Splitter` ends a drag when it becomes `disabled`: the pane stays where it is, and `onchange` reports its size once if it changed.
+
 ## 1.2.0
 
 ### Minor Changes
