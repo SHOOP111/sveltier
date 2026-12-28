@@ -150,4 +150,14 @@ Screenshots, to look at the pages:
 		listed at <a href="https://svelte.dev/docs/ai" rel="external">svelte.dev/docs/ai</a>. They work
 		alongside Sveltier's docs.
 	</p>
+
+	<h2 id="skills">Skills for any Svelte app</h2>
+	<p>
+		For a Svelte 5 app that does not use Sveltier, the five design languages also come as agent
+		skills and plain CSS token files, at
+		<a href="https://github.com/sveltier/skills" rel="external">github.com/sveltier/skills</a>: one
+		skill to design a page from a language's tokens, one to review an interface, and one for motion.
+		In an app that has Sveltier, those skills use its components and theme packs.
+	</p>
+	<Code title="Terminal" lang="sh" code="npx skills add sveltier/skills" />
 </DocPage>

@@ -138,6 +138,9 @@ Playwright: accessibility (axe), parts that stay light in dark mode, sideways sc
 focus without a visible ring and console errors. Each finding says what to do, and a screenshot
 of each view lands in `.sveltier/check/`. Without Playwright it checks the source only.
 
+For a Svelte 5 app that does not use Sveltier, the five design languages also come as agent skills
+and plain CSS token files: [sveltier/skills](https://github.com/sveltier/skills).
+
 ## What is inside
 
 | Group          | Components                                                                                                                                                                                                |
