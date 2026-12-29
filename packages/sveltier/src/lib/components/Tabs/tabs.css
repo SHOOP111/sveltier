@@ -126,4 +126,22 @@
 	.sv-tabs__panel {
 		min-inline-size: 0;
 	}
+
+	/*
+	 * Forced colours repaint the mark's background with the page's, and the selected and
+	 * unselected labels take the same text colour, so nothing marks the selected tab.
+	 * Highlight is the system colour for a selection; forced-color-adjust keeps it as
+	 * painted instead of letting forced colours replace it again. The background mark
+	 * also takes HighlightText, so its label stays readable on the Highlight wash.
+	 */
+	@media (forced-colors: active) {
+		.sv-tabs__tab:is([aria-selected='true'], [aria-current='page'])::after {
+			background-color: Highlight;
+			forced-color-adjust: none;
+		}
+
+		.sv-tabs--background .sv-tabs__tab:is([aria-selected='true'], [aria-current='page']) {
+			color: HighlightText;
+		}
+	}
 }
