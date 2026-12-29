@@ -28,8 +28,11 @@
 		inset-block-start: var(--sv-app-layout-top, 0px);
 		block-size: calc(100dvh - var(--sv-app-layout-bar, 0px) - var(--sv-app-layout-footer, 0px));
 		padding-block: var(--sv-space-8);
+		/*
+		 * It scrolls when it holds more than fits, and passes the wheel on to the page otherwise.
+		 * `overscroll-behavior: contain` would keep the wheel here even with nothing to scroll.
+		 */
 		overflow: hidden auto;
-		overscroll-behavior: contain;
 	}
 
 	.sv-navigation-drawer__modal {

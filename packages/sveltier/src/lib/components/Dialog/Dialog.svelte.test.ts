@@ -22,6 +22,33 @@ describe('Dialog', () => {
 		expect(element.contains(document.activeElement)).toBe(true);
 	});
 
+	it('stays inside the window with more content than fits, the body scrolling under the actions', async () => {
+		await render(DialogHarness, { tall: true });
+		await trigger().click();
+		await expect.element(dialog()).toBeVisible();
+		const element = dialog().element();
+		const panel = element.querySelector('.sv-modal__panel') as HTMLElement;
+		const body = element.querySelector('.sv-modal__body') as HTMLElement;
+		await expect
+			.poll(() => Math.round(panel.getBoundingClientRect().bottom))
+			.toBeLessThanOrEqual(window.innerHeight);
+		expect(panel.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
+		expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+		// Focus moving in on opening scrolls the field back into view, so scroll until it holds.
+		const last = page.getByText('The last line').element();
+		const actions = element.querySelector('.sv-modal__actions') as HTMLElement;
+		await expect
+			.poll(() => {
+				body.scrollTop = body.scrollHeight;
+				return Math.round(
+					last.getBoundingClientRect().bottom - actions.getBoundingClientRect().top
+				);
+			})
+			.toBeLessThanOrEqual(0);
+		expect(last.getBoundingClientRect().top).toBeGreaterThan(0);
+		await expect.element(page.getByRole('button', { name: 'Save' })).toBeInViewport();
+	});
+
 	it('closes on Escape and gives focus back to its trigger', async () => {
 		await render(DialogHarness);
 		await trigger().click();

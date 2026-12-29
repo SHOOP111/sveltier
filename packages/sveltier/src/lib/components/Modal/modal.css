@@ -5,12 +5,17 @@
 	 * The <dialog> is the whole viewport: a scrim with the panel on it, so a press beside the panel
 	 * is a press outside it. The scrim comes with the theme: its ink over a light theme,
 	 * its background over a dark one, so custom themes get one in their own tone too.
+	 *
+	 * Its one row and one column are the size of the dialog, never of the panel. An automatic
+	 * track would grow with a panel that holds more than the window, the panel's `100%` would be
+	 * that taller track, and the body would have nothing to scroll in.
 	 */
 	.sv-modal {
 		position: fixed;
 		inset: 0;
 		box-sizing: border-box;
 		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		place-items: center;
 		inline-size: 100%;
 		max-inline-size: none;

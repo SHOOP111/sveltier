@@ -34,6 +34,24 @@ describe('Sheet', () => {
 		expect(Math.round(box.width)).toBe(21 * 16);
 	});
 
+	it('stays the height of the window with more content than fits, the body scrolling', async () => {
+		await render(SheetHarness, { size: 'xs', tall: true });
+		await trigger().click();
+		const box = await settled();
+		expect(Math.round(box.height)).toBe(window.innerHeight);
+		const body = panel().querySelector('.sv-modal__body') as HTMLElement;
+		expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+		// Focus moving in on opening can scroll the body back, so scroll until it holds.
+		const last = page.getByText('The last line').element();
+		await expect
+			.poll(() => {
+				body.scrollTop = body.scrollHeight;
+				return Math.round(last.getBoundingClientRect().bottom);
+			})
+			.toBeLessThanOrEqual(window.innerHeight);
+		expect(last.getBoundingClientRect().top).toBeGreaterThan(0);
+	});
+
 	it('takes the start and end edges from the writing direction', async () => {
 		await render(SheetHarness, { side: 'start', dir: 'rtl' });
 		await trigger().click();
