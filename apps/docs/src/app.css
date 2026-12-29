@@ -357,8 +357,15 @@ a:not([class*='sv-']) {
 
 .docs-sidebar .sv-navigation-drawer__content,
 .docs-sidebar .sv-navigation-drawer__modal {
-	overflow-y: auto;
 	padding: var(--sv-space-21) var(--sv-space-8) var(--sv-space-34);
+}
+
+/*
+ * Beside the content this navigation is always longer than the window, so at its end the wheel
+ * stays with it and the page does not start to move. In the modal drawer the body of the modal
+ * scrolls, and the navigation in it is no scroll container.
+ */
+.docs-sidebar .sv-navigation-drawer__content {
 	overscroll-behavior: contain;
 }
 
@@ -574,6 +581,8 @@ a:not([class*='sv-']) {
 }
 
 .docs-code__copy {
+	/* 24px to press on. */
+	min-block-size: 1.5rem;
 	padding: 3px 8px;
 	border: var(--sv-hairline) solid var(--sv-color-border);
 	border-radius: var(--sv-radius-sm);
