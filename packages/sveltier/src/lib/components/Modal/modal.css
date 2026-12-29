@@ -15,7 +15,7 @@
 		inset: 0;
 		box-sizing: border-box;
 		display: grid;
-		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+		grid: 100% / 100%;
 		place-items: center;
 		inline-size: 100%;
 		max-inline-size: none;
