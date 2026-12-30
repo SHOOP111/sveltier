@@ -683,10 +683,10 @@ export default [
 		// table's figures in the data face, 0.02 KB; a flush Button and a Select's listHeight, 0.05 KB;
 		// a table's rows as blocks and a Select's list across a phone, 1.35 KB; where each column
 		// goes in a block, 0.1 KB; a whole row pressed, 0.5 KB; the slower and loop durations of
-		// the theme, 0.02 KB.
+		// the theme, 0.02 KB; a dialog that keeps to the window and scrolls inside it, 0.01 KB.
 		name: 'typical app (UIProvider, monolith, Button, TextField, Select, Table, Dialog, toasts)',
 		code: "export { UIProvider, Button, TextField, Select, Table, Dialog, useToast } from '@sveltier/ui';\nexport { monolith } from '@sveltier/ui/themes/monolith';",
 		external: [/fallback\.js$/, /\/core\/toast\/ToastOutlet/],
-		limit: '25.5 KB'
+		limit: '25.51 KB'
 	}
 ];

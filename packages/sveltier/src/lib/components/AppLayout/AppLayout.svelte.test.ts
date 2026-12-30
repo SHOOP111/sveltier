@@ -60,6 +60,15 @@ describe('AppLayout', () => {
 			expect(navigation.bottom).toBeCloseTo(800, 0);
 		});
 
+		it('passes the wheel over a navigation with nothing to scroll on to the page', async () => {
+			await render(AppLayoutHarness);
+			const content = part('.sv-navigation-drawer__content');
+			expect(content.scrollHeight).toBe(content.clientHeight);
+			// With `contain`, Chromium keeps the wheel in a scroll container that cannot scroll.
+			expect(getComputedStyle(content).overscrollBehaviorY ?? 'auto').toBe('auto');
+			expect(getComputedStyle(content).overflowY).toBe('auto');
+		});
+
 		it('lets a bar that is not sticky scroll away, the navigation staying at the top', async () => {
 			await render(AppLayoutHarness, { bar: { sticky: false } });
 			window.scrollTo(0, 1000);
@@ -153,6 +162,27 @@ describe('AppLayout', () => {
 			await expect.element(modal()).not.toBeInTheDocument();
 			await expect.element(menu()).toHaveFocus();
 			await expect.element(menu()).toHaveAttribute('aria-expanded', 'false');
+		});
+
+		it('scrolls a modal drawer with more links than the window is high', async () => {
+			await render(AppLayoutHarness, { open: true, long: true });
+			await expect.element(modal()).toBeVisible();
+			const panel = modal().element().querySelector('.sv-modal__panel') as HTMLElement;
+			const body = panel.querySelector('.sv-modal__body') as HTMLElement;
+			await expect
+				.poll(() => Math.round(panel.getBoundingClientRect().height))
+				.toBe(window.innerHeight);
+			expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+			// Focus moving in on opening can scroll the body back, so scroll until it holds.
+			const navigation = page.getByRole('navigation', { name: 'Main' });
+			const last = navigation.getByRole('link', { name: 'Report 60' }).element();
+			await expect
+				.poll(() => {
+					body.scrollTop = body.scrollHeight;
+					return Math.round(last.getBoundingClientRect().bottom);
+				})
+				.toBeLessThanOrEqual(window.innerHeight);
+			expect(last.getBoundingClientRect().top).toBeGreaterThan(0);
 		});
 
 		it('closes the modal drawer when a link in it is followed', async () => {

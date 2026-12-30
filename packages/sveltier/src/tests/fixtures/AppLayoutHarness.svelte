@@ -37,6 +37,7 @@
 		drawer = {},
 		open = $bindable(false),
 		wrapMain = false,
+		long = false,
 		bottom,
 		defaults = {}
 	}: {
@@ -52,12 +53,17 @@
 		drawer?: Partial<NavigationDrawerProps>;
 		open?: boolean;
 		wrapMain?: boolean;
+		long?: boolean;
 		bottom?: Partial<BottomNavigationProps>;
 		defaults?: DefaultsConfig;
 	} = $props();
 
 	const ICON = 'M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z';
-	const PAGES = ['Overview', 'Payments', 'Cards'];
+	const SHORT = ['Overview', 'Payments', 'Cards'];
+	// With `long`, more links than a window is high.
+	const PAGES = $derived(
+		long ? [...SHORT, ...Array.from({ length: 60 }, (_, index) => `Report ${index + 1}`)] : SHORT
+	);
 </script>
 
 {#snippet main()}
