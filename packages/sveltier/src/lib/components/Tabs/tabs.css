@@ -126,4 +126,12 @@
 	.sv-tabs__panel {
 		min-inline-size: 0;
 	}
+
+	/* Forced colours repaint the mark with the page colour; Highlight (a system
+	 * colour) is not replaced, so the selected tab stays marked. */
+	@media (forced-colors: active) {
+		.sv-tabs__tab:is([aria-selected='true'], [aria-current='page'])::after {
+			background-color: Highlight;
+		}
+	}
 }
