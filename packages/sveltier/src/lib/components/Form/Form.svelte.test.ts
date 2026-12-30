@@ -61,7 +61,7 @@ describe('Form', () => {
 		await name().fill('Ada');
 		await email().fill('ada');
 		await submit().click();
-		expect(errors()).toEqual(['Enter a valid email address']);
+		await expect.poll(errors).toEqual(['Enter a valid email address']);
 		await page.getByRole('button', { name: 'Clear' }).click();
 		await expect.element(page.getByTestId('values')).toHaveTextContent('|');
 		expect(errors()).toEqual([]);
