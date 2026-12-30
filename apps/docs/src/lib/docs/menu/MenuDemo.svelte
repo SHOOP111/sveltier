@@ -1,5 +1,5 @@
 <script lang="ts">
-	// An account's actions: icons, a shortcut, a disabled item, a named group and a destructive
+	// A project's actions: icons, a shortcut, a disabled item, a named group and a destructive
 	// action; and the same menu from an icon button that also has a tooltip.
 	import { Button, Icon, Menu, Tooltip, type MenuItem } from '@sveltier/ui';
 
@@ -15,12 +15,12 @@
 	const ITEMS: MenuItem[] = [
 		{ label: 'Rename', value: 'rename', icon: RENAME, shortcut: 'F2' },
 		{ label: 'Duplicate', value: 'duplicate', icon: COPY },
-		{ label: 'Move to savings', value: 'move', icon: MOVE, disabled: true },
+		{ label: 'Move to archive', value: 'move', icon: MOVE, disabled: true },
 		{ heading: 'Export' },
-		{ label: 'Statement as PDF', value: 'pdf', icon: DOWNLOAD },
-		{ label: 'Transactions as CSV', value: 'csv', icon: DOWNLOAD },
+		{ label: 'Summary as PDF', value: 'pdf', icon: DOWNLOAD },
+		{ label: 'Tasks as CSV', value: 'csv', icon: DOWNLOAD },
 		{ separator: true },
-		{ label: 'Close account', value: 'close', icon: DELETE, danger: true }
+		{ label: 'Delete project', value: 'delete', icon: DELETE, danger: true }
 	];
 
 	let chosen = $state('');
@@ -30,7 +30,7 @@
 	<div class="docs-actions docs-actions--baseline">
 		<Menu items={ITEMS} onselect={(item) => (chosen = item.value ?? '')}>
 			{#snippet trigger(attributes)}
-				<Button {...attributes} variant="outlined">Account actions</Button>
+				<Button {...attributes} variant="outlined">Project actions</Button>
 			{/snippet}
 		</Menu>
 		<Tooltip text="More actions">

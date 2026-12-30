@@ -5,14 +5,14 @@
 
 	const COUNT = 10_000;
 	const EVENTS = [
-		'Payment approved.',
-		'Card ending 4471 frozen after three declined attempts in a row.',
-		'Transfer to Alex Morgan released after a second review of the counterparty documents and the source of funds statement.',
+		'Brief approved.',
+		'Moodboard replaced after three rounds of comments in a row.',
+		'Review handed to Alex Morgan after a second look at the interview notes and at the list of questions still open.',
 		'Signed in from a new device.',
-		'Direct debit set up for City Utilities, monthly, with the first collection on the 1st.',
-		'Limit raised.',
-		'September statement ready to download.',
-		'Two-step verification turned on for this account and for every device signed in to it, including the two tablets.'
+		'Weekly summary set up for the design team, every Monday, with the first one on the 1st.',
+		'Project renamed.',
+		'September report ready to download.',
+		'Two-step verification turned on for this workspace and for every device signed in to it, including the two tablets.'
 	];
 	const LATEST = Date.UTC(2026, 9, 23, 17, 30);
 

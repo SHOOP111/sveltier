@@ -1,9 +1,9 @@
 <script lang="ts">
-	// A backup to restore beside a drop zone for statements. Nothing leaves the browser.
+	// A backup to restore beside a drop zone for photos. Nothing leaves the browser.
 	import { FileField } from '@sveltier/ui';
 
 	let backup = $state<File[]>([]);
-	let statements = $state<File[]>([]);
+	let photos = $state<File[]>([]);
 </script>
 
 <div class="docs-demo">
@@ -16,18 +16,18 @@
 			bind:files={backup}
 		/>
 		<FileField
-			label="Statements"
-			name="statements"
-			accept="application/pdf"
+			label="Photos"
+			name="photos"
+			accept="image/*"
 			multiple
 			drop
-			hint="PDF statements, twelve at most"
-			rules={[(files) => files.length <= 12 || 'Choose twelve statements at most']}
-			bind:files={statements}
+			hint="Pictures of the space, twelve at most"
+			rules={[(files) => files.length <= 12 || 'Choose twelve photos at most']}
+			bind:files={photos}
 		/>
 	</div>
 	<p class="docs-dim">
-		{backup.length + statements.length} file{backup.length + statements.length === 1 ? '' : 's'} chosen,
-		read only in this browser.
+		{backup.length + photos.length} file{backup.length + photos.length === 1 ? '' : 's'} chosen, read
+		only in this browser.
 	</p>
 </div>

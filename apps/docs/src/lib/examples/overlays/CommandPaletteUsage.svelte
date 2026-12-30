@@ -5,9 +5,9 @@
 	// Commands carry their own fields: onselect receives them typed.
 	type Command = CommandItem & { href: string };
 	const commands: Command[] = [
-		{ label: 'BTC/USDT', description: 'Binance · Spot', group: 'Markets', href: '/m/btc-usdt' },
-		{ label: 'ETH/USDT', description: 'Binance · Spot', group: 'Markets', href: '/m/eth-usdt' },
-		{ label: 'Portfolio', keywords: ['balances'], group: 'Pages', href: '/portfolio' },
+		{ label: 'Website redesign', description: 'Design', group: 'Projects', href: '/projects/1' },
+		{ label: 'Mobile app', description: 'Beta', group: 'Projects', href: '/projects/2' },
+		{ label: 'Inbox', keywords: ['messages'], group: 'Pages', href: '/inbox' },
 		{ label: 'Settings', keywords: ['preferences'], group: 'Pages', href: '/settings' }
 	];
 </script>

@@ -9,7 +9,7 @@
 	];
 
 	let days = $state<number | null>(30);
-	let pending = $state(false);
+	let unread = $state(false);
 	let shared = $state('');
 </script>
 
@@ -20,13 +20,13 @@
 				>{/snippet}
 			<div class="docs-choices docs-choices--groups">
 				<RadioGroup label="Period" options={PERIODS} bind:value={days} />
-				<Checkbox label="Pending payments only" bind:checked={pending} />
+				<Checkbox label="Unread only" bind:checked={unread} />
 			</div>
 			{#snippet actions({ close })}<Button onclick={close}>Show results</Button>{/snippet}
 		</Sheet>
-		<Sheet title="Share the statement" side="bottom">
+		<Sheet title="Share the report" side="bottom">
 			{#snippet trigger(attributes)}<Button {...attributes} variant="tonal">Share</Button>{/snippet}
-			The link opens a read-only copy of this month's statement for 7 days.
+			The link opens a read-only copy of this month's report for 7 days.
 			{#snippet actions({ close })}
 				<Button
 					variant="text"
@@ -46,6 +46,6 @@
 	</div>
 	<p class="docs-dim">
 		Bound values: <code>days = {JSON.stringify(days)}</code>,
-		<code>pending = {JSON.stringify(pending)}</code>, <code>shared = {JSON.stringify(shared)}</code>
+		<code>unread = {JSON.stringify(unread)}</code>, <code>shared = {JSON.stringify(shared)}</code>
 	</p>
 </div>

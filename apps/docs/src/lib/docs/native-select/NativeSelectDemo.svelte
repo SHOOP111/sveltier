@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A country with a placeholder and a required choice, and a payment frequency with numbers as
+	// A country with a placeholder and a required choice, and how often a task repeats, with numbers as
 	// values.
 	import { NativeSelect } from '@sveltier/ui';
 
@@ -25,7 +25,7 @@
 			label="Country"
 			name="country"
 			placeholder="Choose a country"
-			hint="Where the account is held"
+			hint="Where your team is based"
 			required
 			options={COUNTRIES}
 			bind:value={country}

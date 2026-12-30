@@ -22,7 +22,7 @@
 		<code>onchange</code> receives the value the user picks, in its type.
 	</p>
 	<RadioGroupDemo />
-	<Code title="Payout.svelte" code={radioGroupUsage} />
+	<Code title="Summary.svelte" code={radioGroupUsage} />
 
 	<h2 id="append">Content at the end</h2>
 	<p>

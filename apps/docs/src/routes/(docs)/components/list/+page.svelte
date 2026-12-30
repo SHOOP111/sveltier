@@ -10,7 +10,7 @@
 
 <DocPage
 	title="List"
-	lede="Rows of text with what goes before and after them: accounts, settings, navigation."
+	lede="Rows of text with what goes before and after them: people, settings, navigation."
 >
 	<h2 id="usage">Usage</h2>
 	<p>

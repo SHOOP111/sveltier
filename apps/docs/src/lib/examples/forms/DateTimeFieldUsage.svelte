@@ -2,10 +2,10 @@
 	import { DateTimeField } from '@sveltier/ui';
 
 	// YYYY-MM-DDTHH:mm, local, as <input type="datetime-local"> gives it, or null.
-	let opened = $state<string | null>(null);
-	let closed = $state<string | null>(null);
+	let starts = $state<string | null>(null);
+	let ends = $state<string | null>(null);
 </script>
 
-<DateTimeField label="Opened" required name="opened" bind:value={opened} />
-<!-- A trade closes after it opens: the opening time is the earliest the closing one can be. -->
-<DateTimeField label="Closed" min={opened ?? undefined} name="closed" bind:value={closed} />
+<DateTimeField label="Starts" required name="starts" bind:value={starts} />
+<!-- An event ends after it starts: the start is the earliest the end can be. -->
+<DateTimeField label="Ends" min={starts ?? undefined} name="ends" bind:value={ends} />

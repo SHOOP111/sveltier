@@ -4,7 +4,7 @@
 </script>
 
 <Tabs
-	aria-label="Account"
+	aria-label="Project"
 	items={[
 		{ value: 'overview', label: 'Overview' },
 		{ value: 'activity', label: 'Activity' }
@@ -13,9 +13,9 @@
 >
 	{#snippet panel(item)}
 		{#if item.value === 'overview'}
-			<p>Balance, limits and the account details.</p>
+			<p>What is done, what is left, and who is on it.</p>
 		{:else}
-			<p>Payments in and out, newest first.</p>
+			<p>Comments and changes, newest first.</p>
 		{/if}
 	{/snippet}
 </Tabs>

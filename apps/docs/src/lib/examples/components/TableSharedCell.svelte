@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { Table, type TableColumn } from '@sveltier/ui';
 
-	type Row = { symbol: string; funding: Record<string, number> };
-	let { rows, venues }: { rows: Row[]; venues: string[] } = $props();
+	type Row = { person: string; hours: Record<string, number> };
+	let { rows, weeks }: { rows: Row[]; weeks: string[] } = $props();
 
-	// One column per venue the reader picked, all drawn by the same snippet.
+	// One column per week the reader picked, all drawn by the same snippet.
 	const columns: TableColumn<Row>[] = $derived([
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		...venues.map((venue): TableColumn<Row> => ({ id: venue, label: venue, cell: rate }))
+		{ key: 'person', label: 'Person', rowHeader: true },
+		...weeks.map((week): TableColumn<Row> => ({ id: week, label: week, cell: hours }))
 	]);
 </script>
 
-{#snippet rate(row: Row, column: TableColumn<Row>)}
-	<a href="/chart/{column.id}/{row.symbol}">{row.funding[column.id ?? '']}%</a>
+{#snippet hours(row: Row, column: TableColumn<Row>)}
+	<a href="/hours/{column.id}/{row.person}">{row.hours[column.id ?? '']} h</a>
 {/snippet}
 
-<Table aria-label="Funding" items={rows} {columns} />
+<Table aria-label="Hours" items={rows} {columns} />

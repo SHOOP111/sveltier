@@ -11,7 +11,7 @@
 
 <DocPage
 	title="Stepper"
-	lede="The steps of a task done in order, and where the user is: opening an account, verifying an identity, making a transfer."
+	lede="The steps of a task done in order, and where the user is: setting up a workspace, booking a room, checking out."
 >
 	<h2 id="usage">Usage</h2>
 	<p>
@@ -21,7 +21,7 @@
 		the step is valid.
 	</p>
 	<StepperDemo />
-	<Code title="Transfer.svelte" code={stepperUsage} />
+	<Code title="Booking.svelte" code={stepperUsage} />
 
 	<h2 id="going-back">Going back</h2>
 	<ul>

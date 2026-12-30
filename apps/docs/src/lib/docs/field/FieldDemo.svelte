@@ -8,7 +8,7 @@
 
 <div class="docs-demo">
 	<div class="docs-grid-2">
-		<Field label="Start date" hint="The first payment goes out on this day" required>
+		<Field label="Start date" hint="The first reminder goes out on this day" required>
 			{#snippet children(attributes)}
 				<input type="date" name="start" {...attributes} bind:value={date} />
 			{/snippet}

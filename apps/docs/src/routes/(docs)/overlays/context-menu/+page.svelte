@@ -21,7 +21,7 @@
 		can change the <code>items</code> to suit it. Right-click a row:
 	</p>
 	<ContextMenuDemo />
-	<Code title="Orders.svelte" code={contextMenuUsage} />
+	<Code title="Files.svelte" code={contextMenuUsage} />
 
 	<h2 id="items">The menu</h2>
 	<p>

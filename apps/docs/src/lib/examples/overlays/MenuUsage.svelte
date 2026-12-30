@@ -9,15 +9,15 @@
 <Menu
 	items={[
 		{ label: 'Rename', value: 'rename', icon: mdiPencil, shortcut: 'F2' },
-		{ label: 'Move to savings', value: 'move', disabled: true },
+		{ label: 'Move to archive', value: 'move', disabled: true },
 		{ heading: 'Export' },
-		{ label: 'Statement as PDF', value: 'pdf', icon: mdiDownload },
+		{ label: 'Summary as PDF', value: 'pdf', icon: mdiDownload },
 		{ separator: true },
-		{ label: 'Close account', value: 'close', icon: mdiDelete, danger: true }
+		{ label: 'Delete project', value: 'delete', icon: mdiDelete, danger: true }
 	]}
 	onselect={(item) => run(item.value)}
 >
 	{#snippet trigger(attributes)}
-		<Button {...attributes} variant="outlined">Account actions</Button>
+		<Button {...attributes} variant="outlined">Project actions</Button>
 	{/snippet}
 </Menu>

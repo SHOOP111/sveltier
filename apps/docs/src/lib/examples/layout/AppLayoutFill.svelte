@@ -6,10 +6,10 @@
 
 <!-- From md up, the frame is the window: the page never scrolls, its panes do. -->
 <AppLayout fill="md">
-	<AppBar title="Terminal" />
+	<AppBar title="Mail" />
 	<Main>{@render children()}</Main>
 	<AppFooter sticky>
-		<span>Market open</span>
+		<span>3 drafts</span>
 		<span>Connected</span>
 	</AppFooter>
 </AppLayout>

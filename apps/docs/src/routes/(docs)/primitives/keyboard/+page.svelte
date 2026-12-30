@@ -18,7 +18,7 @@
 		items that start with it.
 	</p>
 	<KeyboardDemo />
-	<Code title="Currency.svelte" code={typeaheadExample} />
+	<Code title="Country.svelte" code={typeaheadExample} />
 	<ApiTable label="typeahead options" rows={TYPEAHEAD_OPTIONS} />
 
 	<h2 id="keymap">Key maps</h2>
@@ -27,6 +27,6 @@
 		so everything else keeps working. Forward and backward arrows follow the writing direction, which
 		keeps sliders and tabs right in right-to-left layouts.
 	</p>
-	<Code title="Allocation.svelte" code={keymapExample} />
+	<Code title="Volume.svelte" code={keymapExample} />
 	<ApiTable label="keymap" rows={KEYMAP_API} />
 </DocPage>

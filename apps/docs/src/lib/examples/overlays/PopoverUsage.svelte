@@ -4,9 +4,9 @@
 	let to = $state(null);
 </script>
 
-<Popover title="Amount range" size="sm">
+<Popover title="Price range" size="sm">
 	{#snippet trigger(attributes)}
-		<Button {...attributes} variant="outlined">Amount</Button>
+		<Button {...attributes} variant="outlined">Price</Button>
 	{/snippet}
 
 	<div class="range">

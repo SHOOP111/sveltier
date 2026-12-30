@@ -4,7 +4,7 @@
 </script>
 
 <Switch
-	label="Payment notifications"
-	hint="Money in and out, as it happens"
+	label="Comment notifications"
+	hint="When someone replies to you or mentions you"
 	bind:checked={notifications}
 />

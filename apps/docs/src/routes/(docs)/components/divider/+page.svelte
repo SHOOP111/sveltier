@@ -17,7 +17,7 @@
 		bottom and, in a flex row, stretches to the row's height.
 	</p>
 	<DividerDemo />
-	<Code title="Balances.svelte" code={dividerUsage} />
+	<Code title="Tasks.svelte" code={dividerUsage} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<p>

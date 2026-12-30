@@ -27,9 +27,9 @@
 	<h2 id="searching">Searching</h2>
 	<p>
 		Every word typed must appear in the label, the description or the <code>keywords</code>,
-		ignoring case and diacritics: "sol perp" finds SOL/USDT on a perpetual market, "preferences"
-		finds Settings. The commands keep their order, and those of a <code>group</code> show together
-		under its name. To search elsewhere, such as on a server, bind <code>query</code>, pass
+		ignoring case and diacritics: "app beta" finds Mobile app, which is in beta, "preferences" finds
+		Settings. The commands keep their order, and those of a <code>group</code> show together under
+		its name. To search elsewhere, such as on a server, bind <code>query</code>, pass
 		<code>filter=&#123;false&#125;</code> and the commands found, with <code>loading</code> while they
 		come.
 	</p>

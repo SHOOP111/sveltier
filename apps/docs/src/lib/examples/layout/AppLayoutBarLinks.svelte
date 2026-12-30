@@ -5,9 +5,9 @@
 	let { children } = $props();
 
 	const pages = [
-		{ title: 'Markets', href: '/markets' },
-		{ title: 'Trade', href: '/trade' },
-		{ title: 'Portfolio', href: '/portfolio' }
+		{ title: 'Projects', href: '/projects' },
+		{ title: 'Messages', href: '/messages' },
+		{ title: 'People', href: '/people' }
 	];
 </script>
 
@@ -23,7 +23,7 @@
 <AppLayout>
 	<AppBar nav={links}>
 		<!-- The app's mark, a link home, at every width. -->
-		{#snippet prepend()}<a href="/">Desk</a>{/snippet}
+		{#snippet prepend()}<a href="/">Studio</a>{/snippet}
 	</AppBar>
 	<!-- Below the breakpoint, the menu button opens the same links in a modal drawer. -->
 	<NavigationDrawer modal>{@render links()}</NavigationDrawer>

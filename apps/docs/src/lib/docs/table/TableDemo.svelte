@@ -1,6 +1,6 @@
 <script lang="ts">
-	// A portfolio: positions sortable by their headers, a computed value and P&L, the selected
-	// position's row marked, and controls for the density and the loading state.
+	// The pages of a website: visits sortable by their headers, a computed sign-up rate and change,
+	// the selected page's row marked, and controls for the density and the loading state.
 	import {
 		Delta,
 		SegmentedControl,
@@ -11,62 +11,60 @@
 		type TableSort
 	} from '@sveltier/ui';
 
-	type Position = {
-		symbol: string;
-		quantity: number;
-		cost: number;
-		price: number | null;
+	type PageStats = {
+		page: string;
+		visits: number;
+		lastWeek: number;
+		signUps: number | null;
 	};
 
-	const POSITIONS: Position[] = [
-		{ symbol: 'NVDA', quantity: 120, cost: 96.4, price: 131.26 },
-		{ symbol: 'AAPL', quantity: 80, cost: 189.9, price: 226.05 },
-		{ symbol: 'MSFT', quantity: 45, cost: 412.3, price: 398.1 },
-		{ symbol: 'ASML', quantity: 12, cost: 702.15, price: 688.4 },
-		{ symbol: 'TSM', quantity: 60, cost: 141.8, price: 187.32 },
-		{ symbol: 'VOO', quantity: 30, cost: 470.2, price: 512.77 },
-		{ symbol: 'KO', quantity: 150, cost: 61.05, price: null }
+	const PAGES: PageStats[] = [
+		{ page: 'Home', visits: 12_480, lastWeek: 11_920, signUps: 412 },
+		{ page: 'Pricing', visits: 4_310, lastWeek: 3_870, signUps: 298 },
+		{ page: 'Guides', visits: 8_045, lastWeek: 8_390, signUps: 121 },
+		{ page: 'Templates', visits: 3_162, lastWeek: 2_540, signUps: 187 },
+		{ page: 'Blog', visits: 6_728, lastWeek: 6_801, signUps: 54 },
+		{ page: 'Changelog', visits: 1_204, lastWeek: 980, signUps: 9 },
+		{ page: 'Careers', visits: 655, lastWeek: 702, signUps: null }
 	];
 
-	const money = new Intl.NumberFormat('en-US', {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2
-	});
-	const pnlOf = (p: Position) => (p.price === null ? null : (p.price - p.cost) * p.quantity);
+	const whole = new Intl.NumberFormat('en-US');
+	const percent = new Intl.NumberFormat('en-US', { style: 'percent', minimumFractionDigits: 1 });
+	const changeOf = (p: PageStats) => p.visits - p.lastWeek;
 
-	let selected = $state('NVDA');
-	let sortBy = $state<TableSort | undefined>({ column: 'value', direction: 'descending' });
+	let selected = $state('Home');
+	let sortBy = $state<TableSort | undefined>({ column: 'visits', direction: 'descending' });
 	let density = $state<Density>('default');
 	let loading = $state(false);
 
-	const columns: TableColumn<Position>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true, sort: true, cell: symbol },
-		{ key: 'quantity', label: 'Quantity', sort: true },
-		{ key: 'price', label: 'Price', sort: true, format: (price) => money.format(price) },
+	const columns: TableColumn<PageStats>[] = [
+		{ key: 'page', label: 'Page', rowHeader: true, sort: true, cell: name },
+		{ key: 'visits', label: 'Visits', sort: true, format: (visits) => whole.format(visits) },
+		{ key: 'signUps', label: 'Sign-ups', sort: true },
 		{
-			id: 'value',
-			label: 'Value',
-			value: (p) => (p.price === null ? null : p.price * p.quantity),
+			id: 'rate',
+			label: 'Rate',
+			value: (p) => (p.signUps === null ? null : p.signUps / p.visits),
 			sort: true,
-			format: (value: number) => money.format(value)
+			format: (rate: number) => percent.format(rate)
 		},
-		{ id: 'pnl', label: 'P&L', value: pnlOf, sort: true, cell: pnl }
+		{ id: 'change', label: 'Change', value: changeOf, sort: true, cell: change }
 	];
 </script>
 
-{#snippet symbol(p: Position)}
+{#snippet name(p: PageStats)}
 	<button
 		type="button"
 		class="docs-cell-button"
-		aria-pressed={p.symbol === selected}
-		onclick={() => (selected = p.symbol)}
+		aria-pressed={p.page === selected}
+		onclick={() => (selected = p.page)}
 	>
-		{p.symbol}
+		{p.page}
 	</button>
 {/snippet}
 
-{#snippet pnl(p: Position)}
-	<Delta value={pnlOf(p)} decimals={2} />
+{#snippet change(p: PageStats)}
+	<Delta value={changeOf(p)} decimals={0} />
 {/snippet}
 
 <div class="docs-demo">
@@ -85,15 +83,15 @@
 		<Switch label="Loading" bind:checked={loading} />
 	</div>
 	<Table
-		caption="Positions"
+		caption="Visits this week"
 		{columns}
-		items={loading ? [] : POSITIONS}
-		itemKey="symbol"
+		items={loading ? [] : PAGES}
+		itemKey="page"
 		bind:sortBy
 		{density}
 		{loading}
 		hover
-		rowAttributes={(p) => ({ 'aria-current': p.symbol === selected })}
+		rowAttributes={(p) => ({ 'aria-current': p.page === selected })}
 		style="max-block-size: 18rem"
 	/>
 	<p class="docs-dim">

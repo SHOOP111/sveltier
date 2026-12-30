@@ -1,6 +1,6 @@
 <!-- src/routes/+layout.svelte -->
 <script>
-	import { mdiBank, mdiCreditCard, mdiMagnify, mdiSwapHorizontal } from '@mdi/js';
+	import { mdiAccountGroup, mdiEmail, mdiFolder, mdiMagnify } from '@mdi/js';
 	import { page } from '$app/state';
 	import {
 		AppBar,
@@ -18,15 +18,15 @@
 	let { children } = $props();
 
 	const pages = [
-		{ title: 'Accounts', href: '/accounts', icon: mdiBank },
-		{ title: 'Payments', href: '/payments', icon: mdiSwapHorizontal },
-		{ title: 'Cards', href: '/cards', icon: mdiCreditCard }
+		{ title: 'Projects', href: '/projects', icon: mdiFolder },
+		{ title: 'Messages', href: '/messages', icon: mdiEmail },
+		{ title: 'People', href: '/people', icon: mdiAccountGroup }
 	];
 </script>
 
 <UIProvider themes={monolith}>
 	<AppLayout>
-		<AppBar title="Ledger">
+		<AppBar title="Studio">
 			{#snippet actions()}
 				<Button icon variant="text" color="neutral" aria-label="Search">
 					<Icon path={mdiMagnify} />

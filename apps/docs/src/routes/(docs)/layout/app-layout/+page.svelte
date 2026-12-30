@@ -65,8 +65,8 @@
 
 	<h2 id="bar-links">Links in the bar</h2>
 	<p>
-		An app can keep its navigation in the bar on a wide screen and in a drawer on a phone, as
-		trading platforms do. Put the links in the bar's <code>nav</code> and make the drawer
+		An app can keep its navigation in the bar on a wide screen and in a drawer on a phone, as many
+		web apps do. Put the links in the bar's <code>nav</code> and make the drawer
 		<code>modal</code>. From the drawer's breakpoint up, the links run across the bar and there is
 		no drawer; below it, the bar shows its menu button instead, which opens the drawer. The page
 		keeps one frame at every width, so turning a phone does not rebuild it.
@@ -81,7 +81,7 @@
 
 	<h2 id="fill">Filling the window</h2>
 	<p>
-		A trading terminal or a mail client keeps its frame still and scrolls its panes.
+		A mail client or an editor keeps its frame still and scrolls its panes.
 		<code>fill</code> makes the layout the window's height: the page never scrolls, and
 		<code>Main</code> takes the height the bar and the footer leave. Content with
 		<code>block-size: 100%</code> fills it, and <code>Main</code> scrolls on its own if its content is
@@ -97,8 +97,8 @@
 
 	<h2 id="footer">Footer</h2>
 	<p>
-		<code>AppFooter</code> is a status bar along the bottom: a market clock, the state of a
-		connection, a notice. The layout places it under the content, as wide as the bar (beside the
+		<code>AppFooter</code> is a status bar along the bottom: the time of the last save, the state of
+		a connection, a notice. The layout places it under the content, as wide as the bar (beside the
 		drawer when the drawer comes first), one line a control tall (about 42px) at the default
 		density, in the small, subtle text of a status. <code>sticky</code> keeps it at the bottom of
 		the window while the page scrolls. A drawer under the bar leaves room for it, and toasts stay

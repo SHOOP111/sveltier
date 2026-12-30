@@ -12,7 +12,7 @@
 <div
 	role="slider"
 	tabindex="0"
-	aria-label="Allocation"
+	aria-label="Volume"
 	aria-valuenow={value}
 	{@attach keymap({
 		ArrowForward: () => to(value + 1),

@@ -1,21 +1,21 @@
 <script lang="ts">
 	import { Button, Table, type TableColumn } from '@sveltier/ui';
 
-	type Payment = { id: string; payee: string; amount: number };
+	type Message = { id: string; from: string; subject: string };
 	let {
-		payments,
+		messages,
 		loading,
 		onretry
-	}: { payments: Payment[]; loading: boolean; onretry: () => void } = $props();
+	}: { messages: Message[]; loading: boolean; onretry: () => void } = $props();
 
-	const columns: TableColumn<Payment>[] = [
-		{ key: 'payee', label: 'Payee' },
-		{ key: 'amount', label: 'Amount', format: (amount) => amount.toFixed(2) }
+	const columns: TableColumn<Message>[] = [
+		{ key: 'from', label: 'From' },
+		{ key: 'subject', label: 'Subject' }
 	];
 </script>
 
 <!-- While loading, a bar runs along the top and the empty row says "Loading". -->
-<Table caption="Payments" {columns} items={payments} itemKey="id" {loading}>
+<Table caption="Messages" {columns} items={messages} itemKey="id" {loading}>
 	{#snippet empty()}
 		Nothing yet. <Button size="sm" variant="text" onclick={onretry}>Check again</Button>
 	{/snippet}

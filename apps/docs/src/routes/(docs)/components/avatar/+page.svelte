@@ -9,7 +9,7 @@
 
 <DocPage
 	title="Avatar"
-	lede="A picture of a person or an account, with initials or an icon when there is no picture or it fails to load."
+	lede="A picture of a person or a team, with initials or an icon when there is no picture or it fails to load."
 >
 	<h2 id="usage">Usage</h2>
 	<p>

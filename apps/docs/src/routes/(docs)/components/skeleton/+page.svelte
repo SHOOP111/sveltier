@@ -18,7 +18,7 @@
 		<code>circle</code> stands in for an avatar. A highlight sweeps across while it waits.
 	</p>
 	<SkeletonDemo />
-	<Code title="LatestTransfer.svelte" code={skeletonUsage} />
+	<Code title="LatestMessage.svelte" code={skeletonUsage} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<p>

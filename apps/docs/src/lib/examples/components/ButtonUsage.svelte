@@ -1,8 +1,8 @@
 <script>
 	import { Button } from '@sveltier/ui';
 
-	let { onTransfer, onCancel } = $props();
+	let { onCreate, onDelete } = $props();
 </script>
 
-<Button onclick={onTransfer}>New transfer</Button>
-<Button variant="outlined" color="error" onclick={onCancel}>Cancel payment</Button>
+<Button onclick={onCreate}>New project</Button>
+<Button variant="outlined" color="error" onclick={onDelete}>Delete project</Button>

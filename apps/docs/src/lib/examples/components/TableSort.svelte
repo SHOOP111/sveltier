@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Table, type TableColumn, type TableSort } from '@sveltier/ui';
 
-	type Order = { id: string; placed: Date; status: 'open' | 'filled' | 'cancelled' };
+	type Order = { id: string; placed: Date; status: 'open' | 'shipped' | 'cancelled' };
 	let { orders }: { orders: Order[] } = $props();
 
-	const RANK = { open: 0, filled: 1, cancelled: 2 };
+	const RANK = { open: 0, shipped: 1, cancelled: 2 };
 	const columns: TableColumn<Order>[] = [
 		{ key: 'id', label: 'Order', rowHeader: true },
 		{ key: 'placed', label: 'Placed', sort: true, format: (date) => date.toLocaleString() },

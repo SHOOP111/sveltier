@@ -9,7 +9,7 @@
 <div class="docs-demo">
 	<div class="docs-grid-2">
 		<Textarea
-			label="Note to the payee"
+			label="Note to the team"
 			name="note"
 			hint="Grows from 2 to 8 lines, then scrolls"
 			maxlength={280}

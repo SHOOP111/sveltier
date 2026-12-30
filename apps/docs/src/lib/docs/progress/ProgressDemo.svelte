@@ -23,9 +23,9 @@
 
 <div class="docs-demo">
 	<div class="docs-progress-upload">
-		<ProgressLinear value={uploaded} label="Uploading statement" />
+		<ProgressLinear value={uploaded} label="Uploading photo" />
 		<div class="docs-actions docs-actions--baseline">
-			<Button size="sm" variant="tonal" onclick={upload}>Upload statement</Button>
+			<Button size="sm" variant="tonal" onclick={upload}>Upload photo</Button>
 			<span class="docs-dim docs-num" aria-hidden="true">{uploaded}%</span>
 		</div>
 	</div>
@@ -35,7 +35,7 @@
 				>{item.value}%</ProgressCircular
 			>
 		{/each}
-		<ProgressCircular indeterminate label="Loading accounts" />
+		<ProgressCircular indeterminate label="Loading projects" />
 	</div>
-	<ProgressLinear indeterminate label="Syncing transactions" />
+	<ProgressLinear indeterminate label="Syncing files" />
 </div>

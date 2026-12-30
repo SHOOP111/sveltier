@@ -1,43 +1,73 @@
 <script lang="ts">
 	import { Button, Table, type TableColumn } from '@sveltier/ui';
 
-	type Signal = { id: string; symbol: string; side: 'Buy' | 'Sell'; price: number; reason: string };
+	type Request = {
+		id: string;
+		subject: string;
+		from: string;
+		hours: number;
+		message: string;
+	};
 
-	const signals: Signal[] = [
+	const requests: Request[] = [
 		{
-			id: 's1',
-			symbol: 'BTC',
-			side: 'Buy',
-			price: 64210.5,
-			reason: 'Closed above the range high.'
+			id: 'r1',
+			subject: 'Export stops halfway',
+			from: 'Jamie Kerr',
+			hours: 2,
+			message: 'It stops at 50% for boards with many pictures.'
 		},
-		{ id: 's2', symbol: 'ETH', side: 'Sell', price: 3182.4, reason: 'Funding turned negative.' },
-		{ id: 's3', symbol: 'SOL', side: 'Buy', price: 142.18, reason: 'Volume doubled on the hour.' },
-		{ id: 's4', symbol: 'ADA', side: 'Buy', price: 0.4512, reason: 'Held the weekly low twice.' }
+		{
+			id: 'r2',
+			subject: 'Change of address',
+			from: 'Ana Ruiz',
+			hours: 5,
+			message: 'We moved: please send the samples to the new studio.'
+		},
+		{
+			id: 'r3',
+			subject: 'Two seats more',
+			from: 'Tomás Vega',
+			hours: 9,
+			message: 'Two people join us in May and need a seat each.'
+		},
+		{
+			id: 'r4',
+			subject: 'Dark mode in print',
+			from: 'Mei Tan',
+			hours: 26,
+			message: 'Pages print with a dark background.'
+		}
 	];
 
-	const columns: TableColumn<Signal>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true, sort: true },
-		{ key: 'side', label: 'Side', stack: 'secondary' },
-		{ key: 'price', label: 'Price', sort: true, stack: 'primary' }
+	const columns: TableColumn<Request>[] = [
+		{ key: 'subject', label: 'Subject', rowHeader: true, sort: true },
+		{ key: 'from', label: 'From', stack: 'secondary' },
+		{
+			key: 'hours',
+			label: 'Waiting',
+			sort: true,
+			stack: 'primary',
+			format: (hours) => `${hours} h`
+		}
 	];
 
-	// The id of the open signal, or null: bind it to open one from elsewhere, or to save it.
+	// The id of the open request, or null: bind it to open one from elsewhere, or to save it.
 	let expanded = $state<string | null>(null);
 </script>
 
-<!-- A press on a row opens its reason right under it; on a phone, under its block. -->
-<Table caption="Signals" {columns} items={signals} itemKey="id" stack="sm" bind:expanded>
-	{#snippet detail(signal, close)}
-		<div class="reason">
-			<p>{signal.side} {signal.symbol} at {signal.price}: {signal.reason}</p>
+<!-- A press on a row opens its message right under it; on a phone, under its block. -->
+<Table caption="Requests" {columns} items={requests} itemKey="id" stack="sm" bind:expanded>
+	{#snippet detail(request, close)}
+		<div class="message">
+			<p>{request.message}</p>
 			<Button size="sm" variant="tonal" onclick={close}>Done</Button>
 		</div>
 	{/snippet}
 </Table>
 
 <style>
-	.reason {
+	.message {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--sv-space-8) var(--sv-space-13);
@@ -45,7 +75,7 @@
 		justify-content: space-between;
 	}
 
-	.reason p {
+	.message p {
 		margin: 0;
 	}
 </style>

@@ -1,72 +1,50 @@
 <script lang="ts">
 	import { Table, type TableColumn } from '@sveltier/ui';
 
-	type Position = {
-		symbol: string;
-		company: string;
-		quantity: number;
-		average: number;
+	type Product = {
+		name: string;
+		category: string;
+		stock: number;
+		cost: number;
 		price: number;
-		change: number;
+		trend: number;
 	};
 
-	const POSITIONS: Position[] = [
-		{
-			symbol: 'AAPL',
-			company: 'Apple Inc.',
-			quantity: 120,
-			average: 182.4,
-			price: 191.6,
-			change: 1.21
-		},
-		{
-			symbol: 'MSFT',
-			company: 'Microsoft Corporation',
-			quantity: 40,
-			average: 402.1,
-			price: 398.3,
-			change: -0.44
-		},
-		{
-			symbol: 'NVDA',
-			company: 'NVIDIA Corporation',
-			quantity: 65,
-			average: 118.9,
-			price: 131.2,
-			change: 2.87
-		}
+	const PRODUCTS: Product[] = [
+		{ name: 'Oak desk', category: 'Furniture', stock: 12, cost: 182, price: 340, trend: 1.2 },
+		{ name: 'Reading lamp', category: 'Lighting', stock: 40, cost: 21, price: 58, trend: -0.4 },
+		{ name: 'Wool rug', category: 'Textiles', stock: 65, cost: 74, price: 149, trend: 2.9 }
 	];
 
-	// Below 600px of its box, each row is a block: the symbol, the value and the change on the
-	// first line, the company under the symbol, the average left out, and every other column as
+	// Below 600px of its box, each row is a block: the product, its trend and its price on the
+	// first line, the category under the product, the cost left out, and every other column as
 	// its label and value.
-	const columns: TableColumn<Position>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true, sort: true },
-		{ key: 'company', label: 'Company', stack: 'secondary' },
-		{ key: 'quantity', label: 'Quantity', sort: true },
+	const columns: TableColumn<Product>[] = [
+		{ key: 'name', label: 'Product', rowHeader: true, sort: true },
+		{ key: 'category', label: 'Category', stack: 'secondary' },
+		{ key: 'stock', label: 'In stock', sort: true },
+		{ key: 'cost', label: 'Cost', stack: 'hidden', format: (cost) => cost.toFixed(2) },
 		{
-			key: 'average',
-			label: 'Average',
-			stack: 'hidden',
-			format: (average) => average.toFixed(2)
-		},
-		{ key: 'price', label: 'Price', format: (price) => price.toFixed(2) },
-		{
-			key: 'change',
-			label: 'Change',
-			stack: 'primary',
-			sort: true,
-			format: (change) => `${change > 0 ? '+' : ''}${change.toFixed(2)}%`
+			id: 'margin',
+			label: 'Margin',
+			value: (product) => 1 - product.cost / product.price,
+			format: (margin: number) => `${Math.round(margin * 100)}%`
 		},
 		{
-			id: 'value',
-			label: 'Value',
+			key: 'trend',
+			label: 'Trend',
 			stack: 'primary',
 			sort: true,
-			value: (position) => position.quantity * position.price,
-			format: (value: number) => value.toLocaleString('en', { maximumFractionDigits: 0 })
+			format: (trend) => `${trend > 0 ? '+' : ''}${trend.toFixed(1)}%`
+		},
+		{
+			key: 'price',
+			label: 'Price',
+			stack: 'primary',
+			sort: true,
+			format: (price) => price.toFixed(2)
 		}
 	];
 </script>
 
-<Table caption="Positions" {columns} items={POSITIONS} itemKey="symbol" stack="sm" />
+<Table caption="Products" {columns} items={PRODUCTS} itemKey="name" stack="sm" />

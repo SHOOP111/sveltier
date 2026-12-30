@@ -13,7 +13,7 @@
 		<ButtonGroup aria-label="Export">
 			<Button onclick={() => (message = 'Exported as CSV.')}>CSV</Button>
 			<Button onclick={() => (message = 'Exported as PDF.')}>PDF</Button>
-			<Button onclick={() => (message = 'Exported as OFX.')}>OFX</Button>
+			<Button onclick={() => (message = 'Exported as ODS.')}>ODS</Button>
 		</ButtonGroup>
 		<ButtonGroup variant="tonal" aria-label="Sort">
 			<Button icon aria-label="Sort ascending" onclick={() => (message = 'Sorted ascending.')}>
@@ -23,9 +23,9 @@
 				<Icon path={DOWN} />
 			</Button>
 		</ButtonGroup>
-		<ButtonGroup variant="flat" rounded="full" aria-label="Account number">
-			<Button onclick={() => (message = 'Account number shown.')}>Show</Button>
-			<Button onclick={() => (message = 'Account number copied.')}>
+		<ButtonGroup variant="flat" rounded="full" aria-label="Invite code">
+			<Button onclick={() => (message = 'Invite code shown.')}>Show</Button>
+			<Button onclick={() => (message = 'Invite code copied.')}>
 				{#snippet prepend()}<Icon path={COPY} />{/snippet}
 				Copy
 			</Button>

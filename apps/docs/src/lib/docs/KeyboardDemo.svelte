@@ -2,17 +2,17 @@
 	// A listbox: one tab stop, arrows and typeahead move focus, Enter or Space selects.
 	import { keymap, rovingFocus, typeahead } from '@sveltier/ui';
 
-	const CURRENCIES = [
-		'Australian dollar',
-		'Canadian dollar',
-		'Euro',
-		'Japanese yen',
-		'Pound sterling',
-		'Singapore dollar',
-		'Swiss franc',
-		'US dollar'
+	const COUNTRIES = [
+		'Australia',
+		'Canada',
+		'Egypt',
+		'Japan',
+		'Portugal',
+		'Singapore',
+		'Switzerland',
+		'Vietnam'
 	];
-	let selected = $state('Euro');
+	let selected = $state('Egypt');
 
 	function select(event: Event) {
 		const item = (event.target as HTMLElement).closest<HTMLElement>('[data-sv-item]');
@@ -26,20 +26,20 @@
 	<ul
 		class="docs-listbox"
 		role="listbox"
-		aria-label="Account currency"
+		aria-label="Country"
 		{@attach rovingFocus({ orientation: 'vertical' })}
 		{@attach typeahead()}
 		{@attach keymap({ Enter: select, ' ': select })}
 		onclick={select}
 	>
-		{#each CURRENCIES as currency (currency)}
+		{#each COUNTRIES as country (country)}
 			<li
 				class="docs-listbox__option"
 				role="option"
 				data-sv-item
-				aria-selected={selected === currency}
+				aria-selected={selected === country}
 			>
-				{currency}
+				{country}
 			</li>
 		{/each}
 	</ul>

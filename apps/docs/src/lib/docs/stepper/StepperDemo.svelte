@@ -1,11 +1,11 @@
 <script lang="ts">
-	// A transfer in three steps: Next and Back are the app's own buttons, and the done steps take
+	// Booking a room in three steps: Next and Back are the app's own buttons, and the done steps take
 	// the user back when clicked.
 	import { Button, Stepper, type StepperItem } from '@sveltier/ui';
 
 	const steps: StepperItem[] = [
-		{ value: 'details', label: 'Details', description: 'Amount and account' },
-		{ value: 'review', label: 'Review', description: 'Fees and arrival' },
+		{ value: 'details', label: 'Details', description: 'Room and time' },
+		{ value: 'review', label: 'Review', description: 'Guests and equipment' },
 		{ value: 'confirm', label: 'Confirm' }
 	];
 	let step = $state('review');
@@ -13,7 +13,7 @@
 </script>
 
 <div class="docs-demo">
-	<Stepper aria-label="Transfer" items={steps} bind:value={step} />
+	<Stepper aria-label="Booking" items={steps} bind:value={step} />
 	<div class="docs-demo__controls">
 		<Button
 			variant="text"

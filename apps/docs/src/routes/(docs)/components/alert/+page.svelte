@@ -19,7 +19,7 @@
 		<code>open</code> to false, so you can bind it and bring it back.
 	</p>
 	<AlertDemo />
-	<Code title="Payment.svelte" code={alertUsage} />
+	<Code title="UploadStatus.svelte" code={alertUsage} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>

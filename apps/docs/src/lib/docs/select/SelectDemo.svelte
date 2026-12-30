@@ -1,26 +1,26 @@
 <script lang="ts">
-	// Markets grouped by venue, one of them suspended, each with its pair's full name.
+	// Meeting rooms grouped by floor, one of them under repair, each with what it seats.
 	import { Select, type SelectOption } from '@sveltier/ui';
 
-	const MARKETS: SelectOption<string>[] = [
-		{ value: 'btc-usdt', label: 'BTC/USDT', description: 'Bitcoin', group: 'Binance' },
-		{ value: 'eth-usdt', label: 'ETH/USDT', description: 'Ether', group: 'Binance' },
-		{ value: 'sol-usdt', label: 'SOL/USDT', description: 'Solana', group: 'Binance' },
-		{ value: 'btc-usd', label: 'BTC/USD', description: 'Bitcoin', group: 'Coinbase' },
+	const ROOMS: SelectOption<string>[] = [
+		{ value: 'atlas', label: 'Atlas', description: '12 seats', group: 'Ground floor' },
+		{ value: 'birch', label: 'Birch', description: '6 seats', group: 'Ground floor' },
+		{ value: 'cedar', label: 'Cedar', description: '4 seats', group: 'Ground floor' },
+		{ value: 'delta', label: 'Delta', description: '8 seats', group: 'First floor' },
 		{
-			value: 'eth-usd',
-			label: 'ETH/USD',
-			description: 'Ether · suspended',
-			group: 'Coinbase',
+			value: 'ember',
+			label: 'Ember',
+			description: '10 seats · under repair',
+			group: 'First floor',
 			disabled: true
 		},
-		{ value: 'btc-eur', label: 'BTC/EUR', description: 'Bitcoin', group: 'Kraken' },
-		{ value: 'eth-eur', label: 'ETH/EUR', description: 'Ether', group: 'Kraken' }
+		{ value: 'fjord', label: 'Fjord', description: '20 seats', group: 'Top floor' },
+		{ value: 'grove', label: 'Grove', description: '6 seats', group: 'Top floor' }
 	];
-	let market = $state<string | null>('eth-usdt');
+	let room = $state<string | null>('birch');
 </script>
 
 <div class="docs-demo docs-ticket">
-	<Select label="Market" placeholder="Choose a market" options={MARKETS} bind:value={market} />
-	<p class="docs-dim">Value: {market ?? 'null'}</p>
+	<Select label="Meeting room" placeholder="Choose a room" options={ROOMS} bind:value={room} />
+	<p class="docs-dim">Value: {room ?? 'null'}</p>
 </div>

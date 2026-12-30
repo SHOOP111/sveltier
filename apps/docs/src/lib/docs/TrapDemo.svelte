@@ -19,13 +19,13 @@
 			aria-labelledby="trap-title"
 			{@attach focusTrap({ returnFocus: opener })}
 		>
-			<p class="docs-label" id="trap-title">Transfer</p>
+			<p class="docs-label" id="trap-title">New task</p>
 			<label class="docs-field">
-				<span>Amount</span>
-				<input inputmode="decimal" />
+				<span>Title</span>
+				<input />
 			</label>
 			<label class="docs-field">
-				<span>Reference</span>
+				<span>Owner</span>
 				<input />
 			</label>
 			<div class="docs-actions">

@@ -3,7 +3,7 @@
 
 	const toast = useToast();
 
-	async function exportTransactions() {
+	async function exportContacts() {
 		// Stays until it is closed, or until the export is ready.
 		const id = toast.show('Preparing your export…', { duration: 0 });
 		await new Promise((done) => setTimeout(done, 3000)); // … the export
@@ -12,4 +12,4 @@
 	}
 </script>
 
-<Button variant="outlined" onclick={exportTransactions}>Export transactions</Button>
+<Button variant="outlined" onclick={exportContacts}>Export contacts</Button>

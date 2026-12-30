@@ -1,20 +1,20 @@
 <script>
-	import { mdiBriefcase, mdiChartLine, mdiSwapHorizontal } from '@mdi/js';
+	import { mdiAccountGroup, mdiEmail, mdiFolder } from '@mdi/js';
 	import { AppBar, AppFooter, AppLayout, BottomNavigation, Main } from '@sveltier/ui';
 
 	let { children } = $props();
 
 	const items = [
-		{ label: 'Markets', href: '/markets', icon: mdiChartLine, current: true },
-		{ label: 'Trade', href: '/trade', icon: mdiSwapHorizontal },
-		{ label: 'Portfolio', href: '/portfolio', icon: mdiBriefcase }
+		{ label: 'Projects', href: '/projects', icon: mdiFolder, current: true },
+		{ label: 'Messages', href: '/messages', icon: mdiEmail },
+		{ label: 'People', href: '/people', icon: mdiAccountGroup }
 	];
 </script>
 
 <!-- Below 960px, the bars give the page the whole screen while it is read on. -->
 <AppLayout>
-	<AppBar title="Desk" hideOnScroll="md" />
+	<AppBar title="Studio" hideOnScroll="md" />
 	<Main>{@render children()}</Main>
-	<AppFooter sticky hideOnScroll="md">Prices delayed 15 minutes</AppFooter>
+	<AppFooter sticky hideOnScroll="md">All changes saved</AppFooter>
 	<BottomNavigation {items} hideOnScroll="md" />
 </AppLayout>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A trade date and a holding period, weekends ruled out as a market closes on them, with
+	// An appointment and the dates of a project, weekends ruled out as days off, with
 	// the values they hold.
 	import { DatePicker, DateRangePicker } from '@sveltier/ui';
 
@@ -13,10 +13,15 @@
 
 <div class="docs-demo docs-ticket">
 	{#if range}
-		<DateRangePicker label="Holding period" isDateDisabled={weekend} bind:start bind:end />
+		<DateRangePicker label="Project dates" isDateDisabled={weekend} bind:start bind:end />
 		<p class="docs-dim">start: {start ?? 'null'}, end: {end ?? 'null'}</p>
 	{:else}
-		<DatePicker label="Trade date" hint="Weekdays only" isDateDisabled={weekend} bind:value={day} />
+		<DatePicker
+			label="Appointment"
+			hint="Weekdays only"
+			isDateDisabled={weekend}
+			bind:value={day}
+		/>
 		<p class="docs-dim">value: {day ?? 'null'}</p>
 	{/if}
 </div>

@@ -77,11 +77,11 @@
 	<h2 id="subtree">A part of the page in another locale</h2>
 	<p>
 		<code>LocaleProvider</code> gives what is inside it its own settings: an app in Vietnamese can show
-		a market table with figures written as exchanges write them. Everything it leaves out comes from the
-		provider above, messages included, so the table's labels stay in the app's language. It renders no
-		element.
+		a table with figures written as its English readers write them. Everything it leaves out comes from
+		the provider above, messages included, so the table's labels stay in the app's language. It renders
+		no element.
 	</p>
-	<Code title="Markets.svelte" code={localeSubtree} />
+	<Code title="Products.svelte" code={localeSubtree} />
 	<ApiTable label="LocaleProvider props" rows={LOCALE_PROVIDER_PROPS} />
 
 	<h2 id="messages">Messages</h2>

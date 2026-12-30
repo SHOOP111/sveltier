@@ -1,29 +1,24 @@
 <script lang="ts">
 	import { Table, type TableColumn } from '@sveltier/ui';
 
-	type Company = { symbol: string; name: string; price: number; change: number };
+	type Project = { id: string; name: string; client: string; tasks: number; done: number };
 
-	let { companies }: { companies: Company[] } = $props();
+	let { projects }: { projects: Project[] } = $props();
 
-	const columns: TableColumn<Company>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		{ key: 'name', label: 'Company', stack: 'secondary' },
-		{ key: 'price', label: 'Price', stack: 'primary', format: (price) => price.toFixed(2) },
-		{
-			key: 'change',
-			label: 'Change',
-			stack: 'primary',
-			format: (change) => `${change > 0 ? '+' : ''}${change.toFixed(2)}%`
-		}
+	const columns: TableColumn<Project>[] = [
+		{ key: 'name', label: 'Project', rowHeader: true },
+		{ key: 'client', label: 'Client', stack: 'secondary' },
+		{ key: 'tasks', label: 'Tasks', stack: 'primary' },
+		{ key: 'done', label: 'Done', stack: 'primary', format: (done) => `${done}%` }
 	];
 </script>
 
-<!-- The symbol is the link; a press anywhere on the row, or on the block on a phone, follows it. -->
+<!-- The name is the link; a press anywhere on the row, or on the block on a phone, follows it. -->
 <Table
-	caption="Companies"
+	caption="Projects"
 	{columns}
-	items={companies}
-	itemKey="symbol"
+	items={projects}
+	itemKey="id"
 	stack="sm"
-	rowHref={(company) => `/companies/${company.symbol}`}
+	rowHref={(project) => `/projects/${project.id}`}
 />

@@ -27,6 +27,6 @@
 		</Button>
 	</div>
 	<p>
-		Savings <Badge content="New" /> · Disputes <Badge content={2} label="open" color="warning" />
+		Calendar <Badge content="New" /> · Reviews <Badge content={2} label="open" color="warning" />
 	</p>
 </div>

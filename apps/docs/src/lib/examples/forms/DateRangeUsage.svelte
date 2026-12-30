@@ -6,4 +6,4 @@
 </script>
 
 <!-- The first day chosen is the start, the second the end; the form gets both under one name. -->
-<DateRangePicker label="Holding period" name="period" bind:start bind:end />
+<DateRangePicker label="Project dates" name="period" bind:start bind:end />

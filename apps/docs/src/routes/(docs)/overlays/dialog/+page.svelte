@@ -20,7 +20,7 @@
 		that opened it and shrinks back into it as it closes.
 	</p>
 	<DialogDemo />
-	<Code title="DeleteCard.svelte" code={dialogUsage} />
+	<Code title="DeleteProject.svelte" code={dialogUsage} />
 
 	<h2 id="open">Opening from code</h2>
 	<p>

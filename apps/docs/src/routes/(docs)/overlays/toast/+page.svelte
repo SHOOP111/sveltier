@@ -29,7 +29,7 @@
 		shows them; there is nothing else to add to the page.
 	</p>
 	<ToastDemo />
-	<Code title="SendPayment.svelte" code={toastUsage} />
+	<Code title="ArchiveMessage.svelte" code={toastUsage} />
 
 	<h2 id="options">Options</h2>
 	<ul>
@@ -54,7 +54,7 @@
 		<code>show()</code> returns the toast's id, and <code>dismiss(id)</code> closes it early, for example
 		once the work it waits for is done.
 	</p>
-	<Code title="ExportTransactions.svelte" code={toastDismiss} />
+	<Code title="ExportContacts.svelte" code={toastDismiss} />
 
 	<h2 id="dialogs">Inside dialogs</h2>
 	<p>

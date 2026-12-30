@@ -17,7 +17,7 @@
 		Sveltier's Dialog and Sheet will be built the same way.
 	</p>
 	<ModalDemo />
-	<Code title="TransferSheet.svelte" code={modalExample} />
+	<Code title="BookingSheet.svelte" code={modalExample} />
 
 	<h2 id="portal">Portal</h2>
 	<p>

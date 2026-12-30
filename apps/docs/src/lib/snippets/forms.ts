@@ -37,7 +37,7 @@ export { default as comboboxLong } from '../examples/forms/ComboboxLong.svelte?r
 
 export { default as datePickerUsage } from '../examples/forms/DatePickerUsage.svelte?raw';
 
-export { default as datePickerTradingDays } from '../examples/forms/DatePickerTradingDays.svelte?raw';
+export { default as datePickerWorkdays } from '../examples/forms/DatePickerWorkdays.svelte?raw';
 
 export { default as dateRangeUsage } from '../examples/forms/DateRangeUsage.svelte?raw';
 

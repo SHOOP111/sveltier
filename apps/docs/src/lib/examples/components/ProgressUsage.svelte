@@ -5,6 +5,6 @@
 	let { uploaded } = $props();
 </script>
 
-<ProgressLinear value={uploaded} label="Uploading statement" />
+<ProgressLinear value={uploaded} label="Uploading photo" />
 <ProgressCircular value={62} size="lg">62%</ProgressCircular>
-<ProgressCircular indeterminate label="Loading accounts" />
+<ProgressCircular indeterminate label="Loading projects" />

@@ -1,6 +1,6 @@
 <script>
 	import { page } from '$app/state';
-	import { mdiBriefcase, mdiChartLine, mdiSwapHorizontal } from '@mdi/js';
+	import { mdiAccountGroup, mdiEmail, mdiFolder } from '@mdi/js';
 	import {
 		AppBar,
 		AppFooter,
@@ -14,9 +14,9 @@
 	let { children } = $props();
 
 	const pages = [
-		{ label: 'Markets', href: '/markets', icon: mdiChartLine },
-		{ label: 'Trade', href: '/trade', icon: mdiSwapHorizontal },
-		{ label: 'Portfolio', href: '/portfolio', icon: mdiBriefcase }
+		{ label: 'Projects', href: '/projects', icon: mdiFolder },
+		{ label: 'Messages', href: '/messages', icon: mdiEmail },
+		{ label: 'People', href: '/people', icon: mdiAccountGroup }
 	];
 	// The page shown is current, in the bar and at the bottom alike.
 	const items = $derived(
@@ -35,10 +35,10 @@
 
 <AppLayout>
 	<AppBar nav={links}>
-		{#snippet prepend()}<a href="/">Desk</a>{/snippet}
+		{#snippet prepend()}<a href="/">Studio</a>{/snippet}
 	</AppBar>
 	<Main>{@render children()}</Main>
-	<AppFooter>Prices delayed 15 minutes</AppFooter>
+	<AppFooter>All changes saved</AppFooter>
 	<!-- On a phone: the same destinations along the bottom, under the footer's line. -->
 	<BottomNavigation {items} />
 </AppLayout>

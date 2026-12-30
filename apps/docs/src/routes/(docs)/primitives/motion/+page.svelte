@@ -55,7 +55,7 @@
 		and transform, and the tokens make them instant under reduced motion.
 	</p>
 	<TransitionDemo />
-	<Code title="Receipt.svelte" code={transitionExample} />
+	<Code title="Invitation.svelte" code={transitionExample} />
 	<ApiTable label="transition options" rows={TRANSITION_OPTIONS} />
 
 	<h2 id="from-where-it-was">From where it was</h2>
@@ -72,7 +72,7 @@
 		order, up to 89 rows; a longer table jumps, so it sorts fast.
 	</p>
 	<MoveDemo />
-	<Code title="Watchlist.svelte" code={moveExample} />
+	<Code title="Visits.svelte" code={moveExample} />
 
 	<h2 id="springs">Springs</h2>
 	<p>
@@ -82,7 +82,7 @@
 		reduced motion, every update lands at once.
 	</p>
 	<SpringDemo />
-	<Code title="Balance.svelte" code={springExample} />
+	<Code title="Counter.svelte" code={springExample} />
 	<ApiTable label="spring and presets" rows={SPRING_API} />
 
 	<h2 id="script">Timing in script</h2>
@@ -91,6 +91,6 @@
 		and for Svelte's <code>Tween</code>. Like the CSS, it follows the theme in scope and drops to
 		0.01ms under reduced motion.
 	</p>
-	<Code title="price-cell.ts" lang="ts" code={motionExample} />
+	<Code title="live-cell.ts" lang="ts" code={motionExample} />
 	<ApiTable label="timing helpers" rows={MOTION_API} />
 </DocPage>

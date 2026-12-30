@@ -1,4 +1,4 @@
-// The example app of the App layout page: a small bank whose pages are routes under
+// The example app of the App layout page: a small team's workspace whose pages are routes under
 // /examples/app-layout/[corner]/[page]. The corner says which part is written first.
 
 export const CORNERS = ['bar', 'drawer'] as const;
@@ -13,21 +13,13 @@ export interface ExamplePage {
 
 export const PAGES: ExamplePage[] = [
 	{ id: 'overview', title: 'Overview', icon: 'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z' },
+	{ id: 'projects', title: 'Projects', icon: 'M3 5h7l2 2h9v12H3z' },
 	{
-		id: 'accounts',
-		title: 'Accounts',
-		icon: 'M12 2 2 7v2h20V7zM4 11h3v7H4zm6.5 0h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z'
+		id: 'messages',
+		title: 'Messages',
+		icon: 'M3 6h18v12H3zm2 2v.5l7 4.5 7-4.5V8zm0 2.9V16h14v-5.1l-7 4.5z'
 	},
-	{
-		id: 'payments',
-		title: 'Payments',
-		icon: 'M4 7h12.2l-3.6-3.6L14 2l6 6-6 6-1.4-1.4 3.6-3.6H4zm16 10H7.8l3.6 3.6L10 22l-6-6 6-6 1.4 1.4L7.8 15H20z'
-	},
-	{
-		id: 'cards',
-		title: 'Cards',
-		icon: 'M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2H2zm0 5h20v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z'
-	},
+	{ id: 'files', title: 'Files', icon: 'M6 2h8l5 5v15H6zm2 2v16h9V8h-4V4z' },
 	{
 		id: 'settings',
 		title: 'Settings',

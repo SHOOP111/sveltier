@@ -2,9 +2,9 @@
 	import { Button, Divider } from '@sveltier/ui';
 </script>
 
-<p>Available</p>
+<p>To do</p>
 <Divider />
-<p>Pending</p>
+<p>Done</p>
 
 <!-- In a row, a vertical divider is as tall as the row. -->
 <div style="display: flex">

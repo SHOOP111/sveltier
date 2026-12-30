@@ -15,7 +15,7 @@
 			type="email"
 			name="email"
 			autocomplete="email"
-			hint="Receipts go to this address"
+			hint="Invitations go to this address"
 			required
 			bind:value={email}
 		/>

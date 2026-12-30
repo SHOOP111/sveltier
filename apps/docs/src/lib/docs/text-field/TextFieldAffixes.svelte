@@ -6,7 +6,7 @@
 
 <div class="docs-demo">
 	<div class="docs-grid-2">
-		<TextField label="Search" type="search" placeholder="Payees, notes, amounts">
+		<TextField label="Search" type="search" placeholder="People, notes, files">
 			{#snippet prepend()}<Glyph name="search" />{/snippet}
 		</TextField>
 		<TextField label="Website" placeholder="example.com">

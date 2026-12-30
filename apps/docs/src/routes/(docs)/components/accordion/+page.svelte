@@ -20,7 +20,7 @@
 		<code>null</code> when all are closed. Opening a section closes the one that was open.
 	</p>
 	<AccordionDemo />
-	<Code title="TransferQuestions.svelte" code={accordionUsage} />
+	<Code title="DeliveryQuestions.svelte" code={accordionUsage} />
 
 	<h2 id="multiple">Several open at once</h2>
 	<p>

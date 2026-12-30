@@ -2,7 +2,7 @@
 	import { DatePicker } from '@sveltier/ui';
 
 	const HOLIDAYS = new Set(['2026-12-25', '2027-01-01']);
-	// Markets close on weekends and holidays: those days can be reached, not chosen.
+	// Nothing is delivered on weekends and holidays: those days can be reached, not chosen.
 	const closed = (date: string) =>
 		[0, 6].includes(new Date(date).getUTCDay()) || HOLIDAYS.has(date);
 
@@ -10,7 +10,7 @@
 </script>
 
 <DatePicker
-	label="Settlement date"
+	label="Delivery date"
 	min="2026-10-01"
 	max="2027-03-31"
 	isDateDisabled={closed}

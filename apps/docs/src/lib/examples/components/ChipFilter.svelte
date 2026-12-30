@@ -1,8 +1,8 @@
 <script>
 	import { Chip } from '@sveltier/ui';
-	let card = $state(true);
-	let transfer = $state(false);
+	let images = $state(true);
+	let documents = $state(false);
 </script>
 
-<Chip bind:selected={card}>Card</Chip>
-<Chip bind:selected={transfer}>Transfer</Chip>
+<Chip bind:selected={images}>Images</Chip>
+<Chip bind:selected={documents}>Documents</Chip>

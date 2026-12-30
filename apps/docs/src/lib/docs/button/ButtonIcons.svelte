@@ -8,10 +8,10 @@
 	<div class="docs-actions">
 		<Button>
 			{#snippet prepend()}<Glyph name="plus" />{/snippet}
-			New transfer
+			New project
 		</Button>
 		<Button variant="tonal">
-			Statement
+			Report
 			{#snippet append()}<Glyph name="download" />{/snippet}
 		</Button>
 		<Button variant="outlined">

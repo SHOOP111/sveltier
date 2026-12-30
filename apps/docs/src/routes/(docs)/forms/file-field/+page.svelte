@@ -32,7 +32,7 @@
 		colour while a file is dragged over it. With <code>multiple</code>, the user can choose or drop
 		several at once.
 	</p>
-	<Code title="Statements.svelte" code={fileFieldDrop} />
+	<Code title="Photos.svelte" code={fileFieldDrop} />
 
 	<h2 id="validation">Validation</h2>
 	<p>

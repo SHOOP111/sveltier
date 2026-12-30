@@ -43,7 +43,7 @@
 			{@attach dismissable({ ondismiss: () => (open = false), inside: [trigger, controls] })}
 		>
 			<strong>Alex Morgan</strong>
-			<span class="docs-dim">Private banking</span>
+			<span class="docs-dim">Design team</span>
 		</div>
 	{/if}
 	<p class="docs-dim">

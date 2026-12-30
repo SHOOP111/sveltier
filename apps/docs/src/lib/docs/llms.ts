@@ -30,7 +30,7 @@ import {
 	checkboxUsage,
 	calendarUsage,
 	comboboxUsage,
-	datePickerTradingDays,
+	datePickerWorkdays,
 	dateRangeUsage,
 	fieldUsage,
 	formSvelteKit,
@@ -235,7 +235,7 @@ const FORMS: Entry[] = [
 		name: 'DatePicker',
 		path: 'forms/date-picker',
 		types: ['DatePickerProps', 'DateLimits'],
-		example: datePickerTradingDays
+		example: datePickerWorkdays
 	},
 	{
 		name: 'DateRangePicker',

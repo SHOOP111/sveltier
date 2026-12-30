@@ -17,7 +17,7 @@
 		The previous and next steps are disabled at the ends.
 	</p>
 	<PaginationDemo />
-	<Code title="Transactions.svelte" code={paginationUsage} />
+	<Code title="Messages.svelte" code={paginationUsage} />
 
 	<h2 id="links">Pages that load by address</h2>
 	<p>

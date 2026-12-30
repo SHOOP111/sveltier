@@ -1,18 +1,17 @@
 <script lang="ts">
 	import { Button } from '@sveltier/ui';
 
-	let { address, accounts, onopen }: { address: string; accounts: number; onopen: () => void } =
-		$props();
+	let { name, projects, onopen }: { name: string; projects: number; onopen: () => void } = $props();
 </script>
 
-<!-- A table cell on a phone: the address opens the wallet, its label in line with the text under it. -->
-<div class="wallet">
-	<Button variant="text" size="xs" density="dense" flush onclick={onopen}>{address}</Button>
-	<span>{accounts} accounts</span>
+<!-- A table cell on a phone: the name opens the person, its label in line with the text under it. -->
+<div class="person">
+	<Button variant="text" size="xs" density="dense" flush onclick={onopen}>{name}</Button>
+	<span>{projects} projects</span>
 </div>
 
 <style>
-	.wallet {
+	.person {
 		display: grid;
 		gap: var(--sv-space-2);
 	}

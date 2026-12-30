@@ -8,7 +8,7 @@
 		const file = files[0];
 		if (!file) return;
 		const backup = JSON.parse(await file.text());
-		message = `${backup.orders.length} orders restored`;
+		message = `${backup.notes.length} notes restored`;
 	}
 </script>
 

@@ -57,7 +57,7 @@
 		removes with <code>closeLabel</code>. A chip that is itself a button or a link cannot also be
 		closable, since one control would sit inside another; put the action in a Button next to it.
 	</p>
-	<Code title="Currencies.svelte" code={chipClosable} />
+	<Code title="Labels.svelte" code={chipClosable} />
 
 	<h2 id="hint">A hint on a tag</h2>
 	<p>
@@ -66,7 +66,7 @@
 		describes it on hover and on focus. A <code>title</code> shows to neither touch nor keyboard users.
 		Keep the hint short and the tag's own text meaningful.
 	</p>
-	<Code title="SimTag.svelte" code={chipHint} />
+	<Code title="BetaTag.svelte" code={chipHint} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>

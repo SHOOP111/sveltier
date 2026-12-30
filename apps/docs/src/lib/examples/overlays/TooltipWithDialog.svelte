@@ -4,9 +4,9 @@
 </script>
 
 <!-- One control, two overlays: spread both sets of attributes onto it. -->
-<Dialog title="Rename the account">
+<Dialog title="Rename the project">
 	{#snippet trigger(dialog)}
-		<Tooltip text="Rename the account">
+		<Tooltip text="Rename the project">
 			{#snippet trigger(tooltip)}
 				<Button {...dialog} {...tooltip} icon variant="text" aria-label="Rename">
 					<Icon path={mdiPencil} />
@@ -14,5 +14,5 @@
 			{/snippet}
 		</Tooltip>
 	{/snippet}
-	<TextField label="Account name" />
+	<TextField label="Project name" />
 </Dialog>

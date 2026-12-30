@@ -52,10 +52,10 @@ test.describe('on a phone', () => {
 		const drawer = page.getByRole('dialog', { name: 'Navigation' });
 		await expect(drawer).toBeVisible();
 		await expect(menu).toHaveAttribute('aria-expanded', 'true');
-		await drawer.getByRole('link', { name: 'Payments' }).click();
+		await drawer.getByRole('link', { name: 'Messages' }).click();
 		await expect(drawer).toBeHidden();
-		await expect(page).toHaveURL(/\/examples\/app-layout\/bar\/payments$/);
-		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Payments');
+		await expect(page).toHaveURL(/\/examples\/app-layout\/bar\/messages$/);
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Messages');
 	});
 });
 
@@ -68,7 +68,7 @@ test('the rail narrows the drawer to its icons, and the links keep their names',
 	const wide = (await drawer.boundingBox())!.width;
 	await page.getByRole('button', { name: 'Collapse' }).click();
 	await expect.poll(async () => (await drawer.boundingBox())!.width).toBeLessThan(wide / 3);
-	await expect(drawer.getByRole('link', { name: 'Payments' })).toBeVisible();
+	await expect(drawer.getByRole('link', { name: 'Messages' })).toBeVisible();
 });
 
 test('the docs page shows the example on a desktop and on a phone', async ({ page }) => {

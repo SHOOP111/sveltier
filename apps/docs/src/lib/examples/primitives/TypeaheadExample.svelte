@@ -4,11 +4,11 @@
 
 <ul
 	role="listbox"
-	aria-label="Currency"
+	aria-label="Country"
 	{@attach rovingFocus({ orientation: 'vertical' })}
 	{@attach typeahead()}
 >
-	<li role="option" data-sv-item aria-selected="true">Euro</li>
-	<li role="option" data-sv-item aria-selected="false">Pound sterling</li>
+	<li role="option" data-sv-item aria-selected="true">Egypt</li>
+	<li role="option" data-sv-item aria-selected="false">Portugal</li>
 	…
 </ul>

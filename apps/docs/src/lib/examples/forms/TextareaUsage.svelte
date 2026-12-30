@@ -5,9 +5,9 @@
 
 <!-- Grows with its text from 2 to 8 lines, then scrolls. -->
 <Textarea
-	label="Note to the payee"
+	label="Note to the team"
 	name="note"
-	hint="They see it on their statement"
+	hint="Everyone on the project sees it"
 	maxlength={280}
 	rows={2}
 	autoGrow

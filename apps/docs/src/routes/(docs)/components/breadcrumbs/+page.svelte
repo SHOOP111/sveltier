@@ -27,7 +27,7 @@
 			]}
 		/>
 	</div>
-	<Code title="Statement.svelte" code={breadcrumbsUsage} />
+	<Code title="Brief.svelte" code={breadcrumbsUsage} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>

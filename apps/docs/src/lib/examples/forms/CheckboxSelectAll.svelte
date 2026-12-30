@@ -1,8 +1,8 @@
 <script>
 	import { Checkbox } from '@sveltier/ui';
 
-	const DOCUMENTS = ['Statements', 'Tax forms', 'Trade confirmations'];
-	let chosen = $state(['Statements']);
+	const DOCUMENTS = ['Reports', 'Meeting notes', 'Contracts'];
+	let chosen = $state(['Reports']);
 	const all = $derived(chosen.length === DOCUMENTS.length);
 </script>
 

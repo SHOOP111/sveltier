@@ -11,19 +11,19 @@ async function open(page: Page, path: string) {
 
 test('a loading button ignores a second press', async ({ page }) => {
 	await open(page, '/components/button');
-	const pay = page.getByRole('button', { name: /^Pay invoice/ });
+	const pay = page.getByRole('button', { name: /^Send invitation/ });
 	await pay.click();
 	await pay.click({ force: true });
 	await expect(pay).toHaveAttribute('aria-disabled', 'true');
-	await expect(pay).toHaveAccessibleName('Pay invoice Loading');
-	await expect(page.getByText('Paid 1 time.')).toBeVisible();
+	await expect(pay).toHaveAccessibleName('Send invitation Loading');
+	await expect(page.getByText('Sent 1 time.')).toBeVisible();
 	await expect(pay).not.toHaveAttribute('aria-disabled');
-	await expect(page.getByText(/Paid 2 times/)).toHaveCount(0);
+	await expect(page.getByText(/Sent 2 times/)).toHaveCount(0);
 });
 
 test('a button is pressed with the keyboard and keeps focus while it loads', async ({ page }) => {
 	await open(page, '/components/button');
-	const pay = page.getByRole('button', { name: /^Pay invoice/ });
+	const pay = page.getByRole('button', { name: /^Send invitation/ });
 	await pay.focus();
 	await page.keyboard.press('Enter');
 	await expect(pay).toHaveAttribute('aria-disabled', 'true');
@@ -34,7 +34,7 @@ test('a button is pressed with the keyboard and keeps focus while it loads', asy
 	await page.keyboard.press('Tab');
 	await expect(pay).not.toBeFocused();
 	await expect(disabled).not.toBeFocused();
-	await expect(page.getByText('Paid 1 time.')).toBeVisible();
+	await expect(page.getByText('Sent 1 time.')).toBeVisible();
 });
 
 test('the API table is generated from the types', async ({ page }) => {
@@ -52,7 +52,7 @@ test('the API table is generated from the types', async ({ page }) => {
 
 test('icons are hidden from assistive technology unless labelled', async ({ page }) => {
 	await open(page, '/components/icon');
-	await expect(page.getByRole('img', { name: 'Card payment' })).toBeVisible();
+	await expect(page.getByRole('img', { name: 'By email' })).toBeVisible();
 	const decorative = page.locator('.sv-icon[aria-hidden="true"]');
 	expect(await decorative.count()).toBeGreaterThan(10);
 });
@@ -79,30 +79,30 @@ test('an avatar falls back to its initials when the picture fails', async ({ pag
 
 test('filter chips toggle and removable chips go away', async ({ page }) => {
 	await open(page, '/components/chip');
-	const transfer = page.getByRole('button', { name: 'Transfer', exact: true });
-	await expect(transfer).toHaveAttribute('aria-pressed', 'false');
-	await transfer.click();
-	await expect(transfer).toHaveAttribute('aria-pressed', 'true');
-	await expect(page.getByText('2 of 4 transaction types shown.')).toBeVisible();
-	await page.getByRole('button', { name: 'Remove GBP' }).click();
-	await expect(page.getByRole('button', { name: 'Remove GBP' })).toHaveCount(0);
-	await expect(page.getByRole('group', { name: 'Watched currencies' })).not.toContainText('GBP');
+	const documents = page.getByRole('button', { name: 'Document', exact: true });
+	await expect(documents).toHaveAttribute('aria-pressed', 'false');
+	await documents.click();
+	await expect(documents).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.getByText('2 of 4 file types shown.')).toBeVisible();
+	await page.getByRole('button', { name: 'Remove urgent' }).click();
+	await expect(page.getByRole('button', { name: 'Remove urgent' })).toHaveCount(0);
+	await expect(page.getByRole('group', { name: 'Labels' })).not.toContainText('urgent');
 });
 
 test('a progress bar reports how far the upload has got', async ({ page }) => {
 	await open(page, '/components/progress');
-	const bar = page.getByRole('progressbar', { name: 'Uploading statement' });
+	const bar = page.getByRole('progressbar', { name: 'Uploading photo' });
 	await expect(bar).toHaveAttribute('aria-valuenow', '0');
-	await page.getByRole('button', { name: 'Upload statement' }).click();
+	await page.getByRole('button', { name: 'Upload photo' }).click();
 	await expect(bar).toHaveAttribute('aria-valuenow', '100');
-	await expect(page.getByRole('progressbar', { name: 'Syncing transactions' })).not.toHaveAttribute(
+	await expect(page.getByRole('progressbar', { name: 'Syncing files' })).not.toHaveAttribute(
 		'aria-valuenow'
 	);
 });
 
 test('a skeleton holds the place of content while its region is busy', async ({ page }) => {
 	await open(page, '/components/skeleton');
-	const card = page.getByRole('region', { name: 'Latest transfer' });
+	const card = page.getByRole('region', { name: 'Latest message' });
 	await expect(card).toHaveAttribute('aria-busy', 'true');
 	await expect(card.locator('.sv-skeleton')).toHaveCount(3);
 	await page.getByRole('button', { name: 'Finish loading' }).click();
@@ -112,8 +112,8 @@ test('a skeleton holds the place of content while its region is busy', async ({ 
 
 test('an error alert is announced at once and a closed alert can come back', async ({ page }) => {
 	await open(page, '/components/alert');
-	await expect(page.getByRole('alert').filter({ hasText: 'Payment declined' })).toBeVisible();
-	await expect(page.getByRole('status').filter({ hasText: 'Transfer sent' })).toBeVisible();
+	await expect(page.getByRole('alert').filter({ hasText: 'Upload failed' })).toBeVisible();
+	await expect(page.getByRole('status').filter({ hasText: 'Invitation sent' })).toBeVisible();
 	await page.getByRole('button', { name: 'Dismiss tip' }).click();
 	await expect(page.getByText('Tip: press')).toHaveCount(0);
 	await page.getByRole('button', { name: 'Show the tip again' }).click();
@@ -122,17 +122,17 @@ test('an error alert is announced at once and a closed alert can come back', asy
 
 test('a card titled with a level is in the page outline', async ({ page }) => {
 	await open(page, '/components/card');
-	await expect(page.getByRole('heading', { level: 3, name: 'Savings' })).toBeVisible();
-	await expect(page.getByRole('button', { name: 'Savings options' })).toBeVisible();
-	await expect(page.getByRole('button', { name: 'Add money' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 3, name: 'Website redesign' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Project options' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Open board' })).toBeVisible();
 });
 
 test('a navigation list marks the row the user picked', async ({ page }) => {
 	await open(page, '/components/list');
-	const nav = page.getByRole('navigation', { name: 'Banking' });
-	await nav.getByRole('button', { name: 'Cards' }).click();
-	await expect(page.getByText('Showing Cards.')).toBeVisible();
-	await expect(nav.getByRole('button', { name: 'Loans' })).toBeDisabled();
+	const nav = page.getByRole('navigation', { name: 'Workspace' });
+	await nav.getByRole('button', { name: 'Projects' }).click();
+	await expect(page.getByText('Showing Projects.')).toBeVisible();
+	await expect(nav.getByRole('button', { name: 'Archive' })).toBeDisabled();
 	expect(await nav.getByRole('listitem').count()).toBe(4);
 });
 
@@ -162,18 +162,18 @@ test('a segmented control picks with the arrow keys and skips disabled options',
 
 test('tabs show the panel of the tab the arrow keys reach', async ({ page }) => {
 	await open(page, '/components/tabs');
-	const tabs = page.getByRole('tablist', { name: 'Account' });
+	const tabs = page.getByRole('tablist', { name: 'Project' });
 	await tabs.getByRole('tab', { name: 'Overview' }).focus();
 	await page.keyboard.press('ArrowRight');
 	await expect(tabs.getByRole('tab', { name: 'Activity' })).toHaveAttribute(
 		'aria-selected',
 		'true'
 	);
-	await expect(page.getByRole('tabpanel', { name: 'Activity' })).toContainText('14 payments');
+	await expect(page.getByRole('tabpanel', { name: 'Activity' })).toContainText('14 comments');
 	await page.keyboard.press('End');
-	await expect(tabs.getByRole('tab', { name: 'Statements' })).toBeFocused();
+	await expect(tabs.getByRole('tab', { name: 'Files' })).toBeFocused();
 	await page.keyboard.press('Tab');
-	await expect(page.getByRole('tabpanel', { name: 'Statements' })).toBeFocused();
+	await expect(page.getByRole('tabpanel', { name: 'Files' })).toBeFocused();
 });
 
 test('an accordion shows one answer at a time, and its disabled question stays shut', async ({
@@ -181,15 +181,15 @@ test('an accordion shows one answer at a time, and its disabled question stays s
 }) => {
 	await open(page, '/components/accordion');
 	const demo = page.locator('.docs-demo').first();
-	await expect(demo.getByText('Transfers in euros are free')).toBeVisible();
-	await demo.getByText('How long does a transfer take?').click();
-	await expect(demo.getByText('Most transfers arrive the same day')).toBeVisible();
-	await expect(demo.getByText('Transfers in euros are free')).toBeHidden();
+	await expect(demo.getByText('Delivery is free')).toBeVisible();
+	await demo.getByText('How long does delivery take?').click();
+	await expect(demo.getByText('Most parcels arrive the next working day')).toBeVisible();
+	await expect(demo.getByText('Delivery is free')).toBeHidden();
 	await expect(demo.getByText('Open: "timing"')).toBeVisible();
-	await demo.getByText('Can I pay in instalments?').click();
-	await expect(demo.getByText('Instalments are not available yet.')).toBeHidden();
+	await demo.getByText('Can I pick a time slot?').click();
+	await expect(demo.getByText('Time slots are not available yet.')).toBeHidden();
 	// Enter on a header closes its open section.
-	await demo.locator('summary', { hasText: 'How long does a transfer take?' }).focus();
+	await demo.locator('summary', { hasText: 'How long does delivery take?' }).focus();
 	await page.keyboard.press('Enter');
 	await expect(demo.getByText('Open: null')).toBeVisible();
 });
@@ -219,36 +219,36 @@ test('a pagination moves through the pages and disables its steps at the ends', 
 		'aria-current',
 		'page'
 	);
-	await expect(page.getByText('Showing transactions 11–20 of 87')).toBeVisible();
+	await expect(page.getByText('Showing messages 11–20 of 87')).toBeVisible();
 	await pages.getByRole('button', { name: 'Page 9', exact: true }).click();
 	await expect(pages.getByRole('button', { name: 'Next page' })).toBeDisabled();
-	await expect(page.getByText('Showing transactions 81–87 of 87')).toBeVisible();
+	await expect(page.getByText('Showing messages 81–87 of 87')).toBeVisible();
 });
 
 test('a tree opens with the arrow keys and selects with Enter, not on focus', async ({ page }) => {
 	await open(page, '/components/tree');
-	const tree = page.locator('.docs-demo').getByRole('tree', { name: 'Watchlists' });
+	const tree = page.locator('.docs-demo').getByRole('tree', { name: 'Documents' });
 	const node = (name: string) => tree.getByRole('treeitem', { name, exact: true });
-	await node('Majors').focus();
+	await node('Brand guide').focus();
 	await page.keyboard.press('ArrowDown');
 	await page.keyboard.press('ArrowDown');
-	await expect(node('Perpetuals')).toBeFocused();
+	await expect(node('Screens')).toBeFocused();
 	await page.keyboard.press('ArrowRight');
 	await page.keyboard.press('ArrowRight');
-	await expect(node('OKX')).toBeFocused();
-	await expect(page.getByText('Selected: "majors"')).toBeVisible();
+	await expect(node('Phone')).toBeFocused();
+	await expect(page.getByText('Selected: "brand"')).toBeVisible();
 	await page.keyboard.press('Enter');
-	await expect(page.getByText('Selected: "okx-perps"')).toBeVisible();
-	await expect(node('OKX')).toHaveAttribute('aria-selected', 'true');
-	await node('FX').locator('.sv-tree__toggle').first().click();
-	await expect(node('Crosses')).toBeVisible();
-	await expect(page.getByText('Selected: "okx-perps"')).toBeVisible();
+	await expect(page.getByText('Selected: "phone"')).toBeVisible();
+	await expect(node('Phone')).toHaveAttribute('aria-selected', 'true');
+	await node('Research').locator('.sv-tree__toggle').first().click();
+	await expect(node('Survey')).toBeVisible();
+	await expect(page.getByText('Selected: "phone"')).toBeVisible();
 });
 
 test('a stepper goes forward with the app and back by its done steps', async ({ page }) => {
 	await open(page, '/components/stepper');
 	const demo = page.locator('.docs-demo').first();
-	const stepper = demo.getByRole('list', { name: 'Transfer' });
+	const stepper = demo.getByRole('list', { name: 'Booking' });
 	await expect(stepper.locator('[aria-current="step"]')).toContainText('Review');
 	await demo.getByRole('button', { name: 'Next' }).click();
 	await expect(stepper.locator('[aria-current="step"]')).toContainText('Confirm');
@@ -268,7 +268,7 @@ test('a secure mask shows the last characters, and the whole IBAN on request', a
 	await expect(iban.getByRole('button', { name: 'Show' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test("a timeline lists an order's events with their times, the settlement still pending", async ({
+test("a timeline lists an order's events with their times, the delivery still pending", async ({
 	page
 }) => {
 	await page.goto('/components/timeline');

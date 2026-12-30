@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A small banking app on AppLayout, shown in a frame on the App layout page. The address
+	// A small team's workspace on AppLayout, shown in a frame on the App layout page. The address
 	// chooses which part takes the corner: the bar, written first, or the drawer.
 	import { page } from '$app/state';
 	import { pageHref } from '#lib/docs/href.js';
@@ -55,7 +55,7 @@
 
 <AppLayout>
 	{#if data.corner === 'drawer'}{@render drawer()}{/if}
-	<AppBar title="Ledger">
+	<AppBar title="Studio">
 		{#snippet actions()}
 			<Button icon variant="text" color="neutral" aria-label="Search">
 				<Icon path={SEARCH} />

@@ -19,7 +19,7 @@
 		theme's border colour.
 	</p>
 	<CardDemo />
-	<Code title="SavingsCard.svelte" code={cardUsage} />
+	<Code title="ProjectCard.svelte" code={cardUsage} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>

@@ -1,32 +1,35 @@
 <script lang="ts">
-	// Toasts about what just happened: a payment with Undo, a saved statement, a declined card
-	// with Retry, and an export that stays until it is ready.
+	// Toasts about what just happened: a message archived with Undo, a saved draft, an upload that
+	// failed with Retry, and an export that stays until it is ready.
 	import { Button, useToast } from '@sveltier/ui';
 
 	const toast = useToast();
-	let sent = $state(0);
+	let archived = $state(0);
 
-	function send() {
-		sent++;
-		toast.show('Payment of €120.00 sent', {
+	function archive() {
+		archived++;
+		toast.show('Message archived', {
 			action: {
 				label: 'Undo',
 				onclick: () => {
-					sent--;
-					toast.show('Payment cancelled');
+					archived--;
+					toast.show('Message back in the inbox');
 				}
 			}
 		});
 	}
 
-	function decline() {
-		toast.show('The bank declined the card', {
+	function upload() {
+		toast.show('The photo did not upload', {
 			color: 'error',
-			action: { label: 'Retry', onclick: send }
+			action: {
+				label: 'Retry',
+				onclick: () => toast.show('Photo uploaded', { color: 'success' })
+			}
 		});
 	}
 
-	async function exportTransactions() {
+	async function exportContacts() {
 		const id = toast.show('Preparing your export…', { duration: 0 });
 		await new Promise((done) => setTimeout(done, 3000));
 		toast.dismiss(id);
@@ -36,12 +39,12 @@
 
 <div class="docs-demo">
 	<div class="docs-actions">
-		<Button onclick={send}>Send payment</Button>
-		<Button variant="outlined" onclick={() => toast.show('Statement saved', { color: 'success' })}>
-			Save statement
+		<Button onclick={archive}>Archive message</Button>
+		<Button variant="outlined" onclick={() => toast.show('Draft saved', { color: 'success' })}>
+			Save draft
 		</Button>
-		<Button variant="outlined" color="error" onclick={decline}>Pay by card</Button>
-		<Button variant="text" onclick={exportTransactions}>Export transactions</Button>
+		<Button variant="outlined" color="error" onclick={upload}>Upload photo</Button>
+		<Button variant="text" onclick={exportContacts}>Export contacts</Button>
 	</div>
-	<p class="docs-dim">Payments sent: <code>{sent}</code></p>
+	<p class="docs-dim">Messages archived: <code>{archived}</code></p>
 </div>
