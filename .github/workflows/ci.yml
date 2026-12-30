@@ -141,6 +141,16 @@ jobs:
       - name: Test the docs in ${{ matrix.browser }}
         run: pnpm --filter @sveltier/docs exec playwright test --project=${{ matrix.browser }}
 
+      # What the browser drew when a test fails: the actual gallery pictures and their differences.
+      - name: Keep the pictures of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-results-${{ matrix.browser }}
+          path: apps/docs/test-results
+          if-no-files-found: ignore
+          retention-days: 3
+
   deploy-docs:
     name: Deploy the docs
     needs: [ci, e2e]
