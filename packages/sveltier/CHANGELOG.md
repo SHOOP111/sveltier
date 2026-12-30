@@ -1,5 +1,12 @@
 # @sveltier/ui
 
+## 1.2.2
+
+### Patch Changes
+
+- 0128c5e: `NavigationDrawer` passes the wheel on to the page when it has nothing to scroll. Before, Chrome kept the wheel in a short navigation, and the page did not move while the pointer was over it. A navigation that does scroll now passes the wheel on at its end as well; set `overscroll-behavior: contain` on `.sv-navigation-drawer__content` to keep it.
+- 0128c5e: `Dialog`, `Sheet` and the modal `NavigationDrawer` stay inside the window when they hold more than fits: the body scrolls, and the title and the actions stay in place. Before, the panel grew past the window and the rest could not be reached.
+
 ## 1.2.1
 
 ### Patch Changes
