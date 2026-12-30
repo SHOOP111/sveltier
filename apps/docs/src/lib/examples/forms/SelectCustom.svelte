@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { Select, type SelectOption } from '@sveltier/ui';
 
-	type Market = SelectOption & { venue: string };
-	let { markets }: { markets: Market[] } = $props();
-	let market = $state<string | null>(null);
+	type Room = SelectOption & { floor: string };
+	let { rooms }: { rooms: Room[] } = $props();
+	let room = $state<string | null>(null);
 </script>
 
-<!-- The option and the chosen value drawn your own way: the symbol, then its venue. -->
-<Select label="Market" options={markets} bind:value={market}>
+<!-- The option and the chosen value drawn your own way: the room, then its floor. -->
+<Select label="Meeting room" options={rooms} bind:value={room}>
 	{#snippet option(item)}
-		<strong>{item.label}</strong> <small>{item.venue}</small>
+		<strong>{item.label}</strong> <small>{item.floor}</small>
 	{/snippet}
 	{#snippet selection(item)}
-		{item.label} · {item.venue}
+		{item.label} · {item.floor}
 	{/snippet}
 </Select>

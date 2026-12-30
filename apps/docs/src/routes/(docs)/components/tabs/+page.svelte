@@ -26,7 +26,7 @@
 		<code>{"defaults={{ Tabs: { mark: 'background' } }}"}</code> on the <code>UIProvider</code>.
 	</p>
 	<TabsDemo />
-	<Code title="Account.svelte" code={tabsUsage} />
+	<Code title="Project.svelte" code={tabsUsage} />
 
 	<h2 id="fill">Filling a panel</h2>
 	<p>
@@ -35,7 +35,7 @@
 		its own box, under a header that stays, while filters above it stay put. Give the Tabs their
 		height: <code>block-size</code> on a container, or <code>flex: 1</code> in a column.
 	</p>
-	<Code title="Markets.svelte" code={tabsFill} />
+	<Code title="Tasks.svelte" code={tabsFill} />
 
 	<h2 id="links">Links between pages</h2>
 	<p>

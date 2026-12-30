@@ -16,7 +16,7 @@
 <div
 	role="listbox"
 	tabindex="0"
-	aria-label="Currency"
+	aria-label="Country"
 	aria-activedescendant="{id}-{active}"
 	{@attach list.viewport}
 	{@attach keymap({ ArrowDown: move(1), ArrowUp: move(-1) })}

@@ -1,16 +1,16 @@
 <script>
 	import { virtualList } from '@sveltier/ui';
-	let { transactions } = $props();
+	let { files } = $props();
 
-	// Read through a function, so the list follows transactions.length.
-	const list = virtualList(() => ({ count: transactions.length, itemSize: 34 }));
+	// Read through a function, so the list follows files.length.
+	const list = virtualList(() => ({ count: files.length, itemSize: 34 }));
 </script>
 
 <div class="viewport" {@attach list.viewport}>
 	<div style:height="{list.totalSize}px" style:position="relative">
 		{#each list.items as item (item.key)}
 			<div class="row" style:transform="translateY({item.start}px)">
-				{transactions[item.index].label}
+				{files[item.index].name}
 			</div>
 		{/each}
 	</div>

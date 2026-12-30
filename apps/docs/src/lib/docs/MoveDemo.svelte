@@ -1,25 +1,25 @@
 <script lang="ts">
-	// A watchlist ranked by change. Each tick moves the changes on a fixed walk, so the page renders
-	// the same every time, and a row that changes rank slides to its new place.
+	// Pages ranked by how much their visits changed. Each tick moves the changes on a fixed walk, so
+	// the page renders the same every time, and a row that changes rank slides to its new place.
 	import { Delta, move } from '@sveltier/ui';
 
 	const START = [
-		{ symbol: 'VNM', change: 0.012 },
-		{ symbol: 'FPT', change: 0.031 },
-		{ symbol: 'HPG', change: -0.008 },
-		{ symbol: 'ACB', change: 0.004 },
-		{ symbol: 'MWG', change: -0.021 }
+		{ page: 'Home', change: 0.012 },
+		{ page: 'Guides', change: 0.031 },
+		{ page: 'Pricing', change: -0.008 },
+		{ page: 'Blog', change: 0.004 },
+		{ page: 'Careers', change: -0.021 }
 	];
 
-	let quotes = $state(START);
+	let visits = $state(START);
 	let step = 0;
-	const ranked = $derived([...quotes].sort((a, b) => b.change - a.change));
+	const ranked = $derived([...visits].sort((a, b) => b.change - a.change));
 
 	function tick() {
 		step += 1;
-		quotes = quotes.map((quote, i) => ({
-			...quote,
-			change: Math.round((quote.change + Math.sin(step * 2.1 + i * 1.7) * 0.021) * 10000) / 10000
+		visits = visits.map((row, i) => ({
+			...row,
+			change: Math.round((row.change + Math.sin(step * 2.1 + i * 1.7) * 0.021) * 10000) / 10000
 		}));
 	}
 </script>
@@ -28,11 +28,11 @@
 	<div class="docs-demo__controls">
 		<button type="button" class="docs-button" onclick={tick}>Next tick</button>
 	</div>
-	<ol class="docs-watchlist" aria-label="Watchlist, biggest movers first">
-		{#each ranked as quote (quote.symbol)}
+	<ol class="docs-ranking" aria-label="Visits, fastest growing page first">
+		{#each ranked as row (row.page)}
 			<li animate:move>
-				<span>{quote.symbol}</span>
-				<Delta value={quote.change} format={{ style: 'percent' }} decimals={2} />
+				<span>{row.page}</span>
+				<Delta value={row.change} format={{ style: 'percent' }} decimals={2} />
 			</li>
 		{/each}
 	</ol>

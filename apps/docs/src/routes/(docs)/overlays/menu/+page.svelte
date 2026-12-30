@@ -23,7 +23,7 @@
 		<code>trigger</code> snippet: spread the attributes it receives onto it.
 	</p>
 	<MenuDemo />
-	<Code title="AccountActions.svelte" code={menuUsage} />
+	<Code title="ProjectActions.svelte" code={menuUsage} />
 
 	<h2 id="items">Entries</h2>
 	<ul>
@@ -59,7 +59,7 @@
 		checked: mark the one of the page shown with <code>current</code>, which ticks it and tells
 		screen readers it is the current page.
 	</p>
-	<Code title="MarketsMenu.svelte" code={menuLinks} />
+	<Code title="ReportsMenu.svelte" code={menuLinks} />
 
 	<h2 id="keyboard">Keyboard</h2>
 	<ul>

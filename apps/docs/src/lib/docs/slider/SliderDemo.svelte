@@ -1,34 +1,34 @@
 <script lang="ts">
-	// A risk level with labelled ticks read out as words, beside a percentage with a tick on every
+	// An image quality with labelled ticks read out as words, beside a percentage with a tick on every
 	// step and a rule.
 	import { Slider } from '@sveltier/ui';
 
-	const RISK = [
-		{ value: 0, label: 'Careful' },
+	const QUALITIES = [
+		{ value: 0, label: 'Small file' },
 		{ value: 50, label: 'Balanced' },
-		{ value: 100, label: 'Bold' }
+		{ value: 100, label: 'Sharp' }
 	];
 
-	let risk = $state(50);
-	let share = $state(40);
+	let quality = $state(50);
+	let focus = $state(40);
 </script>
 
 <div class="docs-demo">
 	<div class="docs-grid-2">
-		<Slider label="Risk" name="risk" step={50} ticks={RISK} bind:value={risk} />
+		<Slider label="Image quality" name="quality" step={50} ticks={QUALITIES} bind:value={quality} />
 		<Slider
-			label="Share in stocks"
-			name="share"
+			label="Time on projects"
+			name="focus"
 			step={10}
 			ticks
 			format={(value) => `${value}%`}
-			hint="Up to 80% in this account"
+			hint="Leave a day a week for everything else"
 			rules={[(value) => value <= 80 || 'Keep it at 80% or under']}
-			bind:value={share}
+			bind:value={focus}
 		/>
 	</div>
 	<p class="docs-dim">
-		Bound values: <code>risk = {JSON.stringify(risk)}</code>,
-		<code>share = {JSON.stringify(share)}</code>
+		Bound values: <code>quality = {JSON.stringify(quality)}</code>,
+		<code>focus = {JSON.stringify(focus)}</code>
 	</p>
 </div>

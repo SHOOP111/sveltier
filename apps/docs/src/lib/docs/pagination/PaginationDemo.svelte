@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Transactions ten to a page: the pagination of buttons follows the page shown.
+	// Messages ten to a page: the pagination of buttons follows the page shown.
 	import { Pagination } from '@sveltier/ui';
 
 	const TOTAL = 87;
@@ -11,5 +11,5 @@
 
 <div class="docs-demo">
 	<Pagination count={Math.ceil(TOTAL / PER_PAGE)} bind:page />
-	<p class="docs-dim">Showing transactions {first}–{last} of {TOTAL}</p>
+	<p class="docs-dim">Showing messages {first}–{last} of {TOTAL}</p>
 </div>

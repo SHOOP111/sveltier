@@ -11,7 +11,7 @@
 
 <DocPage
 	title="Tree"
-	lede="Nested nodes to browse and select one of, such as watchlists in folders, accounts under a client, or the pages of a guide."
+	lede="Nested nodes to browse and select one of, such as documents in folders, teams under a department, or the pages of a guide."
 >
 	<h2 id="usage">Usage</h2>
 	<p>
@@ -23,7 +23,7 @@
 		<code>aria-labelledby</code>.
 	</p>
 	<TreeDemo />
-	<Code title="Watchlists.svelte" code={treeUsage} />
+	<Code title="Documents.svelte" code={treeUsage} />
 
 	<h2 id="rows">Rows of your own</h2>
 	<p>
@@ -32,7 +32,7 @@
 		stay. Keep it to text and figures: the whole row is one node to the keyboard, so a button inside it
 		is not reached.
 	</p>
-	<Code title="Accounts.svelte" code={treeRows} />
+	<Code title="Folders.svelte" code={treeRows} />
 
 	<h2 id="selection">Selecting and opening</h2>
 	<ul>

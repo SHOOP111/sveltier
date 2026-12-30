@@ -1,42 +1,42 @@
 <script lang="ts">
 	import { ContextMenu, Table, type TableColumn } from '@sveltier/ui';
 
-	type Order = { id: string; symbol: string; size: number };
+	type FileRow = { id: string; name: string; size: string };
 	let {
-		orders,
-		cancel,
+		files,
+		remove,
 		copy
 	}: {
-		orders: Order[];
-		cancel: (id: string) => void;
+		files: FileRow[];
+		remove: (id: string) => void;
 		copy: (id: string) => void;
 	} = $props();
 
-	const columns: TableColumn<Order>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
+	const columns: TableColumn<FileRow>[] = [
+		{ key: 'name', label: 'Name', rowHeader: true },
 		{ key: 'size', label: 'Size' }
 	];
-	// The order the menu opened on, from the row's data-id.
-	let order = $state('');
+	// The file the menu opened on, from the row's data-id.
+	let file = $state('');
 </script>
 
 <ContextMenu
-	label="Order actions"
+	label="File actions"
 	items={[
-		{ label: 'Copy id', value: 'copy' },
+		{ label: 'Copy link', value: 'copy' },
 		{ separator: true },
-		{ label: 'Cancel order', value: 'cancel', danger: true }
+		{ label: 'Delete file', value: 'delete', danger: true }
 	]}
-	onopen={(row) => (order = row.dataset.id ?? '')}
-	onselect={(item) => (item.value === 'cancel' ? cancel(order) : copy(order))}
+	onopen={(row) => (file = row.dataset.id ?? '')}
+	onselect={(item) => (item.value === 'delete' ? remove(file) : copy(file))}
 >
 	{#snippet target(attributes)}
 		<Table
-			caption="Open orders"
+			caption="Files"
 			{columns}
-			items={orders}
+			items={files}
 			itemKey="id"
-			rowAttributes={(o) => ({ ...attributes, 'data-id': o.id })}
+			rowAttributes={(f) => ({ ...attributes, 'data-id': f.id })}
 		/>
 	{/snippet}
 </ContextMenu>

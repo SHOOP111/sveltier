@@ -13,12 +13,12 @@ test('the trapped panel keeps focus and gives it back', async ({ page }) => {
 	await open(page, '/primitives/focus');
 	const opener = page.getByRole('button', { name: 'Open the panel' });
 	await opener.click();
-	const amount = page.getByRole('textbox', { name: 'Amount' });
-	await expect(amount).toBeFocused();
+	const title = page.getByRole('textbox', { name: 'Title' });
+	await expect(title).toBeFocused();
 	await page.keyboard.press('Tab');
 	await page.keyboard.press('Tab');
 	await page.keyboard.press('Tab');
-	await expect(amount).toBeFocused();
+	await expect(title).toBeFocused();
 	await page.getByRole('button', { name: 'Close' }).click();
 	await expect(opener).toBeFocused();
 });
@@ -42,7 +42,7 @@ test('nested layers close one at a time', async ({ page }) => {
 	const filters = page.getByRole('group', { name: 'Filters', exact: true });
 	const more = page.getByRole('group', { name: 'More filters' });
 	await expect(more).toBeVisible();
-	await page.getByRole('textbox', { name: 'Minimum amount' }).click();
+	await page.getByRole('textbox', { name: 'Title contains' }).click();
 	await expect(more).toBeHidden();
 	await expect(filters).toBeVisible();
 	await page.keyboard.press('Escape');
@@ -51,8 +51,8 @@ test('nested layers close one at a time', async ({ page }) => {
 
 test('the modal sheet locks the page and returns focus however it closes', async ({ page }) => {
 	await open(page, '/primitives/modality');
-	const opener = page.getByRole('button', { name: 'Review transfer' });
-	const sheet = page.getByRole('dialog', { name: 'Confirm transfer' });
+	const opener = page.getByRole('button', { name: 'Review booking' });
+	const sheet = page.getByRole('dialog', { name: 'Confirm booking' });
 
 	await opener.click();
 	await expect(sheet).toBeVisible();
@@ -105,63 +105,61 @@ test('the anchored popover sits against its trigger and follows side and alignme
 
 test('the listbox jumps by typing and selects with Enter', async ({ page }) => {
 	await open(page, '/primitives/keyboard');
-	const listbox = page.getByRole('listbox', { name: 'Account currency' });
-	await listbox.getByRole('option', { name: 'Euro' }).focus();
+	const listbox = page.getByRole('listbox', { name: 'Country' });
+	await listbox.getByRole('option', { name: 'Egypt' }).focus();
 	await page.keyboard.press('s');
-	await expect(listbox.getByRole('option', { name: 'Singapore dollar' })).toBeFocused();
+	await expect(listbox.getByRole('option', { name: 'Singapore' })).toBeFocused();
 	await page.keyboard.press('s');
-	await expect(listbox.getByRole('option', { name: 'Swiss franc' })).toBeFocused();
+	await expect(listbox.getByRole('option', { name: 'Switzerland' })).toBeFocused();
 	await page.keyboard.press('Enter');
-	await expect(listbox.getByRole('option', { name: 'Swiss franc' })).toHaveAttribute(
+	await expect(listbox.getByRole('option', { name: 'Switzerland' })).toHaveAttribute(
 		'aria-selected',
 		'true'
 	);
 });
 
-test('the receipt mounts and unmounts with each transition', async ({ page }) => {
+test('the invitation mounts and unmounts with each transition', async ({ page }) => {
 	await open(page, '/primitives/motion');
-	const toggle = page.getByRole('button', { name: 'Receipt' });
-	const receipt = page.getByRole('group', { name: 'Transfer receipt' });
-	await expect(receipt).toBeVisible();
+	const toggle = page.getByRole('button', { name: 'Invitation' });
+	const invitation = page.getByRole('group', { name: 'Meeting invitation' });
+	await expect(invitation).toBeVisible();
 	for (const kind of ['fade', 'pop', 'rise']) {
 		await page.getByRole('radio', { name: kind }).check();
 		await toggle.click();
-		await expect(receipt).toBeHidden();
+		await expect(invitation).toBeHidden();
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 		await toggle.click();
-		await expect(receipt).toBeVisible();
+		await expect(invitation).toBeVisible();
 	}
 });
 
 test('the springs settle on the other side of the split', async ({ page }) => {
 	await open(page, '/primitives/motion');
-	const shares = page.getByRole('list', { name: 'Equity share by spring preset' });
-	await page.getByRole('button', { name: 'Rebalance' }).click();
+	const widths = page.getByRole('list', { name: 'Width by spring preset' });
+	await page.getByRole('button', { name: 'Swap the split' }).click();
 	for (const preset of ['snappy', 'standard', 'gentle']) {
-		await expect(shares.getByRole('listitem').filter({ hasText: preset })).toContainText('61.8%');
+		await expect(widths.getByRole('listitem').filter({ hasText: preset })).toContainText('61.8%');
 	}
 });
 
 test('the springs land at once when the user prefers reduced motion', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await open(page, '/primitives/motion');
-	const values = page
-		.getByRole('list', { name: 'Equity share by spring preset' })
-		.locator('.docs-num');
-	await page.getByRole('button', { name: 'Rebalance' }).click();
+	const values = page.getByRole('list', { name: 'Width by spring preset' }).locator('.docs-num');
+	await page.getByRole('button', { name: 'Swap the split' }).click();
 	// Read once, without waiting: there is no animation to wait for.
 	expect(await values.allTextContents()).toEqual(['61.8%', '61.8%', '61.8%']);
 });
 
-test('the ledger keeps a few rows in the page and jumps to any of them', async ({ page }) => {
+test('the file list keeps a few rows in the page and jumps to any of them', async ({ page }) => {
 	await open(page, '/primitives/virtual-lists');
-	const ledger = page.getByRole('region', { name: 'Transactions' });
-	const rows = ledger.getByRole('listitem');
+	const files = page.getByRole('region', { name: 'Files' });
+	const rows = files.getByRole('listitem');
 	await expect(rows.first()).toHaveAttribute('aria-posinset', '1');
 	expect(await rows.count()).toBeLessThan(30);
 	await page.getByRole('spinbutton', { name: 'Row' }).fill('50000');
 	await page.getByRole('button', { name: 'Go' }).click();
-	await expect(ledger.locator('[aria-posinset="50000"]')).toBeVisible();
+	await expect(files.locator('[aria-posinset="50000"]')).toBeVisible();
 	await expect(rows.first()).not.toHaveAttribute('aria-posinset', '1');
 	expect(await rows.count()).toBeLessThan(30);
 });

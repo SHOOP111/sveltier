@@ -38,7 +38,7 @@
 		<code>caption</code> or <code>aria-label</code>.
 	</p>
 	<TableDemo />
-	<Code title="Positions.svelte" code={tableUsage} />
+	<Code title="Projects.svelte" code={tableUsage} />
 
 	<h2 id="columns">Columns</h2>
 	<p>
@@ -46,7 +46,7 @@
 		<code>id</code> shows a <code>value</code> computed from each item, which it also sorts by, or
 		content of its own in a <code>cell</code> snippet, such as a button. Any column can render its
 		cells with <code>cell</code>, which receives the row's item and the column. One snippet can then
-		serve columns built from data, one per venue say, by reading <code>column.id</code>.
+		serve columns built from data, one per week say, by reading <code>column.id</code>.
 	</p>
 	<ul>
 		<li>
@@ -70,8 +70,8 @@
 			names a row. <code>hideLabel</code> keeps a header's text for screen readers only.
 		</li>
 	</ul>
-	<Code title="OpenPositions.svelte" code={tableColumns} />
-	<Code title="Funding.svelte" code={tableSharedCell} />
+	<Code title="OpenTasks.svelte" code={tableColumns} />
+	<Code title="Hours.svelte" code={tableSharedCell} />
 
 	<h2 id="sorting">Sorting</h2>
 	<p>
@@ -104,7 +104,7 @@
 		line marks the pinned column's edge.
 	</p>
 	<TablePinnedDemo />
-	<Code title="Venues.svelte" code={tablePinned} />
+	<Code title="Regions.svelte" code={tablePinned} />
 	<p>
 		For items that arrive as fresh objects, as live data does, <code>itemKey</code> names the
 		property that tells them apart, so each row keeps its element. <code>rowAttributes</code> adds
@@ -112,7 +112,7 @@
 		elsewhere, in the table's
 		<code>color</code>.
 	</p>
-	<Code title="Watchlist.svelte" code={tableLive} />
+	<Code title="Servers.svelte" code={tableLive} />
 
 	<h2 id="stacked">Rows as blocks on a narrow screen</h2>
 	<p>
@@ -128,7 +128,7 @@
 		too, and the server renders it right with no script.
 	</p>
 	<TableStackedDemo />
-	<Code title="Positions.svelte" code={tableStacked} />
+	<Code title="Products.svelte" code={tableStacked} />
 	<p>
 		The box must take the width of its container, as a block does; in a flex row, give it a width or
 		<code>flex: 1</code>. <code>rowAttributes</code> applies to the block, and the current row is
@@ -145,7 +145,7 @@
 		stays with it. Return
 		<code>undefined</code> from <code>rowHref</code> for a row without a link.
 	</p>
-	<Code title="Companies.svelte" code={tableRowLink} />
+	<Code title="Projects.svelte" code={tableRowLink} />
 	<p>
 		The name column's content goes inside the link, so keep links and buttons out of its
 		<code>cell</code> snippet.
@@ -168,17 +168,17 @@
 		<code>multiple</code>, any number do, and <code>expanded</code> is a list.
 	</p>
 	<div class="docs-demo"><TableDetail /></div>
-	<Code title="Signals.svelte" code={tableDetail} />
+	<Code title="Requests.svelte" code={tableDetail} />
 
 	<h2 id="row-height">Row height</h2>
 	<p>
 		A row is a control of the table's <code>size</code> tall, times its <code>density</code>; the
 		text follows the size and never the density. <code>size="xs"</code> with
-		<code>density="dense"</code> gives rows about 20px tall at a 16px root, for a terminal's tables;
+		<code>density="dense"</code> gives rows about 20px tall at a 16px root, for a console's tables;
 		<code>md</code> and <code>default</code>, about 42px, is the baseline. Set them on a
 		<code>DefaultsProvider</code> to make a whole screen dense.
 	</p>
-	<Code title="Trades.svelte" code={tableDense} />
+	<Code title="RequestLog.svelte" code={tableDense} />
 
 	<h2 id="empty">Empty and loading</h2>
 	<p>
@@ -186,7 +186,7 @@
 		what the <code>empty</code> snippet says. <code>loading</code> runs a bar along the top, marks
 		the table busy and says <q>Loading</q> in place of the empty state.
 	</p>
-	<Code title="Payments.svelte" code={tableEmpty} />
+	<Code title="Messages.svelte" code={tableEmpty} />
 
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>

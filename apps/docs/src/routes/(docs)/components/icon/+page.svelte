@@ -17,7 +17,7 @@
 		<code>path</code> takes SVG path data on a 24-unit square, the format path-based icon sets export.
 		The icon is filled with the current colour.
 	</p>
-	<Code title="Account.svelte" code={iconUsage} />
+	<Code title="Folder.svelte" code={iconUsage} />
 
 	<h2 id="custom">Your own icons</h2>
 	<p>
@@ -25,7 +25,7 @@
 		is sized and coloured the same way. The <code>icon</code> of a Menu action, a Tree node or a CommandPalette
 		command takes either too: a path string, or the icon component itself.
 	</p>
-	<Code title="Account.svelte" code={iconCustom} />
+	<Code title="Folder.svelte" code={iconCustom} />
 
 	<h2 id="size">Size and colour</h2>
 	<p>

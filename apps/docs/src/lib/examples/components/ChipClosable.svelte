@@ -1,14 +1,14 @@
 <script>
 	import { Chip } from '@sveltier/ui';
-	let currencies = $state(['EUR', 'GBP', 'USD']);
+	let labels = $state(['draft', 'urgent', 'client']);
 </script>
 
-{#each currencies as currency (currency)}
+{#each labels as label (label)}
 	<Chip
 		closable
-		closeLabel="Remove {currency}"
-		onclose={() => (currencies = currencies.filter((c) => c !== currency))}
+		closeLabel="Remove {label}"
+		onclose={() => (labels = labels.filter((l) => l !== label))}
 	>
-		{currency}
+		{label}
 	</Chip>
 {/each}

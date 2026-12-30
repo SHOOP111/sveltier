@@ -10,7 +10,7 @@
 <div class="docs-demo">
 	<div class="docs-actions">
 		<button type="button" class="docs-button" bind:this={opener} onclick={() => (open = true)}
-			>Review transfer</button
+			>Review booking</button
 		>
 	</div>
 	{#if open}
@@ -26,8 +26,8 @@
 				{@attach scrollLock()}
 				{@attach dismissable({ ondismiss: () => (open = false) })}
 			>
-				<h2 id="sheet-title" class="docs-sheet__title">Confirm transfer</h2>
-				<p>€1,250.00 to Alex Morgan, arriving in seconds.</p>
+				<h2 id="sheet-title" class="docs-sheet__title">Confirm booking</h2>
+				<p>The Birch room for six people, Tuesday from 14:00 to 15:00.</p>
 				<div class="docs-actions">
 					<button type="button" class="docs-button" onclick={() => (open = false)}>Cancel</button>
 					<button

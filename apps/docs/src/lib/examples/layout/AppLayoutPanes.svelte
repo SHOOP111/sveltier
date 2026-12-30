@@ -1,7 +1,7 @@
 <!-- Panes as tall as Main, each scrolling on its own. -->
 <div class="panes">
-	<section aria-label="Chart">…</section>
-	<section aria-label="Order book">…</section>
+	<section aria-label="Message">…</section>
+	<section aria-label="Details">…</section>
 </div>
 
 <style>

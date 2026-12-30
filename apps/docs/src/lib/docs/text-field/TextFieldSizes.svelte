@@ -17,7 +17,7 @@
 				{size}
 				{density}
 				aria-label="Search, {size} {density}"
-				placeholder="Search payees"
+				placeholder="Search people"
 			/>
 			<Button {size} {density}>{size} · {density}</Button>
 		</div>

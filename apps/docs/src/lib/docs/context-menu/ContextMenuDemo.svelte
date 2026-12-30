@@ -1,57 +1,57 @@
 <script lang="ts">
-	// Open orders in a Table, with one ContextMenu on every row: right-click a row to act on that
-	// order. The menu's heading names the order it opened on.
+	// Files in a Table, with one ContextMenu on every row: right-click a row to act on that file. The
+	// menu's heading names the file it opened on.
 	import { ContextMenu, Table, type MenuItem, type TableColumn } from '@sveltier/ui';
 
-	type Order = { id: string; symbol: string; side: string; size: number; price: number };
+	type FileRow = { name: string; kind: string; owner: string; size: number };
 
 	// Simple geometric shapes on a 24-unit grid, drawn for these docs.
 	const COPY = 'M8 8h12v12H8zm2 2v8h8v-8zM4 4h12v2H6v10H4z';
-	const CHART = 'M4 4h2v14h14v2H4zm4 9 3-3 3 3 5-5 1.4 1.4L14 15.8l-3-3-1.6 1.6z';
+	const DOWNLOAD = 'M11 4h2v9l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L11 13zM5 18h14v2H5z';
 	const DELETE = 'M9 3h6v2h5v2H4V5h5zM6 8h12l-1 13H7z';
 
-	let orders = $state<Order[]>([
-		{ id: 'O-1042', symbol: 'BTC/USDT', side: 'Buy', size: 0.25, price: 67250 },
-		{ id: 'O-1043', symbol: 'ETH/USDT', side: 'Sell', size: 4, price: 3480.5 },
-		{ id: 'O-1044', symbol: 'SOL/USDT', side: 'Buy', size: 120, price: 152.18 }
+	let files = $state<FileRow[]>([
+		{ name: 'Brief.pdf', kind: 'Document', owner: 'Alex Morgan', size: 1.2 },
+		{ name: 'Moodboard.png', kind: 'Image', owner: 'Jamie Kerr', size: 18.4 },
+		{ name: 'Walkthrough.mp4', kind: 'Video', owner: 'Alex Morgan', size: 96 }
 	]);
-	const columns: TableColumn<Order>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		{ key: 'side', label: 'Side' },
-		{ key: 'size', label: 'Size' },
-		{ key: 'price', label: 'Price', format: (price) => price.toFixed(2) }
+	const columns: TableColumn<FileRow>[] = [
+		{ key: 'name', label: 'Name', rowHeader: true },
+		{ key: 'kind', label: 'Kind' },
+		{ key: 'owner', label: 'Owner' },
+		{ key: 'size', label: 'Size', format: (size) => `${size.toFixed(1)} MB` }
 	];
 
-	let order = $state('');
+	let file = $state('');
 	let done = $state('');
 	const items: MenuItem[] = $derived([
-		{ heading: order },
-		{ label: 'Copy id', value: 'copy', icon: COPY, shortcut: 'Ctrl+C' },
-		{ label: 'Open chart', value: 'chart', icon: CHART },
+		{ heading: file },
+		{ label: 'Copy link', value: 'copy', icon: COPY, shortcut: 'Ctrl+C' },
+		{ label: 'Download', value: 'download', icon: DOWNLOAD },
 		{ separator: true },
-		{ label: 'Cancel order', value: 'cancel', icon: DELETE, danger: true }
+		{ label: 'Delete file', value: 'delete', icon: DELETE, danger: true }
 	]);
 
 	function run(value: string | undefined) {
-		if (value === 'cancel') orders = orders.filter((o) => o.id !== order);
-		done = `${value} ${order}`;
+		if (value === 'delete') files = files.filter((f) => f.name !== file);
+		done = `${value} ${file}`;
 	}
 </script>
 
 <div class="docs-demo">
 	<ContextMenu
-		label="Order actions"
+		label="File actions"
 		{items}
-		onopen={(row) => (order = row.dataset.id ?? '')}
+		onopen={(row) => (file = row.dataset.name ?? '')}
 		onselect={(item) => run(item.value)}
 	>
 		{#snippet target(attributes)}
 			<Table
-				caption="Open orders"
+				caption="Files"
 				{columns}
-				items={orders}
-				itemKey="id"
-				rowAttributes={(o) => ({ ...attributes, 'data-id': o.id })}
+				items={files}
+				itemKey="name"
+				rowAttributes={(f) => ({ ...attributes, 'data-name': f.name })}
 			/>
 		{/snippet}
 	</ContextMenu>

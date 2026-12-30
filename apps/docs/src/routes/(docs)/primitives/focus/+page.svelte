@@ -32,7 +32,7 @@
 		one opened inside another takes over until it ends.
 	</p>
 	<TrapDemo />
-	<Code title="Transfer.svelte" code={trapExample} />
+	<Code title="NewTask.svelte" code={trapExample} />
 	<ApiTable label="focusTrap options" rows={FOCUS_TRAP_OPTIONS} />
 
 	<h2 id="roving-focus">Roving focus</h2>

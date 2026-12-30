@@ -1,13 +1,13 @@
 <script lang="ts">
-	// A receipt preference with a hint and licence terms with a link in the label, beside a
+	// A mail preference with a hint and licence terms with a link in the label, beside a
 	// "select all" box over three documents.
 	import { Checkbox } from '@sveltier/ui';
 
-	const DOCUMENTS = ['Statements', 'Tax forms', 'Trade confirmations'];
+	const DOCUMENTS = ['Reports', 'Meeting notes', 'Contracts'];
 
-	let receipt = $state(true);
+	let copy = $state(true);
 	let accepted = $state(false);
-	let chosen = $state<string[]>(['Statements']);
+	let chosen = $state<string[]>(['Reports']);
 	const all = $derived(chosen.length === DOCUMENTS.length);
 
 	const pick = (document: string, on: boolean) =>
@@ -18,10 +18,10 @@
 	<div class="docs-grid-2">
 		<div class="docs-choices">
 			<Checkbox
-				label="Email me a receipt"
-				name="receipt"
-				hint="Sent after every transfer"
-				bind:checked={receipt}
+				label="Email me a copy"
+				name="copy"
+				hint="Sent after every change"
+				bind:checked={copy}
 			/>
 			<Checkbox name="licence" required bind:checked={accepted}>
 				{#snippet label()}I accept the
@@ -47,7 +47,7 @@
 		</div>
 	</div>
 	<p class="docs-dim">
-		Bound values: <code>receipt = {JSON.stringify(receipt)}</code>,
+		Bound values: <code>copy = {JSON.stringify(copy)}</code>,
 		<code>accepted = {JSON.stringify(accepted)}</code>,
 		<code>chosen = {JSON.stringify(chosen)}</code>
 	</p>

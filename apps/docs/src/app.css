@@ -933,7 +933,7 @@ a:not([class*='sv-']) {
 }
 
 /* A balance on a card, in the demos. */
-.docs-balance {
+.docs-figure {
 	font: var(--sv-weight-display) var(--sv-text-xl) / var(--sv-leading-snug) var(--sv-font-data);
 	font-variant-numeric: tabular-nums;
 }
@@ -1137,7 +1137,7 @@ a:not([class*='sv-']) {
 	font-variant-numeric: tabular-nums;
 }
 
-.docs-watchlist {
+.docs-ranking {
 	display: grid;
 	gap: var(--sv-space-3);
 	max-inline-size: 18rem;
@@ -1146,7 +1146,7 @@ a:not([class*='sv-']) {
 	list-style: none;
 }
 
-.docs-watchlist li {
+.docs-ranking li {
 	display: flex;
 	justify-content: space-between;
 	padding: var(--sv-space-5) var(--sv-space-13);

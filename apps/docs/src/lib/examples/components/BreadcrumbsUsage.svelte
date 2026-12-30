@@ -5,8 +5,8 @@
 <!-- The pages above this one as links, this page last. -->
 <Breadcrumbs
 	items={[
-		{ label: 'Accounts', href: '/accounts' },
-		{ label: 'Savings', href: '/accounts/savings' },
-		{ label: 'Statement for October' }
+		{ label: 'Projects', href: '/projects' },
+		{ label: 'Website redesign', href: '/projects/website' },
+		{ label: 'Brief' }
 	]}
 />

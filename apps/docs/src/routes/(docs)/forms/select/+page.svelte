@@ -21,14 +21,14 @@
 		<code>description</code> shows under the label.
 	</p>
 	<SelectDemo />
-	<Code title="Market.svelte" code={selectUsage} />
+	<Code title="Room.svelte" code={selectUsage} />
 
 	<h2 id="custom">Options your own way</h2>
 	<p>
 		The <code>option</code> snippet draws each option and <code>selection</code> the chosen one in the
 		field; both receive the item, with any extra properties you gave it.
 	</p>
-	<Code title="Markets.svelte" code={selectCustom} />
+	<Code title="Rooms.svelte" code={selectCustom} />
 	<p>
 		The list opens up to 21rem tall and scrolls past that. For a long one, give
 		<code>listHeight</code> any CSS length, such as <code>'60dvh'</code>; the list is never taller

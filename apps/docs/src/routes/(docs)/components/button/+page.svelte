@@ -29,7 +29,7 @@
 		A Button is a <code>&lt;button type="button"&gt;</code>, so it never submits a form by accident;
 		pass <code>type="submit"</code> for the one that should. Every attribute you give it reaches the element.
 	</p>
-	<Code title="Transfer.svelte" code={buttonUsage} />
+	<Code title="ProjectActions.svelte" code={buttonUsage} />
 
 	<h2 id="variants">Variants and colours</h2>
 	<p>
@@ -65,7 +65,7 @@
 		the inline start, as a paragraph does.
 	</p>
 	<ButtonWrap />
-	<Code title="IndicatorPanel.svelte" code={buttonWrap} />
+	<Code title="LabelPanel.svelte" code={buttonWrap} />
 
 	<h2 id="flush">In line with text</h2>
 	<p>
@@ -75,7 +75,7 @@
 		phone, while the height, the press area, the hover wash and the focus ring stay. A flush button
 		is as wide as its label, not stretched across a grid cell.
 	</p>
-	<Code title="WalletCell.svelte" code={buttonFlush} />
+	<Code title="PersonCell.svelte" code={buttonFlush} />
 
 	<h2 id="states">Loading and disabled</h2>
 	<p>
@@ -83,7 +83,7 @@
 		size and focus. Screen readers hear that it is loading. A disabled button cannot be focused or pressed.
 	</p>
 	<ButtonStates />
-	<Code title="PayInvoice.svelte" code={buttonLoading} />
+	<Code title="SendInvitation.svelte" code={buttonLoading} />
 
 	<h2 id="links">Links</h2>
 	<p>

@@ -2,7 +2,7 @@
 	import { Button, Stepper, type StepperItem } from '@sveltier/ui';
 
 	const steps: StepperItem[] = [
-		{ value: 'details', label: 'Details', description: 'Amount and account' },
+		{ value: 'details', label: 'Details', description: 'Room and time' },
 		{ value: 'review', label: 'Review' },
 		{ value: 'confirm', label: 'Confirm' }
 	];
@@ -10,7 +10,7 @@
 	const index = $derived(steps.findIndex((item) => item.value === step));
 </script>
 
-<Stepper aria-label="Transfer" items={steps} bind:value={step} />
+<Stepper aria-label="Booking" items={steps} bind:value={step} />
 
 {#if step === 'details'}
 	<!-- The form of the first step -->

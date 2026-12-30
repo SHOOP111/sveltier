@@ -42,8 +42,8 @@
 	<ul>
 		<li>
 			The two inputs are named after the field's label: <q>Holding period Start</q> and
-			<q>Holding period End</q>, and share its hint and message. Without a label they are named
-			after the field's <code>aria-labelledby</code> or <code>aria-label</code>.
+			<q>Project dates End</q>, and share its hint and message. Without a label they are named after
+			the field's <code>aria-labelledby</code> or <code>aria-label</code>.
 		</li>
 		<li>
 			The calendar's keys are a DatePicker's; the button is named <q>Choose dates</q>. The grid

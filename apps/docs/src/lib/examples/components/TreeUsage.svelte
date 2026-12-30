@@ -1,27 +1,27 @@
 <script lang="ts">
 	import { Tree, type TreeItem } from '@sveltier/ui';
-	import { mdiFolder, mdiFormatListBulleted } from '@mdi/js';
+	import { mdiFileDocument, mdiFolder } from '@mdi/js';
 
-	const watchlists: TreeItem[] = [
+	const documents: TreeItem[] = [
 		{
-			value: 'crypto',
-			label: 'Crypto',
+			value: 'design',
+			label: 'Design',
 			icon: mdiFolder,
 			children: [
-				{ value: 'majors', label: 'Majors', icon: mdiFormatListBulleted },
-				{ value: 'defi', label: 'DeFi', icon: mdiFormatListBulleted }
+				{ value: 'brand', label: 'Brand guide', icon: mdiFileDocument },
+				{ value: 'icons', label: 'Icons', icon: mdiFileDocument }
 			]
 		},
 		{
-			value: 'fx',
-			label: 'FX',
+			value: 'research',
+			label: 'Research',
 			icon: mdiFolder,
-			children: [{ value: 'crosses', label: 'Crosses', icon: mdiFormatListBulleted }]
+			children: [{ value: 'survey', label: 'Survey', icon: mdiFileDocument }]
 		},
-		{ value: 'metals', label: 'Metals', icon: mdiFormatListBulleted }
+		{ value: 'notes', label: 'Meeting notes', icon: mdiFileDocument }
 	];
-	let selected = $state<string | null>('majors');
-	let open = $state(['crypto']);
+	let selected = $state<string | null>('brand');
+	let open = $state(['design']);
 </script>
 
-<Tree aria-label="Watchlists" items={watchlists} bind:value={selected} bind:expanded={open} />
+<Tree aria-label="Documents" items={documents} bind:value={selected} bind:expanded={open} />

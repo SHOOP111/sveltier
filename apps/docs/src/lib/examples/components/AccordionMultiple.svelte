@@ -2,13 +2,13 @@
 	import { Accordion, Checkbox } from '@sveltier/ui';
 
 	// With multiple, the value is the list of open sections.
-	let open = $state(['payments']);
+	let open = $state(['comments']);
 </script>
 
 <Accordion
 	multiple
 	items={[
-		{ value: 'payments', label: 'Payments' },
+		{ value: 'comments', label: 'Comments' },
 		{ value: 'security', label: 'Security' }
 	]}
 	bind:value={open}

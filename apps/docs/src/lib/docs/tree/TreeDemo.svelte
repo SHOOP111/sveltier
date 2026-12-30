@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Watchlists in folders: open them with the chevrons or the arrow keys, select one with a
+	// Documents in folders: open them with the chevrons or the arrow keys, select one with a
 	// click or Enter. What is selected and open shows below.
 	import { Tree, type TreeItem } from '@sveltier/ui';
 
@@ -7,44 +7,44 @@
 	const FOLDER = 'M3 5h7l2 2h9v12H3z';
 	const LIST = 'M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z';
 
-	const watchlists: TreeItem[] = [
+	const documents: TreeItem[] = [
 		{
-			value: 'crypto',
-			label: 'Crypto',
+			value: 'design',
+			label: 'Design',
 			icon: FOLDER,
 			children: [
-				{ value: 'majors', label: 'Majors', icon: LIST },
-				{ value: 'defi', label: 'DeFi', icon: LIST },
+				{ value: 'brand', label: 'Brand guide', icon: LIST },
+				{ value: 'icons', label: 'Icons', icon: LIST },
 				{
-					value: 'perps',
-					label: 'Perpetuals',
+					value: 'screens',
+					label: 'Screens',
 					icon: FOLDER,
 					children: [
-						{ value: 'okx-perps', label: 'OKX', icon: LIST },
-						{ value: 'binance-perps', label: 'Binance', icon: LIST }
+						{ value: 'phone', label: 'Phone', icon: LIST },
+						{ value: 'desktop', label: 'Desktop', icon: LIST }
 					]
 				}
 			]
 		},
 		{
-			value: 'fx',
-			label: 'FX',
+			value: 'research',
+			label: 'Research',
 			icon: FOLDER,
 			children: [
-				{ value: 'majors-fx', label: 'Major pairs', icon: LIST },
-				{ value: 'crosses', label: 'Crosses', icon: LIST }
+				{ value: 'interviews', label: 'Interviews', icon: LIST },
+				{ value: 'survey', label: 'Survey', icon: LIST }
 			]
 		},
-		{ value: 'metals', label: 'Metals', icon: LIST },
+		{ value: 'notes', label: 'Meeting notes', icon: LIST },
 		{ value: 'archive', label: 'Archive', icon: FOLDER, disabled: true, children: [] }
 	];
 
-	let selected = $state<string | null>('majors');
-	let open = $state(['crypto']);
+	let selected = $state<string | null>('brand');
+	let open = $state(['design']);
 </script>
 
 <div class="docs-demo">
-	<Tree aria-label="Watchlists" items={watchlists} bind:value={selected} bind:expanded={open} />
+	<Tree aria-label="Documents" items={documents} bind:value={selected} bind:expanded={open} />
 	<p class="docs-dim">
 		Selected: <code>{JSON.stringify(selected)}</code> · open: <code>{JSON.stringify(open)}</code>
 	</p>

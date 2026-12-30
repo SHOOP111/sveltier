@@ -3,9 +3,9 @@
 	import { Button, Menu, type MenuItem } from '@sveltier/ui';
 
 	const PAGES = [
-		{ label: 'Watchlist', href: '/markets/watchlist' },
-		{ label: 'Screener', href: '/markets/screener' },
-		{ label: 'Heatmap', href: '/markets/heatmap' }
+		{ label: 'Visits', href: '/reports/visits' },
+		{ label: 'Sign-ups', href: '/reports/sign-ups' },
+		{ label: 'Feedback', href: '/reports/feedback' }
 	];
 
 	// Each item is a link; the one of the page shown is current.
@@ -16,6 +16,6 @@
 
 <Menu {items}>
 	{#snippet trigger(attributes)}
-		<Button {...attributes} variant="text">Markets</Button>
+		<Button {...attributes} variant="text">Reports</Button>
 	{/snippet}
 </Menu>

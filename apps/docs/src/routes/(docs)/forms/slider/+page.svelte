@@ -19,7 +19,7 @@
 		label row. <code>format</code> sets how it reads, there and to screen readers.
 	</p>
 	<SliderDemo />
-	<Code title="Portfolio.svelte" code={sliderUsage} />
+	<Code title="Preferences.svelte" code={sliderUsage} />
 
 	<h2 id="ticks">Ticks</h2>
 	<p>

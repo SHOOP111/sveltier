@@ -2,18 +2,18 @@
 	import { Accordion } from '@sveltier/ui';
 
 	const answers = new Map([
-		['fees', 'Transfers in euros are free. Other currencies cost 0.4% of the amount.'],
-		['timing', 'Most transfers arrive the same day; some banks take up to two working days.'],
-		['limits', 'You can send up to €20,000 a day.']
+		['cost', 'Delivery is free for orders of three items or more.'],
+		['timing', 'Most parcels arrive the next working day; large furniture takes up to two weeks.'],
+		['changes', 'You can change or cancel an order until it is packed.']
 	]);
-	let open = $state('fees');
+	let open = $state('cost');
 </script>
 
 <Accordion
 	items={[
-		{ value: 'fees', label: 'What does a transfer cost?' },
-		{ value: 'timing', label: 'How long does a transfer take?' },
-		{ value: 'limits', label: 'How much can I send?' }
+		{ value: 'cost', label: 'What does delivery cost?' },
+		{ value: 'timing', label: 'How long does delivery take?' },
+		{ value: 'changes', label: 'Can I change my order?' }
 	]}
 	bind:value={open}
 >

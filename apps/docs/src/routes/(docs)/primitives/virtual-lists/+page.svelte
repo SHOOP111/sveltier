@@ -3,7 +3,7 @@
 	import ApiTable from '#lib/docs/ApiTable.svelte';
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
-	import LedgerDemo from '#lib/docs/LedgerDemo.svelte';
+	import FilesDemo from '#lib/docs/FilesDemo.svelte';
 	import { VIRTUAL_LIST_API, VIRTUAL_LIST_OPTIONS } from '#lib/docs/api.js';
 	import {
 		activeDescendantExample,
@@ -25,8 +25,8 @@
 		the list's <code>totalSize</code>, and place each item at its <code>start</code>. When every
 		item is as tall, finding them costs the same for ten rows or a million.
 	</p>
-	<LedgerDemo />
-	<Code title="Ledger.svelte" code={virtualExample} />
+	<FilesDemo />
+	<Code title="Files.svelte" code={virtualExample} />
 
 	<h2 id="measured">Rows measured after layout</h2>
 	<p>
@@ -53,7 +53,7 @@
 		the reference always resolves. When nothing inside the scrolling element can take focus, give it
 		<code>tabindex="0"</code>, a role and a label, so keyboard users can scroll it.
 	</p>
-	<Code title="CurrencyList.svelte" code={activeDescendantExample} />
+	<Code title="CountryList.svelte" code={activeDescendantExample} />
 
 	<h2 id="server">Server rendering</h2>
 	<p>

@@ -3,14 +3,14 @@
 	import { Tree, type TreeItem } from '@sveltier/ui';
 
 	// Nodes carry their own fields: onselect and the item snippet receive them typed.
-	type Account = TreeItem & { href: string; balance: string; children?: Account[] };
-	let { accounts }: { accounts: Account[] } = $props();
+	type Folder = TreeItem & { href: string; files: number; children?: Folder[] };
+	let { folders }: { folders: Folder[] } = $props();
 </script>
 
-<Tree aria-label="Accounts" items={accounts} onselect={(account) => goto(account.href)}>
-	{#snippet item(account)}
-		<span class="name">{account.label}</span>
-		<span class="balance">{account.balance}</span>
+<Tree aria-label="Folders" items={folders} onselect={(folder) => goto(folder.href)}>
+	{#snippet item(folder)}
+		<span class="name">{folder.label}</span>
+		<span class="count">{folder.files}</span>
 	{/snippet}
 </Tree>
 
@@ -18,7 +18,7 @@
 	.name {
 		flex: 1;
 	}
-	.balance {
+	.count {
 		font-variant-numeric: tabular-nums;
 	}
 </style>

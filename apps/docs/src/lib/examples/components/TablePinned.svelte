@@ -1,36 +1,36 @@
 <script lang="ts">
 	import { Table, type TableColumn } from '@sveltier/ui';
 
-	type Quote = {
-		venue: string;
-		bid: number;
-		ask: number;
-		fee: number;
-		depth: number;
-		latency: number;
+	type Region = {
+		name: string;
+		requests: number;
+		errors: number;
+		median: number;
+		slowest: number;
+		uptime: number;
 	};
 
-	const QUOTES: Quote[] = [
-		{ venue: 'Northgate', bid: 1.08412, ask: 1.08418, fee: 0.2, depth: 4.2, latency: 12 },
-		{ venue: 'Harbour', bid: 1.0841, ask: 1.08419, fee: 0.15, depth: 2.8, latency: 18 },
-		{ venue: 'Meridian', bid: 1.08414, ask: 1.08421, fee: 0.25, depth: 6.1, latency: 9 }
+	const REGIONS: Region[] = [
+		{ name: 'Frankfurt', requests: 4.2, errors: 0.02, median: 38, slowest: 212, uptime: 99.99 },
+		{ name: 'Singapore', requests: 2.8, errors: 0.15, median: 46, slowest: 340, uptime: 99.95 },
+		{ name: 'Virginia', requests: 6.1, errors: 0.04, median: 31, slowest: 188, uptime: 99.98 }
 	];
 
-	// The venue names each row, and stays in view while the figures scroll across a narrow screen.
-	const columns: TableColumn<Quote>[] = [
-		{ key: 'venue', label: 'Venue', rowHeader: true, pinned: true },
-		{ key: 'bid', label: 'Bid', format: (bid) => bid.toFixed(5) },
-		{ key: 'ask', label: 'Ask', format: (ask) => ask.toFixed(5) },
+	// The region names each row, and stays in view while the figures scroll across a narrow screen.
+	const columns: TableColumn<Region>[] = [
+		{ key: 'name', label: 'Region', rowHeader: true, pinned: true },
+		{ key: 'requests', label: 'Requests', format: (requests) => `${requests.toFixed(1)}M` },
+		{ key: 'errors', label: 'Errors', format: (errors) => `${errors.toFixed(2)}%` },
+		{ key: 'median', label: 'Median', format: (ms) => `${ms} ms` },
+		{ key: 'slowest', label: 'Slowest', format: (ms) => `${ms} ms` },
 		{
-			id: 'spread',
-			label: 'Spread',
-			value: (quote) => (quote.ask - quote.bid) * 1e4,
-			format: (pips: number) => `${pips.toFixed(1)} pips`
+			id: 'gap',
+			label: 'Gap',
+			value: (region) => region.slowest - region.median,
+			format: (ms: number) => `${ms} ms`
 		},
-		{ key: 'fee', label: 'Fee', format: (fee) => `${fee.toFixed(2)} bp` },
-		{ key: 'depth', label: 'Depth', format: (depth) => `${depth.toFixed(1)}M` },
-		{ key: 'latency', label: 'Latency', format: (ms) => `${ms} ms` }
+		{ key: 'uptime', label: 'Uptime', format: (uptime) => `${uptime.toFixed(2)}%` }
 	];
 </script>
 
-<Table caption="Venues" {columns} items={QUOTES} itemKey="venue" />
+<Table caption="Regions" {columns} items={REGIONS} itemKey="name" />

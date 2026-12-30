@@ -19,7 +19,7 @@
 		instead, from <code>rows</code> up to <code>maxRows</code>, and then scrolls.
 	</p>
 	<TextareaDemo />
-	<Code title="PaymentNote.svelte" code={textareaUsage} />
+	<Code title="ProjectNote.svelte" code={textareaUsage} />
 
 	<h2 id="validation">Validation</h2>
 	<p>

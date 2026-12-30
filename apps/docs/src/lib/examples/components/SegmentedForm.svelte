@@ -1,35 +1,35 @@
 <script>
 	import { Button, SegmentedControl, TextField } from '@sveltier/ui';
-	let symbol = $state('BTC-USD');
-	let style = $state('grid');
-	let timeframe = $state('1h');
+	let title = $state('Visits');
+	let view = $state('chart');
+	let period = $state('week');
 </script>
 
 <!-- Ends lined up: the boxes, the groups and the button share a bottom edge. -->
-<div class="bot-row">
-	<TextField label="Symbol" bind:value={symbol} />
+<div class="report-row">
+	<TextField label="Title" bind:value={title} />
 	<SegmentedControl
-		label="Style"
+		label="View"
 		options={[
-			{ value: 'grid', label: 'Grid' },
-			{ value: 'trend', label: 'Trend' }
+			{ value: 'chart', label: 'Chart' },
+			{ value: 'table', label: 'Table' }
 		]}
-		bind:value={style}
+		bind:value={view}
 	/>
 	<SegmentedControl
-		label="Timeframe"
+		label="Period"
 		options={[
-			{ value: '15m', label: '15m' },
-			{ value: '1h', label: '1h' },
-			{ value: '4h', label: '4h' }
+			{ value: 'day', label: 'Day' },
+			{ value: 'week', label: 'Week' },
+			{ value: 'month', label: 'Month' }
 		]}
-		bind:value={timeframe}
+		bind:value={period}
 	/>
-	<Button>Start bot</Button>
+	<Button>Add report</Button>
 </div>
 
 <style>
-	.bot-row {
+	.report-row {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: end;

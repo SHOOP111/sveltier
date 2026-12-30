@@ -4,7 +4,7 @@
 	let opener = $state();
 </script>
 
-<button type="button" bind:this={opener} onclick={() => (open = true)}>Review transfer</button>
+<button type="button" bind:this={opener} onclick={() => (open = true)}>Review booking</button>
 
 {#if open}
 	<Portal>
@@ -17,7 +17,7 @@
 			{@attach scrollLock()}
 			{@attach dismissable({ ondismiss: () => (open = false) })}
 		>
-			<h2 id="sheet-title">Confirm transfer</h2>
+			<h2 id="sheet-title">Confirm booking</h2>
 			…
 		</div>
 	</Portal>

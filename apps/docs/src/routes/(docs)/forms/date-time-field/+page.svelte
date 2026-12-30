@@ -20,7 +20,7 @@
 		to this local text and back where the app does its other time zone work.
 	</p>
 	<DateTimeDemo />
-	<Code title="Trade.svelte" code={dateTimeFieldUsage} />
+	<Code title="Workshop.svelte" code={dateTimeFieldUsage} />
 
 	<h2 id="parts">The date and the time</h2>
 	<p>
@@ -42,7 +42,7 @@
 	<ul>
 		<li>
 			The two inputs are named after the field's label: <q>Opened Date</q> and
-			<q>Opened Time</q>, and share its hint and message.
+			<q>Starts Time</q>, and share its hint and message.
 		</li>
 		<li>The time is a spinbutton; the calendar's keys are a DatePicker's.</li>
 	</ul>

@@ -11,4 +11,4 @@
 </Badge>
 
 <!-- Alone in a line. -->
-Savings <Badge content="New" />
+Calendar <Badge content="New" />

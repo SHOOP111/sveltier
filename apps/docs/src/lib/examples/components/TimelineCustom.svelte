@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { Amount, Timeline, type TimelineItem } from '@sveltier/ui';
+	import { Chip, Timeline, type TimelineItem } from '@sveltier/ui';
 
-	type Transfer = TimelineItem & { amount: number };
-	let { transfers }: { transfers: Transfer[] } = $props();
+	type Change = TimelineItem & { author: string };
+	let { changes }: { changes: Change[] } = $props();
 </script>
 
-<Timeline aria-label="Transfers" items={transfers} relative>
-	{#snippet item(transfer)}
-		<strong>{transfer.title}</strong>
-		<Amount value={transfer.amount} format={{ style: 'currency' }} />
+<Timeline aria-label="Changes" items={changes} relative>
+	{#snippet item(change)}
+		<strong>{change.title}</strong>
+		<Chip size="sm">{change.author}</Chip>
 	{/snippet}
 </Timeline>

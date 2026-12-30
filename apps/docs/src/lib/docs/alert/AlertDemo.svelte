@@ -6,17 +6,17 @@
 </script>
 
 <div class="docs-demo">
-	<Alert type="info">Statements for September are ready to download.</Alert>
-	<Alert type="success" title="Transfer sent">$1,250.00 is on its way to Alex Morgan.</Alert>
-	<Alert type="warning" variant="outlined">Your card expires next month.</Alert>
-	<Alert type="error" title="Payment declined">
-		The card ending 4471 was declined by the issuer.
+	<Alert type="info">The September report is ready to download.</Alert>
+	<Alert type="success" title="Invitation sent">Alex Morgan has seven days to accept it.</Alert>
+	<Alert type="warning" variant="outlined">Your trial ends next month.</Alert>
+	<Alert type="error" title="Upload failed">
+		Walkthrough.mp4 is larger than 50 MB.
 		{#snippet actions()}
-			<Button size="sm" color="error" variant="tonal">Try another card</Button>
+			<Button size="sm" color="error" variant="tonal">Choose another file</Button>
 		{/snippet}
 	</Alert>
 	<Alert bind:open closable closeLabel="Dismiss tip" variant="elevated" color="neutral">
-		Tip: press <kbd>/</kbd> to search your transactions.
+		Tip: press <kbd>/</kbd> to search your files.
 	</Alert>
 	{#if !open}
 		<div class="docs-actions">

@@ -1,25 +1,25 @@
 <script lang="ts">
-	// Account sections as tabs, with a panel for the selected one; then the same tabs marked with a
+	// The sections of a project as tabs, with a panel for the selected one; then the same tabs marked with a
 	// wash behind the selected one.
 	import { Tabs, type TabsItem } from '@sveltier/ui';
 
 	const ITEMS: TabsItem[] = [
 		{ value: 'overview', label: 'Overview' },
 		{ value: 'activity', label: 'Activity' },
-		{ value: 'statements', label: 'Statements' },
-		{ value: 'loans', label: 'Loans', disabled: true }
+		{ value: 'files', label: 'Files' },
+		{ value: 'budget', label: 'Budget', disabled: true }
 	];
 	const CONTENT: Record<string, string> = {
-		overview: 'Balance $12,480.00 across three accounts.',
-		activity: '14 payments this week, 2 still pending.',
-		statements: 'September is ready. October closes on the 31st.'
+		overview: '12 of 18 tasks done, with two weeks to go.',
+		activity: '14 comments this week, 2 still open.',
+		files: '23 files. The brief changed yesterday.'
 	};
 	let section = $state('overview');
 	let range = $state('activity');
 </script>
 
 <div class="docs-demo">
-	<Tabs aria-label="Account" items={ITEMS} bind:value={section}>
+	<Tabs aria-label="Project" items={ITEMS} bind:value={section}>
 		{#snippet panel(item)}
 			<p class="docs-tabs-panel">{CONTENT[item.value]}</p>
 		{/snippet}

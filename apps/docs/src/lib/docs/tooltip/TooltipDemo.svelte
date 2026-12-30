@@ -5,9 +5,9 @@
 	import Glyph, { type GlyphName } from '../button/Glyph.svelte';
 
 	const TOOLS: { name: string; text: string; glyph: GlyphName }[] = [
-		{ name: 'Copy', text: 'Copy the IBAN', glyph: 'copy' },
-		{ name: 'Download', text: 'Download the statement as a PDF', glyph: 'download' },
-		{ name: 'Share', text: 'Share a read-only link', glyph: 'share' }
+		{ name: 'Copy', text: 'Copy the link', glyph: 'copy' },
+		{ name: 'Download', text: 'Download the report as a PDF', glyph: 'download' },
+		{ name: 'Share', text: 'Share a read-only copy', glyph: 'share' }
 	];
 </script>
 
@@ -25,11 +25,11 @@
 	</div>
 	<div class="docs-actions">
 		<Tooltip
-			text="Blocks new card payments until you unfreeze it. Direct debits and refunds still arrive."
+			text="Stops every reminder until you turn them back on. Messages and mentions still arrive."
 			side="bottom"
 		>
 			{#snippet trigger(attributes)}
-				<Button {...attributes} variant="outlined">Freeze card</Button>
+				<Button {...attributes} variant="outlined">Pause reminders</Button>
 			{/snippet}
 		</Tooltip>
 	</div>

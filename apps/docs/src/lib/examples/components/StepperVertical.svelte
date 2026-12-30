@@ -2,11 +2,11 @@
 	import { Stepper } from '@sveltier/ui';
 
 	const steps = [
-		{ value: 'identity', label: 'Identity', description: 'A photo of your ID' },
-		{ value: 'address', label: 'Address' },
+		{ value: 'logo', label: 'Logo', description: 'A square picture' },
+		{ value: 'team', label: 'Invite your team' },
 		{ value: 'review', label: 'Review' }
 	];
-	let step = $state('identity');
+	let step = $state('logo');
 </script>
 
-<Stepper aria-label="Verification" orientation="vertical" items={steps} bind:value={step} />
+<Stepper aria-label="Workspace setup" orientation="vertical" items={steps} bind:value={step} />

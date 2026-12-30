@@ -14,13 +14,13 @@ test('a text field shows its message when the user leaves it, and clears it once
 	await open(page, '/forms/text-field');
 	const email = page.getByRole('textbox', { name: 'Email' });
 	await email.fill('ada');
-	await expect(email).toHaveAccessibleDescription('Receipts go to this address');
+	await expect(email).toHaveAccessibleDescription('Invitations go to this address');
 	await email.press('Tab');
 	await expect(page.getByLabel('Password')).toBeFocused();
 	await expect(email).toHaveAccessibleDescription('Enter a valid email address');
 	await expect(email).toHaveAttribute('aria-invalid', 'true');
 	await email.fill('ada@example.com');
-	await expect(email).toHaveAccessibleDescription('Receipts go to this address');
+	await expect(email).toHaveAccessibleDescription('Invitations go to this address');
 	await expect(email).not.toHaveAttribute('aria-invalid');
 });
 
@@ -65,7 +65,7 @@ test('a field labels and describes a control of your own', async ({ page }) => {
 	await open(page, '/forms/field');
 	const date = page.getByLabel('Start date');
 	await expect(date).toHaveAttribute('type', 'date');
-	await expect(date).toHaveAccessibleDescription('The first payment goes out on this day');
+	await expect(date).toHaveAccessibleDescription('The first reminder goes out on this day');
 	await expect(date).toHaveJSProperty('required', true);
 });
 
@@ -93,7 +93,7 @@ test('a valid form submits, and the server answer shows on its field', async ({ 
 
 test('a textarea grows with its text', async ({ page }) => {
 	await open(page, '/forms/textarea');
-	const note = page.getByRole('textbox', { name: 'Note to the payee' });
+	const note = page.getByRole('textbox', { name: 'Note to the team' });
 	const start = (await note.boundingBox())!.height;
 	await note.fill('One\nTwo\nThree\nFour');
 	await expect.poll(async () => (await note.boundingBox())!.height).toBeGreaterThan(start);
@@ -133,11 +133,9 @@ test('a select-all checkbox shows a dash for part of its list and checks it all'
 	const dashed = () => all.evaluate((input: HTMLInputElement) => input.indeterminate);
 	expect(await dashed()).toBe(true);
 	await all.click();
-	await expect(page.getByRole('checkbox', { name: 'Tax forms' })).toBeChecked();
-	await expect(
-		page.getByText('chosen = ["Statements","Tax forms","Trade confirmations"]')
-	).toBeVisible();
-	await page.getByRole('checkbox', { name: 'Statements' }).click();
+	await expect(page.getByRole('checkbox', { name: 'Meeting notes' })).toBeChecked();
+	await expect(page.getByText('chosen = ["Reports","Meeting notes","Contracts"]')).toBeVisible();
+	await page.getByRole('checkbox', { name: 'Reports' }).click();
 	expect(await dashed()).toBe(true);
 	await expect(all).not.toBeChecked();
 });
@@ -153,7 +151,7 @@ test('a radio group keeps number values and moves the choice with the arrow keys
 	await daily.press('ArrowDown');
 	await expect(page.getByRole('radio', { name: 'Every Monday' })).toBeChecked();
 	await expect(page.getByText('days = 7')).toBeVisible();
-	await expect(page.getByRole('radiogroup', { name: 'Statement format' })).toBeVisible();
+	await expect(page.getByRole('radiogroup', { name: 'Export format' })).toBeVisible();
 });
 
 test('a one-time code takes a pasted code cleaned, and shows the server refusing it', async ({
@@ -175,17 +173,17 @@ test('a slider reads labelled ticks as words, and checks its rule when let go', 
 	page
 }) => {
 	await open(page, '/forms/slider');
-	const risk = page.getByRole('slider', { name: 'Risk' });
-	await expect(risk).toHaveAttribute('aria-valuetext', 'Balanced');
-	await risk.focus();
+	const quality = page.getByRole('slider', { name: 'Image quality' });
+	await expect(quality).toHaveAttribute('aria-valuetext', 'Balanced');
+	await quality.focus();
 	await page.keyboard.press('ArrowRight');
-	await expect(risk).toHaveAttribute('aria-valuetext', 'Bold');
-	await expect(page.getByText('risk = 100')).toBeVisible();
-	const share = page.getByRole('slider', { name: 'Share in stocks' });
-	await share.focus();
+	await expect(quality).toHaveAttribute('aria-valuetext', 'Sharp');
+	await expect(page.getByText('quality = 100')).toBeVisible();
+	const focus = page.getByRole('slider', { name: 'Time on projects' });
+	await focus.focus();
 	await page.keyboard.press('End');
-	await expect(share).toHaveAttribute('aria-valuetext', '100%');
-	await expect(share).toHaveAccessibleDescription('Keep it at 80% or under');
+	await expect(focus).toHaveAttribute('aria-valuetext', '100%');
+	await expect(focus).toHaveAccessibleDescription('Keep it at 80% or under');
 });
 
 test('a switch is announced as one and toggles with Space', async ({ page }) => {
@@ -195,7 +193,7 @@ test('a switch is announced as one and toggles with Space', async ({ page }) => 
 	await page.keyboard.press('Space');
 	await expect(biometrics).toBeChecked();
 	await expect(page.getByText('biometrics = true')).toBeVisible();
-	await expect(page.getByRole('switch', { name: 'Round up card payments' })).toBeDisabled();
+	await expect(page.getByRole('switch', { name: 'Weekly summary' })).toBeDisabled();
 });
 
 test('a checkbox whose label holds a link is named by the whole label', async ({ page }) => {
@@ -215,7 +213,7 @@ test('a checkbox whose label holds a link is named by the whole label', async ({
 
 test('a date picker reads a typed date, and chooses one in its calendar', async ({ page }) => {
 	await open(page, '/forms/date-picker');
-	const field = page.getByRole('textbox', { name: 'Trade date' });
+	const field = page.getByRole('textbox', { name: 'Appointment' });
 	await expect(field).toHaveValue('10/26/2026');
 	await field.fill('2026-10-27');
 	await field.press('Tab');
@@ -232,7 +230,7 @@ test('a date picker reads a typed date, and chooses one in its calendar', async 
 
 test('a time field reads a typed time, and steps by its step', async ({ page }) => {
 	await open(page, '/forms/time-field');
-	const field = page.getByRole('spinbutton', { name: 'Order at' });
+	const field = page.getByRole('spinbutton', { name: 'Visit at' });
 	await expect(field).toHaveValue('09:30 AM');
 	await field.fill('2:15 pm');
 	await field.press('Tab');
@@ -246,20 +244,20 @@ test('a time field reads a typed time, and steps by its step', async ({ page }) 
 
 test('a date-time field sets its value once the date and the time are there', async ({ page }) => {
 	await open(page, '/forms/date-time-field');
-	const date = page.getByRole('textbox', { name: 'Closed Date' });
-	const time = page.getByRole('spinbutton', { name: 'Closed Time' });
+	const date = page.getByRole('textbox', { name: 'Ends Date' });
+	const time = page.getByRole('spinbutton', { name: 'Ends Time' });
 	await date.fill('10/27/2026');
-	await expect(page.getByText('closed: null')).toBeVisible();
+	await expect(page.getByText('ends: null')).toBeVisible();
 	await time.fill('16:00');
 	await time.press('Tab');
 	await expect(time).toHaveValue('04:00 PM');
-	await expect(page.getByText('closed: 2026-10-27T16:00')).toBeVisible();
+	await expect(page.getByText('ends: 2026-10-27T16:00')).toBeVisible();
 });
 
 test('a date range picker takes its start and end from one calendar', async ({ page }) => {
 	await open(page, '/forms/date-range-picker');
-	const start = page.getByRole('textbox', { name: 'Holding period Start' });
-	const end = page.getByRole('textbox', { name: 'Holding period End' });
+	const start = page.getByRole('textbox', { name: 'Project dates Start' });
+	const end = page.getByRole('textbox', { name: 'Project dates End' });
 	await expect(start).toHaveValue('10/05/2026');
 	await expect(end).toHaveValue('10/23/2026');
 	await page.getByRole('button', { name: 'Choose dates' }).click();

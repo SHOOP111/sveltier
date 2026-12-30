@@ -13,18 +13,18 @@
 
 <div class="docs-demo">
 	<div class="docs-card-grid">
-		<Card title="Savings" subtitle="Instant access · 4.1% AER" level={3}>
-			{#snippet prepend()}<Avatar color="success">SV</Avatar>{/snippet}
+		<Card title="Website redesign" subtitle="Six people · due in May" level={3}>
+			{#snippet prepend()}<Avatar color="success">WR</Avatar>{/snippet}
 			{#snippet append()}
-				<Button icon variant="text" aria-label="Savings options"><Icon path={DOTS} /></Button>
+				<Button icon variant="text" aria-label="Project options"><Icon path={DOTS} /></Button>
 			{/snippet}
-			<p class="docs-card-amount">$12,480.00</p>
+			<p class="docs-card-amount">12 of 18 tasks</p>
 			<div class="docs-actions">
-				<Chip color="success">+ $120.00 this month</Chip>
+				<Chip color="success">5 done this week</Chip>
 			</div>
 			{#snippet actions()}
-				<Button variant="tonal">Add money</Button>
-				<Button variant="text">Statement</Button>
+				<Button variant="tonal">Open board</Button>
+				<Button variant="text">Share</Button>
 			{/snippet}
 		</Card>
 		<div class="docs-card-stack">
@@ -33,7 +33,7 @@
 					variant={card.variant}
 					color={card.color}
 					title={card.title}
-					subtitle="Pending · $310.25"
+					subtitle="In review · 3 comments"
 					level={3}
 				/>
 			{/each}

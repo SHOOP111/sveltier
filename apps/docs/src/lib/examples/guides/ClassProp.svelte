@@ -3,7 +3,7 @@
 </script>
 
 <section class="hero">
-	<Button class="cta" color="primary">Open an account</Button>
+	<Button class="cta" color="primary">Start a project</Button>
 </section>
 
 <style>

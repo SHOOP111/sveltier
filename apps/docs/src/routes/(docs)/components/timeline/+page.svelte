@@ -11,7 +11,7 @@
 
 <DocPage
 	title="Timeline"
-	lede="What happened to something, in time: an order placed and filled, a transfer sent and settled, the sign-ins of an account."
+	lede="What happened to something, in time: an order placed and delivered, a document drafted and approved, the sign-ins of an account."
 >
 	<h2 id="usage">Usage</h2>
 	<p>
@@ -35,8 +35,8 @@
 
 	<h2 id="pending">Events to come</h2>
 	<p>
-		<code>pending</code> marks an event that has not happened yet, such as a settlement date: its
-		marker is hollow and its title muted, and screen readers hear <q>Pending</q> after it.
+		<code>pending</code> marks an event that has not happened yet, such as a delivery: its marker is
+		hollow and its title muted, and screen readers hear <q>Pending</q> after it.
 	</p>
 
 	<h2 id="custom">Your own content</h2>
@@ -44,7 +44,7 @@
 		The <code>item</code> snippet renders an event's content in place of its title, time and description.
 		It receives the item, with any extra fields typed.
 	</p>
-	<Code title="Transfers.svelte" code={timelineCustom} />
+	<Code title="Changes.svelte" code={timelineCustom} />
 
 	<h2 id="timeline-or-stepper">Timeline or Stepper</h2>
 	<p>

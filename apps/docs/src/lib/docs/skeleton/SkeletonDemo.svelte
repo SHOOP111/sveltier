@@ -11,7 +11,7 @@
 			{loading ? 'Finish loading' : 'Load again'}
 		</Button>
 	</div>
-	<section class="docs-skeleton-card" aria-label="Latest transfer" aria-busy={loading}>
+	<section class="docs-skeleton-card" aria-label="Latest message" aria-busy={loading}>
 		{#if loading}
 			<div class="docs-skeleton-card__head">
 				<Skeleton type="circle" />
@@ -23,10 +23,10 @@
 				<Avatar color="primary">AM</Avatar>
 				<div>
 					<strong>Alex Morgan</strong>
-					<div class="docs-dim">Transfer received today</div>
+					<div class="docs-dim">Message from today</div>
 				</div>
 			</div>
-			<p class="docs-skeleton-card__amount docs-num">+ $1,250.00</p>
+			<p class="docs-skeleton-card__amount">The new photos are up.</p>
 		{/if}
 	</section>
 </div>

@@ -2,15 +2,15 @@
 	import { List, ListItem } from '@sveltier/ui';
 </script>
 
-<nav aria-label="Banking">
+<nav aria-label="Workspace">
 	<List nav>
 		<ListItem title="Overview" href="/" active />
-		<ListItem title="Cards" href="/cards" />
+		<ListItem title="Projects" href="/projects" />
 	</List>
 </nav>
 
 <List>
-	<ListItem title="Savings" subtitle="Instant access">
-		{#snippet append()}$12,480.00{/snippet}
+	<ListItem title="Alex Morgan" subtitle="Design">
+		{#snippet append()}5 open{/snippet}
 	</ListItem>
 </List>

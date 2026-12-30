@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The positions sample in a box as narrow as a phone, so its rows show as blocks.
+	// The products sample in a box as narrow as a phone, so its rows show as blocks.
 	import TableStacked from '#lib/examples/components/TableStacked.svelte';
 </script>
 

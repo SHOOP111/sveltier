@@ -5,7 +5,7 @@
 
 <Button>
 	{#snippet prepend()}<Icon path={mdiPlus} />{/snippet}
-	New transfer
+	New project
 </Button>
 
 <!-- An icon alone needs a label for screen readers. -->

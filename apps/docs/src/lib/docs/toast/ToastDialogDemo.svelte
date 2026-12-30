@@ -9,21 +9,21 @@
 	function save() {
 		const before = saved;
 		saved = name;
-		toast.show('Payee saved', {
+		toast.show('Client saved', {
 			action: { label: 'Undo', onclick: () => (saved = name = before) }
 		});
 	}
 </script>
 
 <div class="docs-demo">
-	<Dialog title="Edit the payee" size="sm" closable>
+	<Dialog title="Edit the client" size="sm" closable>
 		{#snippet trigger(attributes)}
-			<Button {...attributes} variant="outlined">Edit payee</Button>
+			<Button {...attributes} variant="outlined">Edit client</Button>
 		{/snippet}
 		<TextField label="Name" bind:value={name} />
 		{#snippet actions()}
 			<Button onclick={save}>Save</Button>
 		{/snippet}
 	</Dialog>
-	<p class="docs-dim">Payee: <code>{saved}</code></p>
+	<p class="docs-dim">Client: <code>{saved}</code></p>
 </div>

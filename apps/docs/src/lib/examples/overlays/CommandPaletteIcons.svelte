@@ -5,7 +5,7 @@
 	import { ChartLine } from 'phosphor-svelte';
 
 	const commands: CommandItem[] = [
-		{ label: 'Markets', icon: ChartLine },
+		{ label: 'Reports', icon: ChartLine },
 		{ label: 'Settings', icon: mdiCog }
 	];
 </script>

@@ -42,7 +42,7 @@
 		around the group.
 	</p>
 	<div class="docs-demo"><SegmentedForm /></div>
-	<Code title="BotForm.svelte" code={segmentedForm} />
+	<Code title="ReportForm.svelte" code={segmentedForm} />
 
 	<h2 id="wrap">Many options</h2>
 	<p>

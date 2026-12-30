@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The venues sample in a box as narrow as a phone, so it scrolls across with its venue pinned.
+	// The regions sample in a box as narrow as a phone, so it scrolls across with its region pinned.
 	import TablePinned from '#lib/examples/components/TablePinned.svelte';
 </script>
 

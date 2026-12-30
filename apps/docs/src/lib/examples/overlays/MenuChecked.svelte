@@ -9,7 +9,7 @@
 	];
 
 	let layout = $state('one');
-	let volume = $state(true);
+	let labels = $state(true);
 	let grid = $state(false);
 
 	// The items show the state; choosing one changes it.
@@ -17,12 +17,12 @@
 		{ heading: 'Layout' },
 		...LAYOUTS.map((option) => ({ ...option, radio: true, checked: layout === option.value })),
 		{ separator: true },
-		{ label: 'Show volume', value: 'volume', checked: volume },
+		{ label: 'Show labels', value: 'labels', checked: labels },
 		{ label: 'Show grid', value: 'grid', checked: grid }
 	]);
 
 	function choose({ value }: MenuAction) {
-		if (value === 'volume') volume = !volume;
+		if (value === 'labels') labels = !labels;
 		else if (value === 'grid') grid = !grid;
 		else if (value) layout = value;
 	}

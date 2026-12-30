@@ -20,7 +20,7 @@
 		<code>size</code> sets how wide it may grow.
 	</p>
 	<PopoverDemo />
-	<Code title="AmountFilter.svelte" code={popoverUsage} />
+	<Code title="PriceFilter.svelte" code={popoverUsage} />
 
 	<h2 id="placement">Placement</h2>
 	<p>

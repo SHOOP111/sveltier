@@ -37,8 +37,8 @@
 				{@attach dismissable({ ondismiss: closeFilters, inside: [filtersTrigger] })}
 			>
 				<label class="docs-field">
-					<span>Minimum amount</span>
-					<input inputmode="decimal" />
+					<span>Title contains</span>
+					<input />
 				</label>
 				<div class="docs-layer-anchor">
 					<button
@@ -56,7 +56,7 @@
 							{@attach dismissable({ ondismiss: closeMore, inside: [moreTrigger] })}
 						>
 							<label class="docs-field">
-								<span>Currency</span>
+								<span>Owner</span>
 								<input />
 							</label>
 						</div>

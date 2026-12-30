@@ -19,7 +19,7 @@
 		<code>name</code>, and a reset brings back the time the field started with.
 	</p>
 	<TimeDemo />
-	<Code title="Order.svelte" code={timeFieldUsage} />
+	<Code title="Visit.svelte" code={timeFieldUsage} />
 
 	<h2 id="typing">Typing a time</h2>
 	<p>

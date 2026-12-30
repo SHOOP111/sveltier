@@ -1,17 +1,17 @@
 <script>
 	import { Button } from '@sveltier/ui';
-	let { invoice } = $props();
-	let paying = $state(false);
+	let { invitation } = $props();
+	let sending = $state(false);
 
-	async function pay() {
-		paying = true;
+	async function send() {
+		sending = true;
 		try {
-			await fetch(`/api/invoices/${invoice.id}/pay`, { method: 'POST' });
+			await fetch(`/api/invitations/${invitation.id}/send`, { method: 'POST' });
 		} finally {
-			paying = false;
+			sending = false;
 		}
 	}
 </script>
 
-<!-- Ignores presses while loading, so the invoice is paid once. -->
-<Button loading={paying} onclick={pay}>Pay invoice</Button>
+<!-- Ignores presses while loading, so the invitation is sent once. -->
+<Button loading={sending} onclick={send}>Send invitation</Button>

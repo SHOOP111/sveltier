@@ -25,7 +25,7 @@
 	<h2 id="matching">Matching</h2>
 	<p>
 		Every word typed must appear in the label or the description, in any order, ignoring case and
-		diacritics: <q>sao</q> finds São Paulo, <q>da nang</q> finds Đà Nẵng, <q>usdt</q> finds BTCUSDT.
+		diacritics: <q>sao</q> finds São Paulo, <q>da nang</q> finds Đà Nẵng, <q>port</q> finds Airport.
 		Options keep their order. <code>filter</code> takes a function of the option and the query for other
 		rules.
 	</p>
@@ -35,14 +35,14 @@
 		To search on a server, bind <code>query</code>, pass <code>filter=&#123;false&#125;</code> and
 		give the options found; <code>loading</code> says so while there are none yet.
 	</p>
-	<Code title="Symbol.svelte" code={comboboxRemote} />
+	<Code title="Person.svelte" code={comboboxRemote} />
 
 	<h2 id="long-lists">Long lists</h2>
 	<p>
 		The list opens up to 21rem tall and scrolls past that. For hundreds of options, such as every
-		market of a venue, give <code>listHeight</code> any CSS length, such as <code>'60dvh'</code>, to
-		show more at once. The list is never taller than the window, and it opens above the field when
-		it does not fit under it.
+		airport of a country, give <code>listHeight</code> any CSS length, such as <code>'60dvh'</code>,
+		to show more at once. The list is never taller than the window, and it opens above the field
+		when it does not fit under it.
 	</p>
 	<p>
 		On a phone, a window narrower than 600px, the list opens across the window, right under the
@@ -51,7 +51,7 @@
 		keyboard open, to the top of the keyboard, so every option can be reached. A field low on the
 		page first moves to the top of the window. <code>listHeight</code> caps it there too.
 	</p>
-	<Code title="MarketSwitcher.svelte" code={comboboxLong} />
+	<Code title="Airport.svelte" code={comboboxLong} />
 
 	<h2 id="leaving">Coming to and leaving the field</h2>
 	<p>

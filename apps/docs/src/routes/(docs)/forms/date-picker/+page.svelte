@@ -4,7 +4,7 @@
 	import Code from '#lib/docs/Code.svelte';
 	import DatesDemo from '#lib/docs/dates/DatesDemo.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
-	import { datePickerTradingDays, datePickerUsage } from '#lib/snippets/forms.js';
+	import { datePickerWorkdays, datePickerUsage } from '#lib/snippets/forms.js';
 	import DATE_PICKER_PROPS from 'virtual:sveltier-api/DatePickerProps';
 </script>
 
@@ -20,7 +20,7 @@
 		started with.
 	</p>
 	<DatesDemo />
-	<Code title="Trade.svelte" code={datePickerUsage} />
+	<Code title="Appointment.svelte" code={datePickerUsage} />
 
 	<h2 id="typing">Typing a date</h2>
 	<p>
@@ -35,10 +35,10 @@
 	<h2 id="limits">Days that can be chosen</h2>
 	<p>
 		<code>min</code> and <code>max</code> bound the dates, and <code>isDateDisabled</code> rules days
-		out, such as the weekends and holidays a market is closed. A ruled-out day can be reached in the calendar,
+		out, such as the weekends and holidays a shop is closed. A ruled-out day can be reached in the calendar,
 		so the keys never skip one silently, but it cannot be chosen, and typed, it shows a message.
 	</p>
-	<Code title="Settlement.svelte" code={datePickerTradingDays} />
+	<Code title="Delivery.svelte" code={datePickerWorkdays} />
 
 	<h2 id="calendar">The calendar</h2>
 	<p>

@@ -6,7 +6,7 @@
 
 <!-- Described by the tooltip and by the count: join the ids, the tooltip's first. -->
 <Badge id="alerts" content={waiting} label="alerts waiting">
-	<Tooltip text="Price alerts">
+	<Tooltip text="Alerts from your projects">
 		{#snippet trigger(attributes)}
 			<Button
 				{...attributes}

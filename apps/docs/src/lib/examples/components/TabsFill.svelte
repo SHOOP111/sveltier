@@ -1,37 +1,39 @@
 <script lang="ts">
 	import { Table, Tabs, TextField, type TableColumn } from '@sveltier/ui';
 
-	type Market = { symbol: string; kind: 'spot' | 'futures'; last: number; change: number };
-	let { markets }: { markets: Market[] } = $props();
+	type Task = { title: string; state: 'open' | 'done'; owner: string; comments: number };
+	let { tasks }: { tasks: Task[] } = $props();
 
 	const views = [
-		{ value: 'spot', label: 'Spot' },
-		{ value: 'futures', label: 'Futures' }
+		{ value: 'open', label: 'Open' },
+		{ value: 'done', label: 'Done' }
 	];
-	const columns: TableColumn<Market>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		{ key: 'last', label: 'Last' },
-		{ key: 'change', label: 'Change' }
+	const columns: TableColumn<Task>[] = [
+		{ key: 'title', label: 'Title', rowHeader: true },
+		{ key: 'owner', label: 'Owner' },
+		{ key: 'comments', label: 'Comments' }
 	];
-	let view = $state('spot');
+	let view = $state('open');
 	let query = $state('');
 	const shown = $derived(
-		markets.filter((market) => market.kind === view && market.symbol.includes(query.toUpperCase()))
+		tasks.filter(
+			(task) => task.state === view && task.title.toLowerCase().includes(query.toLowerCase())
+		)
 	);
 </script>
 
 <!-- A full-height panel: the tabs and the filter stay, the table scrolls under its header. -->
-<div class="markets">
-	<Tabs fill aria-label="Markets" items={views} bind:value={view}>
+<div class="tasks">
+	<Tabs fill aria-label="Tasks" items={views} bind:value={view}>
 		{#snippet panel()}
 			<TextField label="Filter" type="search" size="sm" bind:value={query} />
-			<Table aria-label="Markets" items={shown} {columns} size="xs" density="dense" />
+			<Table aria-label="Tasks" items={shown} {columns} size="xs" density="dense" />
 		{/snippet}
 	</Tabs>
 </div>
 
 <style>
-	.markets {
+	.tasks {
 		block-size: 100dvh;
 	}
 </style>
