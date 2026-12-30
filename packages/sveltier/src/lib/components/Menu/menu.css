@@ -35,7 +35,7 @@
 		margin: 0;
 		padding: calc(var(--sv-space-5) * var(--sv-density)) var(--sv-space-8);
 		border: 0;
-		border-radius: max(0px, var(--sv-radius-lg) - var(--sv-menu-pad));
+		border-radius: calc(var(--sv-radius-lg) - var(--sv-menu-pad));
 		outline: none;
 		background: transparent;
 		color: inherit;
@@ -49,6 +49,13 @@
 	/* The pointer focuses the item under it, so one highlight serves both. */
 	.sv-menu__item:focus {
 		background-color: color-mix(in oklch, currentColor var(--sv-state-press), transparent);
+	}
+
+	/* Forced colours replace the background that marks the focused item. */
+	@media (forced-colors: active) {
+		.sv-menu__item:focus {
+			outline: 2px solid;
+		}
 	}
 
 	.sv-menu__item:disabled,

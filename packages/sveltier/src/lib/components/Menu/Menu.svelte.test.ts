@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import MenuHarness from '../../../tests/fixtures/MenuHarness.svelte';
 import ItemIconsHarness from '../../../tests/fixtures/ItemIconsHarness.svelte';
@@ -39,6 +39,29 @@ describe('Menu', () => {
 		await userEvent.keyboard('{Home}');
 		await expect.element(item('Rename F2')).toHaveFocus();
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'marks only the focused item as focus moves in forced colours',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				await render(MenuHarness);
+				trigger().element().focus();
+				await userEvent.keyboard('{Enter}');
+				await expect.element(item('Rename F2')).toHaveFocus();
+				expect(getComputedStyle(item('Rename F2').element()).outlineStyle).toBe('solid');
+				await userEvent.keyboard('{ArrowDown}');
+				await expect.element(item('Duplicate')).toHaveFocus();
+				expect(getComputedStyle(item('Rename F2').element()).outlineStyle).toBe('none');
+				expect(getComputedStyle(item('Duplicate').element()).outlineStyle).toBe('solid');
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 
 	it('opens at the first item on ArrowDown and at the last on ArrowUp', async () => {
 		await render(MenuHarness);
