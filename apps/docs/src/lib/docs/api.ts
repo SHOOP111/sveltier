@@ -523,7 +523,8 @@ export const ANCHORED_OPTIONS: ApiRow[] = [
 		name: 'flip',
 		type: 'boolean',
 		default: 'true',
-		description: 'Move to the opposite side when there is not enough room.'
+		description:
+			'Move to the opposite side when there is not enough room. An element that scrolls and fits neither above nor below is placed on the side with more room, its own when the two are within 21px, no taller than the room there.'
 	}
 ];
 

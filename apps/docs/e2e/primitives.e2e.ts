@@ -75,7 +75,8 @@ test('the anchored popover sits against its trigger and follows side and alignme
 }) => {
 	await open(page, '/primitives/positioning');
 	const trigger = page.getByRole('button', { name: 'Account' });
-	await trigger.scrollIntoViewIfNeeded();
+	// In the middle of the window, with room on every side: near an edge the popover flips.
+	await trigger.evaluate((element) => element.scrollIntoView({ block: 'center' }));
 	await trigger.click();
 	const popover = page.getByRole('group', { name: 'Account' });
 	await expect(popover).toBeVisible();

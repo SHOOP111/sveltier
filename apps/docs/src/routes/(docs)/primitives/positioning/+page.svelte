@@ -16,6 +16,14 @@
 		<code>anchored()</code> places the element on a side of its anchor, aligned along it, with a small
 		gap. Start and end follow the writing direction, so the same code works in right-to-left layouts.
 	</p>
+	<p>
+		Without room on its side it flips to the opposite one. An element that fits neither above nor
+		below, as in a phone held sideways, is placed on the side with more room and made no taller than
+		the room there, in place of running over its anchor or past the window's edge. This is for an
+		element that scrolls: give it <code>overflow: auto</code> and
+		<code>box-sizing: border-box</code>. One whose content would spill out of it, or be cut off,
+		keeps its size.
+	</p>
 	<AnchoredDemo />
 	<Code title="AccountMenu.svelte" code={anchoredExample} />
 	<ApiTable label="anchored options" rows={ANCHORED_OPTIONS} />

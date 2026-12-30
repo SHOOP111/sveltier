@@ -1,4 +1,5 @@
 import type { Attachment } from 'svelte/attachments';
+import './anchored.css';
 
 export const SIDES = ['top', 'bottom', 'start', 'end'] as const;
 export const ALIGNS = ['start', 'center', 'end'] as const;
@@ -19,7 +20,12 @@ export interface AnchoredOptions {
 	align?: Align;
 	/** Gap between the anchor and the floating element, in px. Defaults to 5. */
 	offset?: number;
-	/** Move to the opposite side when there is not enough room. Defaults to `true`. */
+	/**
+	 * Move to the opposite side when there is not enough room. An element that scrolls
+	 * (`overflow: auto` or `scroll`) and fits neither above nor below is placed on the side
+	 * with more room, its own when the two are within 21px, no taller than the room there.
+	 * Defaults to `true`.
+	 */
 	flip?: boolean;
 }
 
@@ -57,6 +63,11 @@ const MARGIN: Record<PhysicalSide, string> = {
 	right: 'margin-left'
 };
 
+// The options in anchored.css that fit the element into the room on its side: where it is
+// aligned, and across the window below the anchor.
+const SHRINK = '--sv-anchored-shrink';
+const WIDE = '--sv-anchored-wide';
+
 let names = 0;
 
 /**
@@ -72,9 +83,12 @@ function mixedDirection(element: HTMLElement): boolean {
 
 /**
  * Places the element next to `anchor` and keeps it there on scroll and resize, flipping to
- * the opposite side when there is not enough room. Uses CSS anchor positioning where the
- * browser has it, otherwise loads a small script. The element must be positioned against the
- * viewport: a popover in the top layer, or `position: fixed`.
+ * the opposite side when there is not enough room. An element that scrolls (`overflow: auto`
+ * or `scroll`, with `box-sizing: border-box`) and fits neither above nor below is placed on
+ * the side with more room, no taller than the room there, instead of over the anchor or past
+ * the window's edge. Uses CSS anchor positioning where the browser has it, otherwise loads a
+ * small script. The element must be positioned against the viewport: a popover in the top
+ * layer, or `position: fixed`.
  *
  * @example
  * <button bind:this={trigger}>Account</button>
@@ -90,11 +104,8 @@ export function anchored({
 	return (floating) => {
 		if (!anchor) return;
 
-		const [physicalSide, physicalAlign] = physical(
-			side,
-			align,
-			getComputedStyle(floating).direction === 'rtl'
-		);
+		const computed = getComputedStyle(floating);
+		const [physicalSide, physicalAlign] = physical(side, align, computed.direction === 'rtl');
 
 		if (!CSS.supports('position-try-fallbacks: flip-block') || mixedDirection(floating)) {
 			let stop: (() => void) | undefined;
@@ -121,10 +132,30 @@ export function anchored({
 		const properties: Record<string, string> = {
 			'position-anchor': name,
 			'position-area': positionArea(physicalSide, physicalAlign),
-			'position-try-fallbacks': flip ? (vertical ? 'flip-block' : 'flip-inline') : 'none',
+			// Chromium (156) tries five options and no more. Aligned as asked: the other side,
+			// then the shrinking option on each. Then, for an element too wide for the room
+			// beside the anchor, the option across the window on each side, its own side first.
+			// One whose content would spill out of it, or be cut off, only flips.
+			'position-try-fallbacks': !flip
+				? 'none'
+				: !vertical
+					? 'flip-inline'
+					: !/auto|scroll/.test(computed.overflowY)
+						? 'flip-block'
+						: `flip-block, ${SHRINK}, ${SHRINK} flip-block, ${
+								physicalSide === 'bottom'
+									? `${WIDE}, ${WIDE} flip-block`
+									: `${WIDE} flip-block, ${WIDE}`
+							}`,
 			inset: 'auto',
 			margin: '0',
-			[MARGIN[physicalSide]]: `${offset}px`
+			[MARGIN[physicalSide]]: `${offset}px`,
+			// Read by the shrinking option, which replaces the element's own max height: the gap,
+			// and that max height as it is now, so the option never makes the element taller. It
+			// is read once: a max height in viewport units does not follow a window resized
+			// while the element shows.
+			'--sv-anchored-offset': `${offset}px`,
+			'--sv-anchored-max': computed.maxHeight === 'none' ? '100dvh' : computed.maxHeight
 		};
 		for (const [property, value] of Object.entries(properties)) style.setProperty(property, value);
 
