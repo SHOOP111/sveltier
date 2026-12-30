@@ -51,6 +51,14 @@
 		background-color: color-mix(in oklch, currentColor var(--sv-state-press), transparent);
 	}
 
+	/* Forced colours replace the highlight. Keep the outline inside the row as the menu scrolls. */
+	@media (forced-colors: active) {
+		.sv-menu__item:focus {
+			outline: var(--sv-focus-width) solid;
+			outline-offset: calc(var(--sv-focus-width) * -1);
+		}
+	}
+
 	.sv-menu__item:disabled,
 	.sv-menu__item[aria-disabled='true'] {
 		opacity: 0.382;
