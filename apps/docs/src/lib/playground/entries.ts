@@ -104,24 +104,24 @@ export const ENTRIES: PlaygroundEntry[] = [
 		content: 'Continue',
 		skip: ['icon']
 	}),
-	entry('Chip', 'Components', Chip, CHIP, 'components/chip', { content: 'Equities' }),
+	entry('Chip', 'Components', Chip, CHIP, 'components/chip', { content: 'Design' }),
 	entry('Alert', 'Components', Alert, ALERT, 'components/alert', {
-		initial: { title: 'Payment declined' },
-		content: 'The card ending 4471 was declined by the issuer.'
+		initial: { title: 'Upload failed' },
+		content: 'Walkthrough.mp4 is larger than 50 MB.'
 	}),
 	entry('Avatar', 'Components', Avatar, AVATAR, 'components/avatar', {
 		content: 'AM',
 		skip: ['src', 'alt']
 	}),
 	entry('Card', 'Components', Card, CARD, 'components/card', {
-		initial: { title: 'Savings', subtitle: 'Instant access' },
-		content: 'Interest is paid on the first day of each month.'
+		initial: { title: 'Website redesign', subtitle: 'Due in May' },
+		content: '12 of 18 tasks are done.'
 	}),
 	entry('Pagination', 'Components', Pagination, PAGINATION, 'components/pagination', {
 		initial: { count: 12, page: 3 }
 	}),
 	entry('ProgressLinear', 'Components', ProgressLinear, PROGRESS_LINEAR, 'components/progress', {
-		initial: { value: 62, label: 'Uploading statement' },
+		initial: { value: 62, label: 'Uploading photo' },
 		frame: 'pg-frame-wide'
 	}),
 	entry(
@@ -130,7 +130,7 @@ export const ENTRIES: PlaygroundEntry[] = [
 		ProgressCircular,
 		PROGRESS_CIRCULAR,
 		'components/progress',
-		{ initial: { value: 62, label: 'Uploading statement' } }
+		{ initial: { value: 62, label: 'Uploading photo' } }
 	),
 	entry('Skeleton', 'Components', Skeleton, SKELETON, 'components/skeleton', {
 		initial: { lines: 3 },
@@ -141,15 +141,15 @@ export const ENTRIES: PlaygroundEntry[] = [
 		frame: 'pg-frame-wide'
 	}),
 	entry('Switch', 'Forms', Switch, SWITCH, 'forms/switch', {
-		initial: { label: 'Price alerts' },
+		initial: { label: 'Comment notifications' },
 		skip: ['value']
 	}),
 	entry('Checkbox', 'Forms', Checkbox, CHECKBOX, 'forms/checkbox', {
-		initial: { label: 'I have read the key information document' },
+		initial: { label: 'Email me a copy' },
 		skip: ['value']
 	}),
 	entry('Slider', 'Forms', Slider, SLIDER, 'forms/slider', {
-		initial: { label: 'Risk level', value: 40 },
+		initial: { label: 'Image quality', value: 40 },
 		frame: 'pg-frame-wide'
 	}),
 	entry('Amount', 'Finance', Amount, AMOUNT, 'finance/amount', {

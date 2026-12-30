@@ -1,5 +1,5 @@
 /* Layout of the sample screen in the theme showcase. The controls are the library's own; this
-   places them, and draws what is not a component: the mark, the chart and the card art. Every
+   places them, and draws what is not a component: the mark, the chart and the ticket. Every
    value comes from --sv-* tokens, so a theme switch changes everything together. */
 
 .smp {
@@ -7,7 +7,7 @@
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	grid-template-areas: 'bar' 'balance' 'form' 'wallet' 'activity';
+	grid-template-areas: 'bar' 'visits' 'form' 'event' 'activity';
 	gap: var(--sv-space-13);
 	padding: var(--sv-space-21);
 	padding-block-end: var(--sv-space-89);
@@ -26,8 +26,8 @@
 		grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
 		grid-template-areas:
 			'bar bar'
-			'balance form'
-			'activity wallet';
+			'visits form'
+			'activity event';
 		gap: var(--sv-space-21);
 		padding: var(--sv-space-34);
 		padding-block-end: var(--sv-space-89);
@@ -83,8 +83,8 @@
 
 /* Cards */
 
-.smp-balance {
-	grid-area: balance;
+.smp-visits {
+	grid-area: visits;
 }
 
 .smp-form {
@@ -95,8 +95,8 @@
 	grid-area: activity;
 }
 
-.smp-wallet {
-	grid-area: wallet;
+.smp-event {
+	grid-area: event;
 }
 
 .smp-fields {
@@ -178,12 +178,12 @@
 	font-size: var(--sv-text-md);
 }
 
-/* Payment card artwork: the primary colour as a lit, slightly glossy surface. */
+/* Ticket artwork: the primary colour as a lit, slightly glossy surface. */
 
-.smp-cardart {
+.smp-ticket {
 	position: relative;
 	display: grid;
-	grid-template-rows: auto 1fr auto auto;
+	grid-template-rows: 1fr auto auto;
 	gap: var(--sv-space-8);
 	aspect-ratio: 1.618; /* φ */
 	max-inline-size: 21rem;
@@ -203,42 +203,30 @@
 		0 21px 34px -21px color-mix(in oklch, var(--sv-color-primary) 60%, transparent);
 }
 
-.smp-cardart__brand {
+.smp-ticket__name {
 	font: var(--sv-weight-display) var(--sv-text-lg) / 1 var(--sv-font-display);
 	letter-spacing: var(--sv-tracking-display);
 }
 
-.smp-cardart__brand em {
+.smp-ticket__name em {
 	font-style: normal;
 	opacity: 0.72;
 }
 
-.smp-cardart__chip {
-	align-self: center;
-	inline-size: 34px;
-	block-size: 21px;
-	border-radius: 5px;
-	background: linear-gradient(
-		135deg,
-		color-mix(in oklch, var(--sv-color-on-primary) 60%, transparent),
-		color-mix(in oklch, var(--sv-color-on-primary) 25%, transparent)
-	);
-}
-
-.smp-cardart__number {
+.smp-ticket__date {
 	font: var(--sv-weight-medium) 1rem / 1 var(--sv-font-data);
 	letter-spacing: 0.08em;
 	font-variant-numeric: tabular-nums;
 }
 
-.smp-cardart__meta {
+.smp-ticket__meta {
 	display: flex;
 	justify-content: space-between;
 	font-size: var(--sv-text-xs);
 	opacity: 0.8;
 }
 
-.smp-limit {
+.smp-seats {
 	display: grid;
 	gap: var(--sv-space-8);
 }
@@ -252,7 +240,8 @@
 }
 
 .smp-sum {
-	min-inline-size: 5.5rem;
+	min-inline-size: 3.5rem;
+	justify-content: end;
 	text-align: end;
 }
 
@@ -274,7 +263,7 @@
 	color: var(--sv-color-text-muted);
 }
 
-/* The status after a transfer, inside the frame rather than in the app's toaster. */
+/* The status after an invitation, inside the frame rather than in the app's toaster. */
 
 .smp-toast {
 	position: absolute;

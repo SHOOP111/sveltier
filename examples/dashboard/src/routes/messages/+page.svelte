@@ -1,6 +1,5 @@
 <script lang="ts">
 	import {
-		Amount,
 		Chip,
 		DateRangePicker,
 		Pagination,
@@ -9,12 +8,12 @@
 		type TableColumn,
 		type TableSort
 	} from '@sveltier/ui';
-	import { SIDES, STATUSES, trades, type Side, type Status, type Trade } from '#lib/market.js';
+	import { messages, STATUSES, TOPICS, type Message, type Status, type Topic } from '#lib/site.js';
 
 	const PER_PAGE = 10;
 
-	// The filters: a chip per side and status, on when its trades show, and a date range.
-	let sides = $state<Side[]>([...SIDES]);
+	// The filters: a chip per topic and status, on when its messages show, and a date range.
+	let topics = $state<Topic[]>([...TOPICS]);
 	let statuses = $state<Status[]>([...STATUSES]);
 	let start = $state<string | null>(null);
 	let end = $state<string | null>(null);
@@ -24,12 +23,12 @@
 	let sortBy = $state<TableSort | undefined>();
 
 	const shown = $derived(
-		trades.filter(
-			(t) =>
-				sides.includes(t.side) &&
-				statuses.includes(t.status) &&
-				(!start || t.date >= start) &&
-				(!end || t.date <= end)
+		messages.filter(
+			(m) =>
+				topics.includes(m.topic) &&
+				statuses.includes(m.status) &&
+				(!start || m.date >= start) &&
+				(!end || m.date <= end)
 		)
 	);
 
@@ -39,16 +38,15 @@
 		return on ? [...list, item] : list.filter((x) => x !== item);
 	}
 
-	const STATUS_COLOR = { Filled: 'success', Open: 'info', Cancelled: 'neutral' } as const;
+	const STATUS_COLOR = { New: 'info', Answered: 'success', Closed: 'neutral' } as const;
 
-	const columns: TableColumn<Trade>[] = [
-		{ key: 'id', label: 'Trade', rowHeader: true },
+	const columns: TableColumn<Message>[] = [
+		{ key: 'from', label: 'From', rowHeader: true, sort: true },
 		{ key: 'date', label: 'Date', sort: true, align: 'start', stack: 'secondary' },
-		{ key: 'symbol', label: 'Symbol', sort: true },
-		{ key: 'side', label: 'Side', cell: side },
-		{ key: 'quantity', label: 'Quantity' },
-		{ key: 'price', label: 'Price', sort: true, cell: price, stack: 'primary' },
-		{ key: 'status', label: 'Status', cell: status }
+		{ key: 'topic', label: 'Topic' },
+		{ key: 'page', label: 'Page', sort: true },
+		{ key: 'wait', label: 'Wait', sort: true, format: (hours) => `${hours} h` },
+		{ key: 'status', label: 'Status', cell: status, stack: 'primary' }
 	];
 
 	const sorted = $derived(sortItems(shown, columns, sortBy));
@@ -56,28 +54,20 @@
 	const rows = $derived(sorted.slice((current - 1) * PER_PAGE, current * PER_PAGE));
 </script>
 
-{#snippet side(t: Trade)}
-	<span class={t.side === 'Buy' ? 'buy' : 'sell'}>{t.side}</span>
+{#snippet status(m: Message)}
+	<Chip size="sm" variant="tonal" color={STATUS_COLOR[m.status]}>{m.status}</Chip>
 {/snippet}
 
-{#snippet price(t: Trade)}
-	<Amount value={t.price} format={{ style: 'currency', currency: 'USD' }} />
-{/snippet}
-
-{#snippet status(t: Trade)}
-	<Chip size="sm" variant="tonal" color={STATUS_COLOR[t.status]}>{t.status}</Chip>
-{/snippet}
-
-<svelte:head><title>Activity · Desk</title></svelte:head>
+<svelte:head><title>Messages · Studio</title></svelte:head>
 
 <div class="page">
-	<h1>Activity</h1>
+	<h1>Messages</h1>
 
 	<div class="filters" role="group" aria-label="Filters">
 		<div class="chips">
-			{#each SIDES as s (s)}
-				<Chip selected={sides.includes(s)} onchange={(on) => (sides = toggle(sides, s, on))}
-					>{s}</Chip
+			{#each TOPICS as t (t)}
+				<Chip selected={topics.includes(t)} onchange={(on) => (topics = toggle(topics, t, on))}
+					>{t}</Chip
 				>
 			{/each}
 			{#each STATUSES as s (s)}
@@ -90,7 +80,7 @@
 		<DateRangePicker label="Dates" bind:start bind:end onchange={() => (current = 1)} />
 	</div>
 
-	<Table aria-label="Trades" {columns} items={rows} itemKey="id" stack="md" bind:sortBy />
+	<Table aria-label="Messages" {columns} items={rows} itemKey="id" stack="md" bind:sortBy />
 
 	{#if pages > 1}
 		<Pagination count={pages} bind:page={current} />
@@ -118,11 +108,5 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--sv-space-8);
-	}
-	.buy {
-		color: var(--sv-color-up);
-	}
-	.sell {
-		color: var(--sv-color-down);
 	}
 </style>

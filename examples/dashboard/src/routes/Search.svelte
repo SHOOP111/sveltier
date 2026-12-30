@@ -1,23 +1,23 @@
 <script lang="ts">
-	import { mdiChartBox, mdiHistory, mdiMagnify } from '@mdi/js';
+	import { mdiChartBox, mdiEmailOutline, mdiMagnify } from '@mdi/js';
 	import { goto } from '$app/navigation';
 	import { Button, CommandPalette, Icon, type CommandItem } from '@sveltier/ui';
-	import { positions } from '#lib/market.js';
+	import { pages } from '#lib/site.js';
 	import { PAGES } from '#lib/pages.js';
 
 	// Commands carry the address they lead to: onselect receives them typed.
 	type Command = CommandItem & { href: string };
 
-	const ICONS: Record<string, string> = { '/': mdiChartBox, '/activity': mdiHistory };
+	const ICONS: Record<string, string> = { '/': mdiChartBox, '/messages': mdiEmailOutline };
 
 	const commands: Command[] = [
-		...PAGES.map((p) => ({ label: p.title, group: 'Pages', icon: ICONS[p.href], href: p.href })),
-		// A position opens its detail on the overview.
-		...positions.map((p) => ({
-			label: p.symbol,
-			description: p.name,
-			group: 'Positions',
-			href: `/?position=${p.symbol}`
+		...PAGES.map((p) => ({ label: p.title, group: 'Go to', icon: ICONS[p.href], href: p.href })),
+		// A page of the site opens its detail on the overview.
+		...pages.map((p) => ({
+			label: p.title,
+			description: p.path,
+			group: 'Site pages',
+			href: `/?page=${p.id}`
 		}))
 	];
 </script>

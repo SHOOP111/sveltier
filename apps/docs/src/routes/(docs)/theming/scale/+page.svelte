@@ -95,7 +95,7 @@
 						<td class="docs-num">{row.step}</td>
 						<td>
 							<span class="docs-scale-type" style:font-size={`var(--sv-text-${row.token})`}>
-								Total balance
+								Visits this week
 							</span>
 						</td>
 					</tr>
@@ -109,7 +109,7 @@
 						<td class="docs-num">{row.step}</td>
 						<td>
 							<span class="docs-scale-type" style:font-size={`var(--sv-text-${row.token})`}>
-								Balance
+								Visits
 							</span>
 						</td>
 					</tr>

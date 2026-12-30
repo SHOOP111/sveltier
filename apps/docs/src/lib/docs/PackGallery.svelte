@@ -16,7 +16,7 @@
 				<a href={resolve(`theme-packs/${pack.id}`)}>{pack.name}</a>
 			</h3>
 			<p class="docs-pack__mood">{pack.mood}</p>
-			<p class="docs-pack__figure">$248,190<span>.35</span></p>
+			<p class="docs-pack__figure">24,819 <span>visits</span></p>
 			<div class="docs-pack__actions" role="group" aria-label="Apply {pack.name}">
 				{#each ['light', 'dark'] as const as mode (mode)}
 					{@const name = `${pack.id}-${mode}`}

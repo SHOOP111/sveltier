@@ -31,7 +31,7 @@ export const PACKS: Pack[] = [
 		type: 'Geist for everything, Geist Mono for figures. Tight, confident headings.',
 		shape: 'Soft 5–21px corners, layered low shadows, near-invisible borders.',
 		motion: 'Crisp and short: 144–377ms, standard ease.',
-		suits: 'SaaS, dashboards, developer and productivity tools, neo-banks.',
+		suits: 'SaaS, dashboards, developer and productivity tools.',
 		install: '@fontsource-variable/geist @fontsource-variable/geist-mono'
 	},
 	{
@@ -41,7 +41,7 @@ export const PACKS: Pack[] = [
 		type: 'Instrument Serif for display and figures, Instrument Sans for interface, IBM Plex Mono for data.',
 		shape: 'Crisp 2–5px corners, hairline rules, small-caps labels, almost no shadow.',
 		motion: 'Calm and weighted: 233–610ms, long damped ease.',
-		suits: 'Wealth management, premium commerce, publishing, legal and advisory products.',
+		suits: 'Publishing, premium commerce, legal and advisory products, wealth management.',
 		install:
 			'@fontsource/instrument-serif @fontsource-variable/instrument-sans @fontsource/ibm-plex-mono'
 	},
@@ -52,7 +52,7 @@ export const PACKS: Pack[] = [
 		type: 'Manrope for display and interface, JetBrains Mono for figures. Bold, rounded headings.',
 		shape: 'Generous 8–34px corners, translucent cards with blur, deep soft shadows.',
 		motion: 'Fluid: 144–377ms, expressive expo ease-out.',
-		suits: 'Consumer fintech, crypto, AI and creative tools, mobile-first apps.',
+		suits: 'AI and creative tools, consumer and mobile-first apps, fintech.',
 		install: '@fontsource-variable/manrope @fontsource-variable/jetbrains-mono'
 	},
 	{
@@ -73,7 +73,7 @@ export const PACKS: Pack[] = [
 		type: 'Bodoni Moda for display and figures, Titillium Web for interface, IBM Plex Mono for data.',
 		shape: 'Pill-shaped controls, softly rounded 13–21px cards, warm diffused shadows.',
 		motion: 'Lively: 144–377ms with a light overshoot on moving parts.',
-		suits: 'Lifestyle and design brands, food and travel, boutique banking, premium marketplaces.',
+		suits: 'Lifestyle and design brands, food and travel, premium marketplaces.',
 		install: '@fontsource-variable/bodoni-moda @fontsource/titillium-web @fontsource/ibm-plex-mono'
 	}
 ];

@@ -38,9 +38,35 @@
 			image: 'templates/dashboard.webp',
 			name: 'Dashboard',
 			pack: 'Monolith',
-			summary: 'A desktop-first markets dashboard with figures that move.',
+			summary:
+				'A desktop-first dashboard for a website, with visits that count up as they come in.',
 			shows:
 				'Amount and Delta in KPI cards, a Table that sorts and opens a row, Tabs, Chips as filters, a date range, a command palette on Ctrl+K, pagination.',
+			file: 'src/routes/+page.svelte',
+			width: 1280,
+			height: 800
+		},
+		{
+			id: 'booking',
+			image: 'templates/booking.webp',
+			name: 'Booking',
+			pack: 'Milano',
+			summary: 'A phone-first app to book classes at a small studio, in three steps.',
+			shows:
+				'BottomNavigation, a Stepper, a DatePicker with closed days, times that fill up in a RadioGroup, a cancelled class with Undo, a pass with SecureMask, a Slider and switches.',
+			file: 'src/routes/book/+page.svelte',
+			width: 390,
+			height: 844,
+			phone: true
+		},
+		{
+			id: 'checkout',
+			image: 'templates/checkout.webp',
+			name: 'Checkout',
+			pack: 'Maison',
+			summary: 'A one-page checkout: the order, the address, delivery, payment and a receipt.',
+			shows:
+				'A Form that checks as the customer goes, rules for a postcode and a card number, RadioGroup, NativeSelect, a NumberField per line, Ledger totals and a busy Button.',
 			file: 'src/routes/+page.svelte',
 			width: 1280,
 			height: 800
@@ -57,18 +83,6 @@
 			width: 390,
 			height: 844,
 			phone: true
-		},
-		{
-			id: 'checkout',
-			image: 'templates/checkout.webp',
-			name: 'Checkout',
-			pack: 'Maison',
-			summary: 'A one-page checkout: the order, the address, delivery, payment and a receipt.',
-			shows:
-				'A Form that checks as the customer goes, rules for a postcode and a card number, RadioGroup, NativeSelect, a NumberField per line, Ledger totals and a busy Button.',
-			file: 'src/routes/+page.svelte',
-			width: 1280,
-			height: 800
 		}
 	];
 
@@ -79,7 +93,7 @@
 
 <DocPage
 	title="Templates"
-	lede="Four SvelteKit apps built on Sveltier, to start from or to read. Each opens in StackBlitz with nothing to install, or copies to your machine in one command."
+	lede="Five SvelteKit apps built on Sveltier, to start from or to read. Each opens in StackBlitz with nothing to install, or copies to your machine in one command."
 >
 	<p>
 		Every template is a complete app with sample data in <code>src/lib</code>, an
