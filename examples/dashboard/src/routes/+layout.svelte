@@ -2,7 +2,7 @@
 	// Monolith's fonts: Geist for the interface, Geist Mono for figures.
 	import '@fontsource-variable/geist';
 	import '@fontsource-variable/geist-mono';
-	import { mdiChartBox, mdiHistory } from '@mdi/js';
+	import { mdiChartBox, mdiEmailOutline } from '@mdi/js';
 	import { page } from '$app/state';
 	import {
 		AppBar,
@@ -22,12 +22,12 @@
 
 	let { children } = $props();
 
-	const ICONS: Record<string, string> = { '/': mdiChartBox, '/activity': mdiHistory };
+	const ICONS: Record<string, string> = { '/': mdiChartBox, '/messages': mdiEmailOutline };
 </script>
 
 <UIProvider themes={monolith}>
 	<AppLayout>
-		<AppBar title="Desk">
+		<AppBar title="Studio">
 			<Search />
 			{#snippet actions()}<ModeMenu />{/snippet}
 		</AppBar>

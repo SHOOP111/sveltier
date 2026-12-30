@@ -55,29 +55,29 @@
 
 	const PLUS = 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z';
 	const money = { style: 'currency' } as const;
-	const market: string = 'btc';
+	const room: string = 'atlas';
 
-	interface Position {
-		symbol: string;
-		quantity: number;
-		price: number;
+	interface SitePage {
+		title: string;
+		visits: number;
+		minutes: number;
 		change: number;
 	}
-	const positions: Position[] = [
-		{ symbol: 'AAPL', quantity: 120, price: 227.48, change: 1.24 },
-		{ symbol: 'MSFT', quantity: 40, price: 415.1, change: -0.62 },
-		{ symbol: 'NVDA', quantity: 300, price: 138.07, change: 3.05 }
+	const pages: SitePage[] = [
+		{ title: 'Home', visits: 12480, minutes: 1.4, change: 1.24 },
+		{ title: 'Pricing', visits: 4310, minutes: 2.1, change: -0.62 },
+		{ title: 'Guides', visits: 8045, minutes: 6.5, change: 3.05 }
 	];
-	const columns: TableColumn<Position>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		{ key: 'quantity', label: 'Quantity' },
-		{ key: 'price', label: 'Price' },
+	const columns: TableColumn<SitePage>[] = [
+		{ key: 'title', label: 'Page', rowHeader: true },
+		{ key: 'visits', label: 'Visits' },
+		{ key: 'minutes', label: 'Minutes' },
 		{ id: 'change', label: 'Change', cell: change }
 	];
 </script>
 
-{#snippet change(position: Position)}
-	<Delta value={position.change / 100} format={{ style: 'percent', minimumFractionDigits: 2 }} />
+{#snippet change(page: SitePage)}
+	<Delta value={page.change / 100} format={{ style: 'percent', minimumFractionDigits: 2 }} />
 {/snippet}
 
 <div class="gallery" style={galleryStyle(mode, accent)} data-testid="gallery">
@@ -115,11 +115,11 @@
 				<SegmentedControl
 					aria-label="Range"
 					options={[
-						{ value: '1W', label: '1W' },
-						{ value: '1M', label: '1M' },
-						{ value: '1Y', label: '1Y' }
+						{ value: 'day', label: 'Day' },
+						{ value: 'week', label: 'Week' },
+						{ value: 'month', label: 'Month' }
 					]}
-					value="1M"
+					value="week"
 				/>
 			</div>
 		</section>
@@ -146,14 +146,14 @@
 				</Badge>
 			</div>
 			<div class="gallery__grid">
-				<Alert type="info" title="Market closes at 16:00">Orders after the close wait.</Alert>
-				<Alert type="success" title="Transfer sent">It arrives today.</Alert>
-				<Alert type="warning" title="Low balance">Below your alert of $500.</Alert>
-				<Alert type="error" title="Payment declined" closable>The issuer said no.</Alert>
+				<Alert type="info" title="The office closes at 16:00">Deliveries after that wait.</Alert>
+				<Alert type="success" title="Invitation sent">It expires in a week.</Alert>
+				<Alert type="warning" title="Storage almost full">Less than 2 GB is left.</Alert>
+				<Alert type="error" title="Upload failed" closable>The file is too large.</Alert>
 			</div>
 			<div class="gallery__grid">
 				<div class="gallery__stack">
-					<ProgressLinear value={62} label="Uploading statement" />
+					<ProgressLinear value={62} label="Uploading photo" />
 					<Skeleton lines={2} />
 				</div>
 				<div class="gallery__row">
@@ -168,7 +168,7 @@
 			<div class="gallery__grid">
 				<TextField label="Email" type="email" placeholder="you@example.com" />
 				<TextField label="Name" value="Alex Morgan" hint="As on your ID" />
-				<TextField label="IBAN" value="DE89" error="An IBAN has 15 to 34 characters." />
+				<TextField label="Website" value="studio" error="Enter a full address." />
 				<TextField label="Reference" value="Locked" disabled />
 				<NumberField label="Amount" value={1250} />
 				<NativeSelect
@@ -180,18 +180,18 @@
 					value="jp"
 				/>
 				<Select
-					label="Market"
+					label="Meeting room"
 					options={[
-						{ value: 'btc', label: 'BTC/USDT' },
-						{ value: 'eth', label: 'ETH/USDT' }
+						{ value: 'atlas', label: 'Atlas' },
+						{ value: 'birch', label: 'Birch' }
 					]}
-					value={market}
+					value={room}
 				/>
-				<Textarea label="Note" value="Rent for November" />
-				<PriceInput label="Limit price" tick={0.01} value={61.25} />
+				<Textarea label="Note" value="Bring the samples" />
+				<PriceInput label="Price" tick={0.01} value={61.25} />
 				<AmountInput label="Quantity" step={100} min={100} max={2350} value={1100} />
 				<OtpInput label="Verification code" value="4821" />
-				<Slider label="Risk level" value={40} />
+				<Slider label="Image quality" value={40} />
 			</div>
 			<div class="gallery__grid">
 				<div class="gallery__stack">
@@ -206,10 +206,10 @@
 					<Switch label="Disabled" disabled checked />
 				</div>
 				<RadioGroup
-					label="Pay out"
+					label="Send a summary"
 					options={[
 						{ value: 1, label: 'Every day' },
-						{ value: 7, label: 'Every Monday', hint: 'Fewer, larger transfers' },
+						{ value: 7, label: 'Every Monday', hint: 'Fewer, longer emails' },
 						{ value: 30, label: 'Monthly', disabled: true }
 					]}
 					value={7}
@@ -221,13 +221,13 @@
 			<h2 id="g-navigation">Navigation</h2>
 			<Breadcrumbs
 				items={[
-					{ label: 'Accounts', href: resolve('/') },
-					{ label: 'Savings', href: resolve('components/breadcrumbs') },
-					{ label: 'Statement' }
+					{ label: 'Projects', href: resolve('/') },
+					{ label: 'Website redesign', href: resolve('components/breadcrumbs') },
+					{ label: 'Brief' }
 				]}
 			/>
 			<Tabs
-				aria-label="Account"
+				aria-label="Project"
 				items={[
 					{ value: 'overview', label: 'Overview' },
 					{ value: 'activity', label: 'Activity' },
@@ -236,13 +236,13 @@
 				value="overview"
 			>
 				{#snippet panel(item)}
-					<p>The {item.label.toLowerCase()} of your savings account.</p>
+					<p>The {item.label.toLowerCase()} of the project.</p>
 				{/snippet}
 			</Tabs>
 			<Stepper
-				aria-label="Transfer"
+				aria-label="Booking"
 				items={[
-					{ value: 'details', label: 'Details', description: 'Amount and account' },
+					{ value: 'details', label: 'Details', description: 'Room and time' },
 					{ value: 'review', label: 'Review' },
 					{ value: 'confirm', label: 'Confirm' }
 				]}
@@ -253,27 +253,27 @@
 
 		<section class="gallery__section" aria-labelledby="g-data">
 			<h2 id="g-data">Data</h2>
-			<Table aria-label="Positions" items={positions} {columns} />
+			<Table aria-label="Visits" items={pages} {columns} />
 			<div class="gallery__grid">
-				<Card title="Savings" subtitle="Instant access" level={3}>
-					<p>Interest is paid monthly.</p>
+				<Card title="Website redesign" subtitle="Due in May" level={3}>
+					<p>12 of 18 tasks are done.</p>
 					{#snippet actions()}
-						<Button variant="tonal">Add money</Button>
-						<Button variant="text">Statement</Button>
+						<Button variant="tonal">Open board</Button>
+						<Button variant="text">Share</Button>
 					{/snippet}
 				</Card>
 				<List>
-					<ListItem title="Current account" subtitle="•••• 4821" />
-					<ListItem title="Savings" subtitle="Instant access" active />
-					<ListItem title="Closed account" disabled />
+					<ListItem title="Alex Morgan" subtitle="Design" />
+					<ListItem title="Jamie Kerr" subtitle="Engineering" active />
+					<ListItem title="Former member" disabled />
 				</List>
 			</div>
 			<Accordion
 				items={[
-					{ value: 'fees', label: 'What does a transfer cost?' },
+					{ value: 'cost', label: 'What does delivery cost?' },
 					{ value: 'timing', label: 'How long does it take?' }
 				]}
-				value="fees"
+				value="cost"
 			>
 				{#snippet panel(item)}
 					<p>Answers about {item.value}.</p>

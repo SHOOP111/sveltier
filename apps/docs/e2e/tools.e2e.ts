@@ -48,7 +48,7 @@ test.describe('Theme builder', () => {
 	test('a colour changes the preview, the contrast and the code', async ({ page }) => {
 		await open(page, '/tools/theme-builder');
 		const preview = page.getByTestId('builder-preview');
-		const deposit = preview.getByRole('button', { name: 'Deposit' });
+		const deposit = preview.getByRole('button', { name: 'Open report' });
 		const code = page.locator('pre').last();
 		await expect(code).toContainText('defineTheme(\n  {},\n  monolithLight\n)');
 
@@ -101,7 +101,7 @@ test.describe('Theme builder', () => {
 		await expect(code).toContainText("'radius-md': '0px'");
 		const preview = page.getByTestId('builder-preview');
 		await expect(preview).toHaveCSS('color-scheme', 'dark');
-		await expect(preview.getByRole('button', { name: 'Deposit' })).toHaveCSS(
+		await expect(preview.getByRole('button', { name: 'Open report' })).toHaveCSS(
 			'border-top-left-radius',
 			'0px'
 		);

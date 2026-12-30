@@ -18,8 +18,8 @@
 		<code>npx degit sveltier/sveltier/examples/starter my-app</code>. It has the app frame, a table,
 		a form in a dialog, toasts, light and dark mode, and an <code>AGENTS.md</code> for your coding
 		agent.
-		<a href={resolve('getting-started/templates')}>Templates</a> has three more: a dashboard, a wallet
-		and a checkout.
+		<a href={resolve('getting-started/templates')}>Templates</a> has four more: a dashboard, a booking
+		app, a wallet and a checkout.
 	</p>
 
 	<h2 id="provider">1. Add the provider</h2>

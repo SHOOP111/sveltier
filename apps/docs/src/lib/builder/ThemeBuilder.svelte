@@ -186,39 +186,39 @@
 		aria-label="Preview of the theme"
 		data-testid="builder-preview"
 	>
-		<Card title="Portfolio" subtitle="All accounts">
+		<Card title="Visits" subtitle="All pages">
 			<div class="tb-figure">
-				<Amount value={1284503.5} format={{ style: 'currency' }} />
+				<Amount value={1284503} />
 			</div>
 			<div class="tb-row">
-				<Delta value={4183.2} decimals={2} />
-				<Delta value={-639} decimals={2} />
+				<Delta value={4183} />
+				<Delta value={-639} />
 			</div>
-			<ProgressLinear value={62} label="Allocated" />
+			<ProgressLinear value={62} label="Of this month's goal" />
 			{#snippet actions()}
-				<Button>Deposit</Button>
-				<Button variant="tonal">Withdraw</Button>
+				<Button>Open report</Button>
+				<Button variant="tonal">Share</Button>
 			{/snippet}
 		</Card>
-		<Card title="New order" variant="outlined">
-			<TextField label="Quantity" value="100" />
-			<Slider label="Risk level" value={40} />
-			<Switch label="Price alerts" checked />
-			<Checkbox label="I have read the key information" checked />
+		<Card title="New booking" variant="outlined">
+			<TextField label="Guests" value="12" />
+			<Slider label="Lights" value={40} />
+			<Switch label="Reminders" checked />
+			<Checkbox label="Email me a copy" checked />
 			{#snippet actions()}
-				<Button color="up">Buy</Button>
-				<Button color="down" variant="outlined">Sell</Button>
+				<Button color="up">Accept</Button>
+				<Button color="down" variant="outlined">Decline</Button>
 			{/snippet}
 		</Card>
 		<div class="tb-row tb-wide">
-			<Chip color="success">Filled</Chip>
-			<Chip color="warning">Partial</Chip>
-			<Chip color="error">Rejected</Chip>
-			<Chip color="info">Queued</Chip>
+			<Chip color="success">Done</Chip>
+			<Chip color="warning">Waiting</Chip>
+			<Chip color="error">Blocked</Chip>
+			<Chip color="info">Planned</Chip>
 			<Chip color="primary" variant="flat">Selected</Chip>
 		</div>
-		<Alert class="tb-wide" type="info" title="Market closes at 16:00">
-			Orders placed after the close are queued for the next session.
+		<Alert class="tb-wide" type="info" title="The office closes at 16:00">
+			Deliveries that arrive later wait until the next morning.
 		</Alert>
 	</section>
 

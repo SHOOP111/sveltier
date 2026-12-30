@@ -18,189 +18,162 @@
 		type TabsItem
 	} from '@sveltier/ui';
 	import {
-		CASH,
-		positions as samplePositions,
-		quotes as sampleQuotes,
-		step,
-		type Position,
-		type Quote,
-		type Watchlist
-	} from '#lib/market.js';
+		grow,
+		pages as samplePages,
+		sources as sampleSources,
+		type Channel,
+		type SitePage,
+		type Source
+	} from '#lib/site.js';
 
 	const toast = useToast();
-	const usd = { style: 'currency', currency: 'USD' } as const;
-	const PERCENT = { style: 'percent', minimumFractionDigits: 2 } as const;
+	const PERCENT = { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 } as const;
 
-	let positions = $state(samplePositions);
-	let quotes = $state(sampleQuotes);
-	let watchlist = $state<Watchlist>('crypto');
+	let pages = $state(samplePages);
+	let sources = $state(sampleSources);
+	let channel = $state<Channel>('search');
 
-	// The position whose detail shows under its row, by symbol. The command palette opens one
-	// through the address, /?position=NVDA.
-	let expanded = $state(page.url.searchParams.get('position'));
+	// The page whose detail shows under its row, by id. The command palette opens one through the
+	// address, /?page=pricing.
+	let expanded = $state(page.url.searchParams.get('page'));
 	$effect(() => {
-		const symbol = page.url.searchParams.get('position');
-		if (symbol) expanded = symbol;
+		const id = page.url.searchParams.get('page');
+		if (id) expanded = id;
 	});
 
-	// The position waiting for the user to confirm its closing, if any.
-	let closing = $state<Position | null>(null);
+	// The page waiting for the user to confirm its unpublishing, if any.
+	let leaving = $state<SitePage | null>(null);
 
-	// The market moves: new prices every second and a half, as a socket would send them.
+	// Visits come in: new counts every second and a half, as a socket would send them.
 	$effect(() => {
 		const timer = setInterval(() => {
-			positions = positions.map((p) => ({ ...p, last: step(p.last, p.last > 1000 ? 0 : 2) }));
-			quotes = {
-				crypto: quotes.crypto.map(move),
-				equities: quotes.equities.map(move),
-				fx: quotes.fx.map(move)
+			pages = pages.map(visit);
+			sources = {
+				search: sources.search.map(visit),
+				social: sources.social.map(visit),
+				links: sources.links.map(visit)
 			};
 		}, 1500);
 		return () => clearInterval(timer);
 	});
 
-	function move(quote: Quote): Quote {
-		return { ...quote, last: step(quote.last, quote.decimals) };
+	function visit<T extends { visits: number }>(item: T): T {
+		return { ...item, visits: grow(item.visits) };
 	}
 
-	const invested = $derived(positions.reduce((sum, p) => sum + p.quantity * p.last, 0));
-	const today = $derived(positions.reduce((sum, p) => sum + p.quantity * (p.last - p.close), 0));
-	const unrealized = $derived(
-		positions.reduce((sum, p) => sum + p.quantity * (p.last - p.cost), 0)
-	);
-	const value = $derived(invested + CASH);
+	const changeOf = (item: { visits: number; before: number }) => item.visits / item.before - 1;
 
-	const columns: TableColumn<Position>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		{ key: 'name', label: 'Name', stack: 'secondary' },
-		{ key: 'quantity', label: 'Quantity', sort: true },
-		{ key: 'last', label: 'Last', sort: true, cell: last },
+	const visits = $derived(pages.reduce((sum, p) => sum + p.visits, 0));
+	const before = $derived(pages.reduce((sum, p) => sum + p.before, 0));
+	const signUps = $derived(pages.reduce((sum, p) => sum + p.signUps, 0));
+
+	const columns: TableColumn<SitePage>[] = [
+		{ key: 'title', label: 'Page', rowHeader: true },
+		{ key: 'path', label: 'Address', stack: 'secondary' },
+		{ key: 'signUps', label: 'Sign-ups', sort: true },
 		{
-			id: 'value',
-			label: 'Value',
-			value: (p) => p.quantity * p.last,
+			key: 'seconds',
+			label: 'Time',
 			sort: true,
-			cell: worth,
-			stack: 'primary'
+			format: (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 		},
-		{
-			id: 'change',
-			label: 'Today',
-			value: (p) => p.last / p.close - 1,
-			sort: true,
-			cell: change,
-			stack: 'primary'
-		}
+		{ key: 'visits', label: 'Visits', sort: true, cell: count, stack: 'primary' },
+		{ id: 'change', label: 'Change', value: changeOf, sort: true, cell: change, stack: 'primary' }
 	];
 
-	const WATCHLIST_TABS: TabsItem<Watchlist>[] = [
-		{ value: 'crypto', label: 'Crypto' },
-		{ value: 'equities', label: 'Equities' },
-		{ value: 'fx', label: 'FX' }
+	const CHANNEL_TABS: TabsItem<Channel>[] = [
+		{ value: 'search', label: 'Search' },
+		{ value: 'social', label: 'Social' },
+		{ value: 'links', label: 'Links' }
 	];
 
-	const quoteColumns: TableColumn<Quote>[] = [
-		{ key: 'symbol', label: 'Symbol', rowHeader: true },
-		{ key: 'last', label: 'Last', cell: quoteLast },
-		{ id: 'change', label: 'Change', value: (q) => q.last / q.close - 1, cell: quoteChange }
+	const sourceColumns: TableColumn<Source>[] = [
+		{ key: 'name', label: 'From', rowHeader: true },
+		{ key: 'visits', label: 'Visits', cell: count },
+		{ id: 'change', label: 'Change', value: changeOf, cell: change }
 	];
 
-	function confirmClose() {
-		const position = closing;
-		if (!position) return;
-		const index = positions.indexOf(position);
-		positions = positions.filter((p) => p !== position);
-		closing = null;
+	function confirmUnpublish() {
+		const gone = leaving;
+		if (!gone) return;
+		// By id: the counts moved on since the dialog opened, and each update is a new object.
+		const index = pages.findIndex((p) => p.id === gone.id);
+		pages = pages.filter((p) => p.id !== gone.id);
+		leaving = null;
 		expanded = null;
-		toast.show(`${position.symbol} position closed`, {
+		toast.show(`${gone.title} is unpublished`, {
 			action: {
 				label: 'Undo',
-				onclick: () => (positions = positions.toSpliced(index, 0, position))
+				onclick: () => (pages = pages.toSpliced(index, 0, gone))
 			}
 		});
 	}
 </script>
 
-{#snippet last(p: Position)}
-	<Amount value={p.last} decimals={p.last > 1000 ? 0 : 2} flash />
+{#snippet count(item: { visits: number })}
+	<Amount value={item.visits} flash />
 {/snippet}
 
-{#snippet worth(p: Position)}
-	<Amount value={p.quantity * p.last} format={usd} decimals={0} />
+{#snippet change(item: { visits: number; before: number })}
+	<Delta value={changeOf(item)} format={PERCENT} />
 {/snippet}
 
-{#snippet change(p: Position)}
-	<Delta value={p.last / p.close - 1} format={PERCENT} />
-{/snippet}
-
-{#snippet quoteLast(q: Quote)}
-	<Amount value={q.last} decimals={q.decimals} flash />
-{/snippet}
-
-{#snippet quoteChange(q: Quote)}
-	<Delta value={q.last / q.close - 1} format={PERCENT} />
-{/snippet}
-
-{#snippet detail(p: Position, close: () => void)}
+{#snippet detail(p: SitePage, close: () => void)}
 	<div class="detail">
 		<Ledger density="compact">
-			<LedgerRow label="Average cost" value={p.cost} format={usd} />
-			<LedgerRow label="Cost basis" value={p.quantity * p.cost} format={usd} />
-			<LedgerRow label="Market value" value={p.quantity * p.last} format={usd} />
-			<LedgerRow label="Unrealized">
-				<Delta value={p.quantity * (p.last - p.cost)} format={usd} />
+			<LedgerRow label="Visits today" value={p.visits} />
+			<LedgerRow label="Yesterday, by this time" value={p.before} />
+			<LedgerRow label="Difference">
+				<Delta value={p.visits - p.before} />
 			</LedgerRow>
-			<LedgerRow
-				label="Weight"
-				value={(p.quantity * p.last) / value}
-				format={{ style: 'percent', maximumFractionDigits: 1 }}
-			/>
+			<LedgerRow label="Visitors who sign up" value={p.signUps / p.visits} format={PERCENT} />
+			<LedgerRow label="Share of all visits" value={p.visits / visits} format={PERCENT} />
 		</Ledger>
 		<div class="detail__actions">
 			<Button variant="text" color="neutral" onclick={close}>Hide</Button>
-			<Button variant="tonal" color="error" onclick={() => (closing = p)}>Close position</Button>
+			<Button variant="tonal" color="error" onclick={() => (leaving = p)}>Unpublish</Button>
 		</div>
 	</div>
 {/snippet}
 
-<svelte:head><title>Overview · Desk</title></svelte:head>
+<svelte:head><title>Overview · Studio</title></svelte:head>
 
 <div class="page">
 	<h1>Overview</h1>
 
 	<Row>
 		<Col cols={6} lg={3}>
-			<Card title="Net value" level={2} variant="outlined">
-				<p class="figure"><Odometer {value} format={usd} decimals={0} /></p>
+			<Card title="Visits today" level={2} variant="outlined">
+				<p class="figure"><Odometer value={visits} /></p>
 			</Card>
 		</Col>
 		<Col cols={6} lg={3}>
-			<Card title="Today" level={2} variant="outlined">
-				<p class="figure"><Delta value={today} format={usd} decimals={0} arrow /></p>
+			<Card title="Since yesterday" level={2} variant="outlined">
+				<p class="figure"><Delta value={visits - before} arrow /></p>
 			</Card>
 		</Col>
 		<Col cols={6} lg={3}>
-			<Card title="Unrealized" level={2} variant="outlined">
-				<p class="figure"><Delta value={unrealized} format={usd} decimals={0} /></p>
+			<Card title="Sign-ups" level={2} variant="outlined">
+				<p class="figure"><Amount value={signUps} /></p>
 			</Card>
 		</Col>
 		<Col cols={6} lg={3}>
-			<Card title="Cash" level={2} variant="outlined">
-				<p class="figure"><Amount value={CASH} format={usd} /></p>
+			<Card title="Visitors who sign up" level={2} variant="outlined">
+				<p class="figure"><Amount value={signUps / visits} format={PERCENT} /></p>
 			</Card>
 		</Col>
 	</Row>
 
 	<Row>
 		<Col cols={12} lg={8}>
-			<section aria-labelledby="positions">
-				<h2 id="positions">Positions</h2>
-				<!-- Below 600px of its box, each row shows as a block: the symbol, value and change. -->
+			<section aria-labelledby="pages">
+				<h2 id="pages">Pages</h2>
+				<!-- Below 600px of its box, each row shows as a block: the page, visits and change. -->
 				<Table
-					aria-labelledby="positions"
+					aria-labelledby="pages"
 					{columns}
-					items={positions}
-					itemKey="symbol"
+					items={pages}
+					itemKey="id"
 					stack="sm"
 					{detail}
 					bind:expanded
@@ -208,15 +181,15 @@
 			</section>
 		</Col>
 		<Col cols={12} lg={4}>
-			<section aria-labelledby="watchlist">
-				<h2 id="watchlist">Watchlist</h2>
-				<Tabs aria-label="Markets" items={WATCHLIST_TABS} mark="background" bind:value={watchlist}>
+			<section aria-labelledby="sources">
+				<h2 id="sources">Sources</h2>
+				<Tabs aria-label="Channels" items={CHANNEL_TABS} mark="background" bind:value={channel}>
 					{#snippet panel(tab)}
 						<Table
-							aria-label="{tab.label} quotes"
-							columns={quoteColumns}
-							items={quotes[tab.value]}
-							itemKey="symbol"
+							aria-label="Visits from {tab.label.toLowerCase()}"
+							columns={sourceColumns}
+							items={sources[tab.value]}
+							itemKey="name"
 							size="sm"
 							density="compact"
 						/>
@@ -228,20 +201,18 @@
 </div>
 
 <Dialog
-	title="Close {closing?.symbol} position?"
-	open={closing !== null}
-	onclose={() => (closing = null)}
+	title="Unpublish {leaving?.title}?"
+	open={leaving !== null}
+	onclose={() => (leaving = null)}
 >
-	{#if closing}
+	{#if leaving}
 		<p>
-			Sell {closing.quantity}
-			{closing.symbol} at market, about
-			<Amount value={closing.quantity * closing.last} format={usd} />.
+			{leaving.path} stops working at once. It was opened <Amount value={leaving.visits} /> times today.
 		</p>
 	{/if}
 	{#snippet actions({ close })}
 		<Button variant="text" onclick={close}>Keep it</Button>
-		<Button color="error" onclick={confirmClose}>Close position</Button>
+		<Button color="error" onclick={confirmUnpublish}>Unpublish</Button>
 	{/snippet}
 </Dialog>
 

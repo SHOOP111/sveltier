@@ -1,10 +1,9 @@
 <script lang="ts">
 	// A sample screen rendered in each theme, built from the library's own components: app
-	// chrome, a balance with a chart, a form, a card and its limit, an activity list and a status.
+	// chrome, a figure with a chart, a form, a ticket and its seats, a list of posts and a status.
 	import {
 		Alert,
 		Amount,
-		AmountInput,
 		Avatar,
 		Button,
 		Card,
@@ -21,53 +20,51 @@
 	import './sample.css';
 
 	const uid = $props.id();
-	const periods = ['1D', '1W', '1M', '1Y'] as const;
+	const periods = ['Week', 'Month', 'Year'] as const;
 	type Period = (typeof periods)[number];
 
 	const SERIES: Record<Period, number[]> = {
-		'1D': [52, 50, 53, 51, 55, 54, 57, 56, 58, 61, 60, 63],
-		'1W': [40, 44, 42, 47, 45, 51, 49, 55, 53, 58, 62, 61],
-		'1M': [30, 34, 31, 38, 36, 35, 42, 47, 44, 52, 57, 63],
-		'1Y': [12, 18, 15, 24, 29, 26, 35, 41, 39, 50, 58, 66]
+		Week: [40, 44, 42, 47, 45, 51, 49, 55, 53, 58, 62, 61],
+		Month: [30, 34, 31, 38, 36, 35, 42, 47, 44, 52, 57, 63],
+		Year: [12, 18, 15, 24, 29, 26, 35, 41, 39, 50, 58, 66]
 	};
-	const USD = { style: 'currency', currency: 'USD' } as const;
 	const SECTIONS = [
-		{ id: 'balance', label: 'Overview' },
-		{ id: 'send', label: 'Payments' },
-		{ id: 'wallet', label: 'Cards' }
+		{ id: 'visits', label: 'Overview' },
+		{ id: 'invite', label: 'People' },
+		{ id: 'event', label: 'Events' }
 	];
-	const ACTIVITY = [
+	const POSTS = [
 		{
-			id: 'apple',
-			title: 'Apple Store',
+			id: 'homepage',
+			title: 'A calmer homepage',
 			when: 'Today, 09:32',
-			status: 'Completed',
+			status: 'Published',
 			color: 'success',
-			amount: -129
+			visits: 1290
 		},
 		{
-			id: 'salary',
-			title: 'Salary · Acme Inc.',
+			id: 'tools',
+			title: 'Five small tools we use',
 			when: 'Yesterday',
-			status: 'Received',
+			status: 'Featured',
 			color: 'info',
-			amount: 8400
+			visits: 8400
 		},
 		{
-			id: 'brokerage',
-			title: 'Brokerage deposit',
+			id: 'planning',
+			title: 'How we plan a week',
 			when: 'Oct 21',
-			status: 'Pending',
+			status: 'In review',
 			color: 'warning',
-			amount: -2000
+			visits: null
 		}
 	] as const;
 
-	let period = $state<Period>('1W');
-	let recipient = $state('Alex Morgan');
-	let amount = $state<number | null>(1250);
-	let instant = $state(true);
-	let save = $state(false);
+	let period = $state<Period>('Week');
+	let name = $state('Alex Morgan');
+	let email = $state('alex@example.com');
+	let canEdit = $state(true);
+	let copy = $state(false);
 	let toast = $state(true);
 
 	const points = $derived.by(() => {
@@ -96,7 +93,7 @@
 		<Avatar size="sm" class="smp-avatar">AM</Avatar>
 	</header>
 
-	<Card id="{uid}-balance" class="smp-balance" title="Total balance" level={3}>
+	<Card id="{uid}-visits" class="smp-visits" title="Visits" level={3}>
 		{#snippet append()}
 			<SegmentedControl
 				aria-label="Period"
@@ -105,14 +102,14 @@
 				bind:value={period}
 			/>
 		{/snippet}
-		<Amount value={248190.35} format={USD} dimFraction font="inherit" class="smp-figure" />
+		<Amount value={248190} font="inherit" class="smp-figure" />
 		<p class="smp-delta">
 			<Chip color="up">
 				<Delta value={0.0184} arrow format={{ style: 'percent', minimumFractionDigits: 2 }} />
 			</Chip>
 			<span class="smp-muted">
-				<Delta value={4481.2} format={USD} />
-				this {period === '1D' ? 'day' : 'period'}
+				<Delta value={4481} />
+				this {period.toLowerCase()}
 			</span>
 		</p>
 		<svg class="smp-spark" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
@@ -127,74 +124,71 @@
 		</svg>
 		<dl class="smp-stats">
 			<div>
-				<dt>Available</dt>
-				<dd><Amount value={48000} decimals={2} /></dd>
+				<dt>Readers</dt>
+				<dd><Amount value={48000} /></dd>
 			</div>
 			<div>
-				<dt>Pending</dt>
-				<dd><Amount value={1254} decimals={2} /></dd>
+				<dt>Sign-ups</dt>
+				<dd><Amount value={1254} /></dd>
 			</div>
 			<div>
-				<dt>Invested</dt>
-				<dd><Amount value={198936.35} decimals={2} /></dd>
+				<dt>Pages read</dt>
+				<dd><Amount value={198936} /></dd>
 			</div>
 		</dl>
 	</Card>
 
-	<Card id="{uid}-send" class="smp-form" title="Send money" level={3}>
+	<Card id="{uid}-invite" class="smp-form" title="Invite someone" level={3}>
 		<div class="smp-fields">
-			<TextField label="Recipient" autocomplete="off" bind:value={recipient} />
-			<AmountInput
-				label="Amount"
-				controls={false}
-				format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
-				hint="No fee · Arrives {instant ? 'in seconds' : 'within a day'}"
-				bind:value={amount}
-			>
-				{#snippet append()}USD{/snippet}
-			</AmountInput>
+			<TextField label="Name" autocomplete="off" bind:value={name} />
+			<TextField
+				label="Email"
+				type="email"
+				autocomplete="off"
+				hint={canEdit ? 'Can read and edit' : 'Can read only'}
+				bind:value={email}
+			/>
 			<div class="smp-row">
-				<Checkbox label="Save recipient" bind:checked={save} />
-				<Switch label="Instant transfer" bind:checked={instant} />
+				<Checkbox label="Send me a copy" bind:checked={copy} />
+				<Switch label="Can edit" bind:checked={canEdit} />
 			</div>
 		</div>
 		{#snippet actions()}
 			<Button variant="text" color="neutral">Cancel</Button>
-			<Button onclick={() => (toast = true)}>Send $1,250.00</Button>
+			<Button onclick={() => (toast = true)}>Send invitation</Button>
 		{/snippet}
 	</Card>
 
-	<Card id="{uid}-wallet" class="smp-wallet" title="Wallet" level={3}>
-		<div class="smp-cardart" aria-label="Northwind Reserve card ending 4821" role="img">
-			<span class="smp-cardart__brand">Northwind <em>Reserve</em></span>
-			<span class="smp-cardart__chip" aria-hidden="true"></span>
-			<span class="smp-cardart__number">•••• •••• •••• 4821</span>
-			<span class="smp-cardart__meta"><span>Alex Morgan</span><span>09 / 29</span></span>
+	<Card id="{uid}-event" class="smp-event" title="Next event" level={3}>
+		<div class="smp-ticket" aria-label="Ticket to the Spring meetup, 14 May at 18:00" role="img">
+			<span class="smp-ticket__name">Spring <em>meetup</em></span>
+			<span class="smp-ticket__date">14 May · 18:00</span>
+			<span class="smp-ticket__meta"><span>Alex Morgan</span><span>Row 4</span></span>
 		</div>
-		<div class="smp-limit">
+		<div class="smp-seats">
 			<div class="smp-row smp-row--between">
-				<span class="smp-muted">Monthly limit</span>
-				<span><Amount value={3420} /> / <Amount value={10000} /></span>
+				<span class="smp-muted">Seats taken</span>
+				<span><Amount value={34} /> / <Amount value={100} /></span>
 			</div>
-			<ProgressLinear value={34} label="Monthly limit used" />
+			<ProgressLinear value={34} label="Seats taken" />
 		</div>
 		{#snippet actions()}
-			<Button variant="outlined" color="neutral">Freeze card</Button>
-			<Button variant="text">Card details</Button>
+			<Button variant="outlined" color="neutral">Add to calendar</Button>
+			<Button variant="text">Details</Button>
 		{/snippet}
 	</Card>
 
-	<Card class="smp-activity" title="Recent activity" level={3}>
+	<Card class="smp-activity" title="Latest posts" level={3}>
 		<List density="compact" class="smp-list">
-			{#each ACTIVITY as item (item.id)}
-				<ListItem title={item.title} subtitle={item.when}>
+			{#each POSTS as post (post.id)}
+				<ListItem title={post.title} subtitle={post.when}>
 					{#snippet append()}
 						<span class="smp-entry">
-							<Chip color={item.color} class="smp-status">{item.status}</Chip>
-							{#if item.status === 'Pending'}
-								<Amount value={item.amount} decimals={2} class="smp-sum" />
+							<Chip color={post.color} class="smp-status">{post.status}</Chip>
+							{#if post.visits}
+								<Delta value={post.visits} class="smp-sum" />
 							{:else}
-								<Delta value={item.amount} decimals={2} class="smp-sum" />
+								<span class="smp-sum smp-muted">Soon</span>
 							{/if}
 						</span>
 					{/snippet}
@@ -202,13 +196,13 @@
 			{/each}
 		</List>
 		<p class="smp-total">
-			<span>Net this week</span><Delta value={6271} decimals={2} />
+			<span>Visits to new posts</span><Delta value={9690} />
 		</p>
 	</Card>
 
 	{#if toast}
 		<Alert type="success" variant="elevated" density="compact" class="smp-toast">
-			Transfer of $1,250.00 scheduled
+			Invitation sent
 			<Button variant="text" size="sm" flush class="smp-undo" onclick={() => (toast = false)}
 				>Undo</Button
 			>
