@@ -1,0 +1,39 @@
+@layer sv.tokens, sv.base, sv.components, sv.utilities;
+
+@layer sv.base {
+	/*
+	 * The option of anchored() for an element that fits neither on its side of the anchor nor
+	 * on the opposite one: no taller than the room on its side, less the gap and 8px kept from
+	 * the window's edge, so it scrolls inside. 100% is that room, and the window less the anchor
+	 * and that room is the room on the other side. Where the other side has over 21px more, the
+	 * second length is past any window, the element is too tall to fit here, and the browser
+	 * moves on to the same option flipped. The 21px cover a window measured without its
+	 * scrollbar, so that one of the two fits.
+	 */
+	@position-try --sv-anchored-shrink {
+		max-height: min(
+			var(--sv-anchored-max),
+			max(
+				100% - var(--sv-anchored-offset) - 8px,
+				(100dvh - anchor-size(height) - 200% - 21px) * 999
+			)
+		);
+	}
+
+	/*
+	 * The same below the anchor in an area as wide as the window, for an element too wide for
+	 * the room beside the anchor: the browser centres it on the anchor as far as the window
+	 * lets it. Flipped, it is the same above.
+	 */
+	@position-try --sv-anchored-wide {
+		position-area: bottom;
+		margin: var(--sv-anchored-offset) 0 0;
+		max-height: min(
+			var(--sv-anchored-max),
+			max(
+				100% - var(--sv-anchored-offset) - 8px,
+				(100dvh - anchor-size(height) - 200% - 21px) * 999
+			)
+		);
+	}
+}

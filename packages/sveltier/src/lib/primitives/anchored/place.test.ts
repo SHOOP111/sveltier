@@ -49,6 +49,71 @@ describe('place', () => {
 		const edge = rect(950, 100, 40, 40);
 		expect(place(edge, floating, viewport, 'bottom', 'start', 5).x).toBe(832);
 	});
+
+	describe('an element that fits on neither side', () => {
+		const short = { width: 740, height: 360 };
+		const list = { width: 160, height: 336 };
+
+		it('shrinks to the room on its side, 8px from the edge', () => {
+			expect(place(rect(200, 160, 120, 40), list, short, 'bottom', 'start', 5)).toEqual({
+				x: 200,
+				y: 205,
+				side: 'bottom',
+				height: 147
+			});
+		});
+
+		it('takes the side with more room, and ends 5px from the anchor', () => {
+			expect(place(rect(200, 220, 120, 40), list, short, 'bottom', 'start', 5)).toEqual({
+				x: 200,
+				y: 8,
+				side: 'top',
+				height: 207
+			});
+		});
+
+		it('stays on its side until the other has 21px more', () => {
+			expect(place(rect(200, 170, 120, 40), list, short, 'bottom', 'start', 5)).toMatchObject({
+				side: 'bottom',
+				height: 137
+			});
+			expect(place(rect(200, 182, 120, 40), list, short, 'bottom', 'start', 5)).toMatchObject({
+				side: 'top',
+				height: 169
+			});
+			expect(place(rect(200, 150, 120, 40), list, short, 'top', 'start', 5)).toMatchObject({
+				side: 'top',
+				height: 137
+			});
+		});
+
+		it('keeps the size of an element that does not scroll, on the roomier side', () => {
+			const placed = place(rect(200, 220, 120, 40), list, short, 'bottom', 'start', 5, true, false);
+			expect(placed).toEqual({ x: 200, y: -121, side: 'top' });
+		});
+
+		it('has no height to give when it fits', () => {
+			const tall = { width: 740, height: 900 };
+			expect(
+				place(rect(200, 20, 120, 40), list, tall, 'bottom', 'start', 5).height
+			).toBeUndefined();
+			expect(place(rect(200, 800, 120, 40), list, tall, 'bottom', 'start', 5)).toEqual({
+				x: 200,
+				y: 459,
+				side: 'top'
+			});
+		});
+
+		it('keeps its size without flip, and beside the anchor', () => {
+			const placed = place(rect(200, 160, 120, 40), list, short, 'bottom', 'start', 5, false);
+			expect(placed).toEqual({ x: 200, y: 205, side: 'bottom' });
+		});
+
+		it('never has less than no height', () => {
+			const sliver = { width: 740, height: 60 };
+			expect(place(rect(200, 10, 120, 40), list, sliver, 'bottom', 'start', 5).height).toBe(0);
+		});
+	});
 });
 
 describe('physical', () => {
