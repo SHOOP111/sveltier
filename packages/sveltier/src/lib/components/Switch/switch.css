@@ -129,7 +129,8 @@
 			background-color: Canvas;
 		}
 
-		.sv-switch__track::after {
+		.sv-switch__track::after,
+		.sv-switch__input:checked + .sv-switch__track::after {
 			background-color: transparent;
 		}
 
