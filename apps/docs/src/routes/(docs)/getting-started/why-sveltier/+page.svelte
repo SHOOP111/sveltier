@@ -45,7 +45,7 @@
 
 <DocPage
 	title="Why Sveltier"
-	lede="A coding agent can write a Svelte interface with or without a UI framework. With Sveltier it leaves you about half the code to review, a fifth of the CSS, and the dark mode, theming and accessibility nobody asked for."
+	lede="A coding agent can write a Svelte interface with or without a UI framework. Against plain Svelte and CSS with no library, Sveltier leaves you about half the code to review, a fifth of the CSS, and the dark mode, theming and accessibility nobody asked for."
 >
 	<p>
 		The work an agent saves you is not the minutes it spends writing. It is what you do after: read
@@ -68,6 +68,14 @@
 		what the agent left in <code>src/</code>, against the template it started from.
 	</p>
 
+	<p>
+		So the baseline is <strong>plain Svelte and CSS, with no UI library</strong>. Some of the
+		difference is what any set of ready components would give: markup and styles you import are not
+		lines the agent writes. We have not measured Sveltier against other UI libraries, and these
+		figures say nothing about them. They come from one run per task and setup, with one model: read
+		them as a direction, not as exact ratios.
+	</p>
+
 	<h2 id="results">What it left you</h2>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div class="docs-table-scroll" role="region" aria-label="What the agent left" tabindex="0">
@@ -75,7 +83,7 @@
 			<thead>
 				<tr>
 					<th scope="col">After the agent finished</th>
-					<th scope="col" class="docs-num">Svelte and CSS</th>
+					<th scope="col" class="docs-num why-label">Plain Svelte, no library</th>
 					<th scope="col" class="docs-num">Sveltier</th>
 				</tr>
 			</thead>
@@ -132,8 +140,10 @@
 </DocPage>
 
 <style>
-	/* The labels are sentences: let them wrap, unlike the API tables' names. */
-	.why-label {
+	/* The labels are sentences: let them wrap, unlike the API tables' names, so that the figures
+	   beside them stay in view on a phone. */
+	th.why-label,
+	td.why-label:first-child {
 		white-space: normal;
 	}
 </style>

@@ -44,7 +44,7 @@ export const FAQ: readonly FaqEntry[] = [
 		id: 'faster',
 		question: 'Is building with Sveltier faster than letting an AI write the UI from scratch?',
 		answer:
-			'Not for the agent: in our measurement of 20 tasks it took about twice the turns, because it reads the docs for the installed version first. The gain is in what you review and keep. With Sveltier the agent wrote 1,110 lines across the 20 tasks instead of 2,514, a median of 10 lines of CSS per task instead of 47.5, and no colour literals; every app followed the system into dark mode, against none of the apps written with plain Svelte and CSS.',
+			'Not for the agent: in our measurement of 20 tasks, against plain Svelte and CSS with no UI library, it took about twice the turns, because it reads the docs for the installed version first. The gain is in what you review and keep. With Sveltier the agent wrote 1,110 lines across the 20 tasks instead of 2,514, a median of 10 lines of CSS per task instead of 47.5, and no colour literals; every app followed the system into dark mode, against none of the plain Svelte ones. The measurement does not compare Sveltier with other UI libraries.',
 		more: { path: 'getting-started/why-sveltier', label: 'Why Sveltier' }
 	},
 	{
