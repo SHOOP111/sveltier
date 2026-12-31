@@ -5,6 +5,7 @@ import { firstFrame, scripted, twoFrames } from '../../../tests/animations.js';
 import TabsFillHarness from '../../../tests/fixtures/TabsFillHarness.svelte';
 import TabLinksHarness from '../../../tests/fixtures/TabLinksHarness.svelte';
 import TabsHarness from '../../../tests/fixtures/TabsHarness.svelte';
+import TabsScrollHarness from '../../../tests/fixtures/TabsScrollHarness.svelte';
 
 const tablist = () => page.getByRole('tablist', { name: 'Account' });
 const tab = (name: string) => tablist().getByRole('tab', { name });
@@ -175,8 +176,27 @@ describe('Tabs underline', () => {
 		await tab('Activity').click();
 		await twoFrames();
 		// The cut-short slide is gone; one slide runs, into the tab now selected.
-		expect(tabElement('Settings').getAnimations({ subtree: true })).toHaveLength(0);
-		expect(tabElement('Activity').getAnimations({ subtree: true })).toHaveLength(1);
+		const slides = (name: string) =>
+			scripted().filter(({ effect }) => (effect as KeyframeEffect).target === tabElement(name));
+		expect(slides('Settings')).toHaveLength(0);
+		expect(slides('Activity')).toHaveLength(1);
+	});
+
+	it('starts at its full width from a tab still coming back from a press', async () => {
+		await render(TabsHarness, {});
+		const old = tabElement('Overview');
+		const to = tabElement('Settings').getBoundingClientRect();
+		const from = old.getBoundingClientRect();
+		old.style.transition = 'transform 5s linear';
+		old.style.transform = 'scale(0.97)';
+		await twoFrames();
+		expect(old.getAnimations().length).toBeGreaterThan(0);
+		await tab('Settings').click();
+		const frame = await firstFrame(tabElement('Settings'), '::after');
+		const scale = /scaleX\(([\d.]+)\)/.exec(String(frame.transform))![1];
+		expect(Math.abs(Number(scale) - from.width / to.width)).toBeLessThan(0.05);
+		// The press goes on: only a slide is cut short.
+		expect(old.getAnimations().length).toBeGreaterThan(0);
 	});
 
 	it('does not move on first render', async () => {
@@ -190,5 +210,84 @@ describe('Tabs underline', () => {
 		await userEvent.click(tab('Settings'));
 		await twoFrames();
 		expect(scripted()).toHaveLength(0);
+	});
+});
+
+// The fade follows the scroll position in CSS alone, where the browser can.
+describe.runIf(CSS.supports('animation-timeline: scroll()'))('Tabs that scroll', () => {
+	const list = () => page.getByRole('tablist', { name: 'Sections' }).element() as HTMLElement;
+	const FADE = 21;
+
+	/** Which ends of the row fade, from where the mask sits over it. */
+	async function fades(): Promise<{ left: boolean; right: boolean }> {
+		await twoFrames();
+		const { maskImage, maskSize, maskPosition } = getComputedStyle(list());
+		if (maskImage === 'none') return { left: false, right: false };
+		// Lengths and percentages mix in these, so a box of that size measures them.
+		const probe = document.createElement('div');
+		probe.style.inlineSize = maskSize.replace(/ \S+$/, '');
+		list().parentElement!.append(probe);
+		const box = list().clientWidth;
+		const width = probe.getBoundingClientRect().width;
+		probe.remove();
+		const left = Number.parseFloat(maskPosition);
+		return { left: left > -FADE / 2, right: left + width < box + FADE / 2 };
+	}
+
+	it.each(['ltr', 'rtl'] as const)('fade at the ends that hide more tabs (%s)', async (dir) => {
+		await render(TabsScrollHarness, { dir });
+		const [start, end] =
+			dir === 'ltr' ? (['left', 'right'] as const) : (['right', 'left'] as const);
+		const sign = dir === 'ltr' ? 1 : -1;
+		const room = list().scrollWidth - list().clientWidth;
+		expect(room).toBeGreaterThan(100);
+		expect(await fades()).toEqual({ [start]: false, [end]: true });
+		list().scrollLeft = (sign * room) / 2;
+		expect(await fades()).toEqual({ left: true, right: true });
+		list().scrollLeft = sign * room;
+		expect(await fades()).toEqual({ [start]: true, [end]: false });
+	});
+
+	it('do not fade when every tab fits', async () => {
+		await render(TabsScrollHarness, { count: 2 });
+		expect(await fades()).toEqual({ left: false, right: false });
+	});
+});
+
+describe('Tabs in a row that scrolls', () => {
+	const list = () => page.getByRole('tablist', { name: 'Sections' }).element() as HTMLElement;
+	const tabs = () => page.getByRole('tab').elements() as HTMLElement[];
+	const inside = (tab: HTMLElement) => {
+		const row = list().getBoundingClientRect();
+		const box = tab.getBoundingClientRect();
+		// Scroll positions are whole pixels in some engines; the widths of the tabs are not.
+		return box.left >= row.left - 1 && box.right <= row.right + 1;
+	};
+
+	it.each(['ltr', 'rtl'] as const)('bring the chosen tab in whole (%s)', async (dir) => {
+		await render(TabsScrollHarness, { dir });
+		// Clicked from script, as a press or the app would choose it: taking focus also scrolls.
+		for (const i of [2, 5, 8, 7, 4, 0]) {
+			tabs()[i]!.click();
+			await expect.poll(() => inside(tabs()[i]!)).toBe(true);
+		}
+	});
+
+	it.each(['ltr', 'rtl'] as const)('open on the selected tab (%s)', async (dir) => {
+		await render(TabsScrollHarness, { dir, value: 8 });
+		await twoFrames();
+		expect(inside(tabs()[8]!)).toBe(true);
+	});
+
+	it('scroll at once under reduced motion, and never the page', async () => {
+		await render(TabsScrollHarness);
+		list().style.setProperty('--sv-duration-normal', '0.01ms');
+		document.body.style.paddingBlockEnd = '3000px';
+		window.scrollTo(0, 1000);
+		tabs()[8]!.click();
+		await twoFrames();
+		expect(inside(tabs()[8]!)).toBe(true);
+		expect(window.scrollY).toBe(1000);
+		document.body.style.removeProperty('padding-block-end');
 	});
 });

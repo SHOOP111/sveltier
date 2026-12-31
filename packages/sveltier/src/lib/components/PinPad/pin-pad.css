@@ -143,8 +143,9 @@
 		opacity: var(--sv-state-press);
 	}
 
+	/* A round key gives φ times as much as a Button, and nothing under reduced motion. */
 	.sv-pin-pad__key:enabled:active {
-		transform: scale(0.95);
+		transform: scale(calc(1 - (1 - var(--sv-press-scale)) * 1.618));
 	}
 
 	.sv-pin-pad__key:focus-visible {

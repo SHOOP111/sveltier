@@ -52,16 +52,22 @@
 	// The mark slides from the tab that was selected to the new one: it starts where it is, over
 	// the old tab or wherever a slide still running has got to, moved between the centres and
 	// scaled between the widths. A slide cut short is cancelled, so no mark stays behind on it.
+	// A tab coming back from a press runs an animation of its own, which is left alone.
+	const slides = (tab: Element | undefined) =>
+		(tab?.getAnimations({ subtree: true }) ?? []).filter(
+			({ effect }) => (effect as KeyframeEffect).pseudoElement
+		);
 	let list = $state<HTMLElement>();
 	let last: Element | undefined;
 	$effect(() => {
 		const tab = list?.children[index];
+		const { normal, ease } = tab ? motion(tab) : { normal: 0 };
 		if (last && tab && last !== tab && last.isConnected) {
 			const a = last.getBoundingClientRect();
 			const b = tab.getBoundingClientRect();
 			let centre = a.x + a.width / 2;
 			let width = a.width;
-			const sliding = last.getAnimations({ subtree: true });
+			const sliding = slides(last);
 			if (sliding.length > 0) {
 				// The mark's box is the tab's, scaled around its centre.
 				const now = new DOMMatrix(getComputedStyle(last, '::after').transform);
@@ -69,7 +75,6 @@
 				width *= now.a;
 				for (const animation of sliding) animation.cancel();
 			}
-			const { normal, ease } = motion(tab);
 			tab.animate(
 				{
 					transform: [
@@ -80,9 +85,17 @@
 				{ duration: normal, easing: ease, pseudoElement: '::after' }
 			);
 		}
+		// In a row that scrolls the selected tab comes in whole, with a tab's height to spare, so the
+		// next one shows: at once as the page opens, smoothly after. Only the row scrolls, never the
+		// page.
+		if (list && tab && last !== tab) {
+			const row = list.getBoundingClientRect();
+			const { left: start, right: end, height } = tab.getBoundingClientRect();
+			const left = Math.max(0, end + height - row.right) || Math.min(0, start - height - row.left);
+			if (left) list.scrollBy({ left, behavior: last && normal > 1 ? 'smooth' : 'instant' });
+		}
 		// Links on a page that is none of theirs: the mark goes, even mid-slide.
-		if (!tab)
-			for (const animation of last?.getAnimations({ subtree: true }) ?? []) animation.cancel();
+		if (!tab) for (const animation of slides(last)) animation.cancel();
 		last = tab;
 	});
 

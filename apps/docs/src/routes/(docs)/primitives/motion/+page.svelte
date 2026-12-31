@@ -65,6 +65,13 @@
 		Popover, Menu and the Select list out of their trigger, and ContextMenu out of the pointer. Sheet
 		keeps sliding from its edge, and Tabs slide their underline from the old tab to the new one.
 	</p>
+	<p>
+		From the keyboard, Menu, ContextMenu, Select and Combobox show and go at once: whoever works
+		there opens them often and is already on the way to an item. Do the same in your own overlays
+		with a
+		<code>duration</code> of 0. Enter and Space on a button send a click whose <code>detail</code> is
+		0.
+	</p>
 	<Code title="Filters.svelte" code={growExample} />
 	<p>
 		<code>move</code> is for <code>animate:</code> on a keyed <code>#each</code>: an item that

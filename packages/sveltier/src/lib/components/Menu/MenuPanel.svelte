@@ -22,6 +22,7 @@
 		from,
 		place,
 		source,
+		instant,
 		inside,
 		close,
 		choose,
@@ -37,6 +38,8 @@
 		place: Attachment<HTMLElement>;
 		/** What it grows out of: the button that opened it, or the point. */
 		source: () => GrowSource;
+		/** Whether it shows and goes at once, as it does from the keyboard. */
+		instant: () => boolean;
 		/** Elements that count as inside it, so a press there does not close it. */
 		inside: () => Array<Element | null>;
 		close: (reason: CloseReason) => void;
@@ -168,7 +171,7 @@
 		{@attach typeahead()}
 		{@attach focusIn}
 		onkeydown={tab}
-		transition:grow={{ from: source }}
+		transition:grow={{ from: source, duration: instant() ? 0 : undefined }}
 	>
 		{#each blocks as block, index (index)}
 			{#if block === 'separator'}

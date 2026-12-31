@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** Opens a page and waits until it has hydrated: the root theme is applied after mount. */
 async function open(page: Page, path: string) {
@@ -319,4 +319,76 @@ test('a guilloche is decoration behind a card, one curve drawn for every line', 
 	await expect(art).toHaveAttribute('aria-hidden', 'true');
 	await expect(art.locator('path')).toHaveCount(1);
 	await expect(art.locator('use')).toHaveCount(8);
+});
+
+test('tabs and segments give under a press and come back', async ({ page }) => {
+	for (const [path, target] of [
+		['/components/tabs', page.getByRole('tab', { selected: false }).first()],
+		['/components/segmented-control', page.getByRole('radio', { checked: false }).first()]
+	] as const) {
+		await open(page, path);
+		await target.scrollIntoViewIfNeeded();
+		// The press chooses it, so it is found by its place from here on.
+		const pressed = await target.elementHandle();
+		const box = (await target.boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		const transform = () => pressed!.evaluate((element) => getComputedStyle(element).transform);
+		await expect.poll(transform).toMatch(/^matrix\(0\.97, 0, 0, 0\.97/);
+		await page.mouse.up();
+		await expect.poll(transform).toBe('none');
+	}
+});
+
+test('a pressed row of a menu is darker than one pointed at', async ({ page }) => {
+	await open(page, '/overlays/menu');
+	await page.locator('main button[aria-haspopup="menu"]').first().click();
+	const row = page.getByRole('menuitem').first();
+	await row.hover();
+	const ground = () => row.evaluate((element) => getComputedStyle(element).backgroundColor);
+	const pointed = await ground();
+	await page.mouse.down();
+	await expect.poll(ground).not.toBe(pointed);
+	await page.mouse.move(0, 0);
+	await page.mouse.up();
+});
+
+test('a pressed option of a list is darker than one pointed at', async ({ page }) => {
+	await open(page, '/forms/select');
+	await page.locator('main').getByRole('combobox').first().click();
+	const option = page.getByRole('option').first();
+	await option.hover();
+	await expect(option).toHaveAttribute('aria-selected', 'true');
+	const ground = () => option.evaluate((element) => getComputedStyle(element).backgroundColor);
+	const pointed = await ground();
+	await page.mouse.down();
+	await expect.poll(ground).not.toBe(pointed);
+	await page.mouse.up();
+});
+
+test('rows of a menu and a list are as tall as a control on a touch screen', async ({
+	browser,
+	browserName
+}) => {
+	test.skip(browserName !== 'chromium', 'only Chromium emulates a touch screen');
+	// A tablet: wide enough for the list to open as it does on a desktop.
+	const context = await browser.newContext({
+		hasTouch: true,
+		isMobile: true,
+		viewport: { width: 820, height: 1180 }
+	});
+	const page = await context.newPage();
+	await open(page, '/overlays/menu');
+	await page.locator('main button[aria-haspopup="menu"]').first().tap();
+	const row = page.getByRole('menuitem').first();
+	await expect(row).toBeVisible();
+	const height = (target: Locator) =>
+		target.evaluate((element) => (element as HTMLElement).offsetHeight);
+	expect(await height(row)).toBeGreaterThanOrEqual(42);
+	await open(page, '/forms/select');
+	await page.locator('main').getByRole('combobox').first().tap();
+	const option = page.getByRole('option').first();
+	await expect(option).toBeVisible();
+	expect(await height(option)).toBeGreaterThanOrEqual(42);
+	await context.close();
 });

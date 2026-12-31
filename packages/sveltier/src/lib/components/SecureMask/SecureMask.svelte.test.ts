@@ -51,6 +51,15 @@ describe('SecureMask', () => {
 		expect(mask().textContent).not.toContain(SECRET);
 	});
 
+	it('strikes the eye through while the value shows, and draws the stroke in between', async () => {
+		await render(SecureMaskHarness, { toggle: true });
+		const slash = () => mask().querySelector('.sv-secure-mask__slash')!;
+		expect(getComputedStyle(slash()).transform).toBe('matrix(0, 0, 0, 0, 0, 0)');
+		await toggle().click();
+		expect(slash().getAnimations().length).toBeGreaterThan(0);
+		await expect.poll(() => getComputedStyle(slash()).transform).toBe('none');
+	});
+
 	it('colours its button with color, such as the on- colour of a filled card', async () => {
 		await render(SecureMaskHarness, { toggle: true, color: 'on-primary' });
 		await expect.element(toggle()).toHaveClass(/sv-color-on-primary/);

@@ -51,6 +51,25 @@
 		background-color: color-mix(in oklch, currentColor var(--sv-state-press), transparent);
 	}
 
+	/* A press deepens the highlight by φ; under a finger, which has none, it is the first sign. */
+	.sv-menu__item:where(:not(:disabled, [aria-disabled='true'])):active {
+		background-color: color-mix(
+			in oklch,
+			currentColor calc(var(--sv-state-press) * 1.618),
+			transparent
+		);
+	}
+
+	/* Rows a finger can hit, as tall as a control whatever the density. */
+	@media (pointer: coarse) {
+		.sv-menu__item {
+			min-block-size: max(
+				var(--sv-control-md),
+				var(--sv-size-row, var(--sv-control-sm)) * var(--sv-density)
+			);
+		}
+	}
+
 	/* Forced colours replace the background that marks the focused item. */
 	@media (forced-colors: active) {
 		.sv-menu__item:focus {
