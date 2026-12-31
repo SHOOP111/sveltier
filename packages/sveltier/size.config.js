@@ -325,10 +325,11 @@ export default [
 		external: [/\/core\//]
 	},
 	{
-		// Its own code with the label row it shares with Checkbox; the validation is measured apart.
+		// Its own code with the label row it shares with Checkbox, and the track drawn in the system
+		// colours when colours are forced (0.1 KB). The validation is measured apart.
 		name: 'Switch',
 		code: "export { Switch } from '@sveltier/ui';",
-		limit: '2.7 KB',
+		limit: '2.75 KB',
 		external: [/\/core\//]
 	},
 	{
