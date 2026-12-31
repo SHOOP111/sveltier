@@ -72,6 +72,7 @@
 		<SegmentedControl
 			aria-label="Density"
 			size="sm"
+			wrap
 			options={[
 				{ value: 'dense', label: 'Dense' },
 				{ value: 'compact', label: 'Compact' },
