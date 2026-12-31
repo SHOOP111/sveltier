@@ -68,7 +68,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	test(`an open command palette has no axe violations (${colorScheme})`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 		await open(page, '/overlays/command-palette');
-		await page.getByRole('button', { name: /Search/ }).click();
+		await page
+			.getByRole('main')
+			.getByRole('button', { name: /Search/ })
+			.click();
 		await expect(page.getByRole('dialog', { name: 'Go to' })).toBeVisible();
 		expect(await violations(page)).toEqual([]);
 	});

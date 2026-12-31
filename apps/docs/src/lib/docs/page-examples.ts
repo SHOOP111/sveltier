@@ -25,18 +25,31 @@ export interface PageExample {
 	code: string;
 }
 
-const text = (html: string) =>
+const ENTITIES: Record<string, string> = { lt: '<', gt: '>', amp: '&', lbrace: '{', rbrace: '}' };
+
+/** The text of a piece of markup, on one line. */
+export const text = (html: string) =>
 	html
 		.replace(/<[^>]+>/g, '')
+		.replace(/&(lt|gt|amp|lbrace|rbrace);/g, (_, name: string) => ENTITIES[name]!)
 		.replace(/\s+/g, ' ')
 		.trim();
 const attribute = (tag: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
 
+/** The source of the page at a docs path, a page of its own or one of a `[parameter]` route. */
+export function pageSource(path: string): string | undefined {
+	const at = (route: string) =>
+		Object.entries(PAGES).find(([file]) => file.endsWith(`)/${route}/+page.svelte`))?.[1];
+	const parent = path.split('/').slice(0, -1).join('/');
+	const dynamic = Object.entries(PAGES).find(
+		([file]) => parent && file.includes(`)/${parent}/[`) && file.endsWith(']/+page.svelte')
+	)?.[1];
+	return at(path) ?? dynamic;
+}
+
 /** The samples of the page at a docs path, in page order, with the section each is in. */
 export function pageExamples(path: string): PageExample[] {
-	const source = Object.entries(PAGES).find(([file]) =>
-		file.endsWith(`)/${path}/+page.svelte`)
-	)?.[1];
+	const source = pageSource(path);
 	if (!source) return [];
 	const examples: PageExample[] = [];
 	let section = '';
