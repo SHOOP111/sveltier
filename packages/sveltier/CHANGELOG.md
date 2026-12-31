@@ -1,5 +1,20 @@
 # @sveltier/ui
 
+## 1.2.4
+
+### Patch Changes
+
+- baa03c3: The close buttons of `Chip` and `Alert` take a press from the space around them, not only on the cross, so they are easier to hit with a finger. They look the same.
+- baa03c3: In forced colours (Windows contrast themes), `OtpInput` no longer paints the code a second time over its first boxes, and a loading `Button` shows its spinner alone, without the label under it.
+- 3ddad66: `Menu`, `ContextMenu`, `Select` and `Combobox` show and go at once when they are opened from the keyboard. Under the pointer they still grow out of what was pressed.
+- 987215c: `llms.txt` names the agent skills for any Svelte 5 app and the command that installs them.
+- e3c86bf: `Select` opens from anywhere in its box: a press on its arrow, its icon or its edges only focused it. So do `Combobox` at its edges, and `NativeSelect` at its edges and, where the browser lets a page open the list, on the icon before it.
+- baa03c3: `Popover` shows the focus ring when it takes focus itself: opened from the keyboard, with nothing inside that can be focused.
+- 189f609: The README says what its figures are measured against: plain Svelte and CSS, with no UI library.
+- c06b6c5: In forced colours (Windows contrast themes), `Switch` keeps a visible track: outlined when off, filled with the highlight colour when on, with a thumb that stands out from both.
+- 3ddad66: A row of `Tabs` that scrolls fades at an end that hides more tabs, in browsers with scroll-driven animations (Chromium and Safari 26), and brings the selected tab in whole, in every browser.
+- 3ddad66: Rows of `Menu`, `ContextMenu`, `Select` and `Combobox` are as tall as a control on a touch screen, and show a press. `Tabs` and `SegmentedControl` give under a press as a `Button` does. A `PinPad` key no longer shrinks under reduced motion, and the eye of `SecureMask` draws its slash instead of swapping it in.
+
 ## 1.2.3
 
 ### Patch Changes
