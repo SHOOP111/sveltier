@@ -25,4 +25,15 @@
 	.sv-secure-mask__toggle {
 		flex: none;
 	}
+
+	/* The slash runs out of its top corner, in the icon's own units, and back into it. */
+	.sv-secure-mask__slash {
+		transform: scale(0);
+		transform-origin: 3px 3px;
+		transition: transform var(--sv-duration-fast) var(--sv-ease);
+	}
+
+	[aria-pressed='true'] > svg > .sv-secure-mask__slash {
+		transform: none;
+	}
 }

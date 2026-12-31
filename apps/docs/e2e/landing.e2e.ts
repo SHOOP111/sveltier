@@ -215,3 +215,14 @@ test('the inbox example opens, archives and undoes', async ({ page }) => {
 		.click();
 	await expect(messages.getByRole('button', { name: /Sara Haddad/ })).toBeVisible();
 });
+
+test('the example tabs stay on a phone and scroll to the last one', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 700 });
+	await example(page, 'Settings');
+	const list = page.getByRole('tablist', { name: 'Example apps' });
+	const right = (box: { x: number; width: number } | null) => box!.x + box!.width;
+	expect(right(await list.boundingBox())).toBeLessThanOrEqual(320);
+	await expect
+		.poll(async () => right(await list.getByRole('tab', { name: 'Settings' }).boundingBox()))
+		.toBeLessThanOrEqual(320);
+});

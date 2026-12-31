@@ -46,7 +46,13 @@
 	let point = $state<ContextPoint>({ x: 0, below: 0, above: 0 });
 	let opener: HTMLElement | null = null;
 
-	function show(element: HTMLElement, at: ContextPoint) {
+	// From the keyboard it shows and goes at once, for that opening only.
+	let instant = false;
+	$effect(() => {
+		if (!open) instant = false;
+	});
+
+	function show(element: HTMLElement, at: ContextPoint, keyed: boolean) {
 		onopen?.(element);
 		// Focus goes back to what had it, else to the element itself where it takes focus: a press
 		// does not focus a button in Safari, and the menu may hold focus when it opens again.
@@ -58,6 +64,7 @@
 					? element
 					: null;
 		point = at;
+		if (!open) instant = keyed;
 		// Already open, where a press did not take focus out of it (Safari does not focus a
 		// pressed button): it moves, and its first item takes focus again.
 		if (open && ref) {
@@ -83,14 +90,15 @@
 			const keyed = event.clientX === 0 && event.clientY === 0;
 			show(
 				element,
-				keyed ? under(element) : { x: event.clientX, below: event.clientY, above: event.clientY }
+				keyed ? under(element) : { x: event.clientX, below: event.clientY, above: event.clientY },
+				keyed
 			);
 		},
 		onkeydown: (event) => {
 			if (event.defaultPrevented) return;
 			if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return;
 			event.preventDefault();
-			show(event.currentTarget, under(event.currentTarget));
+			show(event.currentTarget, under(event.currentTarget), true);
 		}
 	};
 
@@ -142,6 +150,7 @@
 	class={['sv-menu', 'sv-context-menu', sharedClasses(p, 'ContextMenu'), className]}
 	{place}
 	source={() => ({ x: point.x, y: point.below })}
+	instant={() => instant}
 	inside={() => []}
 	{close}
 	{choose}

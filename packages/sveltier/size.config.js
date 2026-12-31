@@ -336,10 +336,11 @@ export default [
 		// let the Tabs fill the height they are given, and the underline that slides over from the
 		// old tab with the theme's timing (0.3 KB). Tabs with href render a navigation of links
 		// instead, in the same row and underline (0.15 KB). The theme's timing it reads holds the
-		// slower and loop periods too (0.02 KB).
+		// slower and loop periods too (0.02 KB). A row that scrolls fades at the ends that hide more
+		// tabs and brings the chosen one in whole, and a tab gives under a press (0.4 KB).
 		name: 'Tabs',
 		code: "export { Tabs } from '@sveltier/ui';",
-		limit: '3.25 KB',
+		limit: '3.7 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -401,11 +402,12 @@ export default [
 	{
 		// Its own code and the list it shares with Combobox: the keys of the APG select-only
 		// combobox, typeahead on the labels and groups (3.7 KB of JS), and their CSS (0.95 KB).
-		// On a phone the list spans the window down to the keyboard (0.3 KB). The Field, the
+		// On a phone the list spans the window down to the keyboard (0.3 KB). It opens at once from
+		// the keyboard, and has taller rows on touch and a press on each (0.05 KB). The Field, the
 		// placement, the layer stack and the motion are measured apart.
 		name: 'Select',
 		code: "export { Select } from '@sveltier/ui';",
-		limit: '5.15 KB',
+		limit: '5.25 KB',
 		external: [/\/core\//, /\/components\/Field\//, /\/primitives\//]
 	},
 	{
@@ -458,10 +460,12 @@ export default [
 		// Its own code and the list it shares with Select: filtering without case or diacritics,
 		// the keys of the APG combobox with list autocomplete, the IME guard, and the chosen label
 		// selected on focus so typing replaces it, and on a phone the list across the window down to
-		// the keyboard. The Field, the placement, the layer stack and the motion are measured apart.
+		// the keyboard. It opens at once from the keyboard, and has taller rows on touch and a press
+		// on each (0.05 KB). The Field, the placement, the layer stack and the motion are measured
+		// apart.
 		name: 'Combobox',
 		code: "export { Combobox } from '@sveltier/ui';",
-		limit: '5.15 KB',
+		limit: '5.25 KB',
 		external: [/\/core\//, /\/components\/Field\//, /\/primitives\//]
 	},
 	{
@@ -525,11 +529,11 @@ export default [
 		external: [/\/core\//]
 	},
 	{
-		// Its own code: the mask, its timer, the eye and its CSS. The Button is measured in its
-		// own entry.
+		// Its own code: the mask, its timer, the eye whose slash is drawn, and its CSS. The Button is
+		// measured in its own entry.
 		name: 'SecureMask',
 		code: "export { SecureMask } from '@sveltier/ui';",
-		limit: '1.6 KB',
+		limit: '1.65 KB',
 		external: [/\/core\//, /\/components\/Button\//]
 	},
 	{
@@ -565,19 +569,20 @@ export default [
 		// component, shortcut, the tick and role of a checked item, and rows that are links with
 		// their own click and Space), the trigger's arrow keys,
 		// choosing and closing, and 0.9 KB of CSS. Roving focus, typeahead, placement, the layer
-		// stack and the motion are primitives, measured apart.
+		// stack and the motion are primitives, measured apart. It opens at once from the keyboard,
+		// and has taller rows on touch and a press on each (0.11 KB).
 		name: 'Menu',
 		code: "export { Menu } from '@sveltier/ui';",
-		limit: '3.6 KB',
+		limit: '3.75 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
-		// Menu's panel and CSS, which it shares (about 3.4 KB with them), and its own code: where
+		// Menu's panel and CSS, which it shares (about 3.5 KB with them), and its own code: where
 		// it opens, kept in the viewport, the right click and the keys on its targets, choosing and
 		// closing.
 		name: 'ContextMenu',
 		code: "export { ContextMenu } from '@sveltier/ui';",
-		limit: '3.85 KB',
+		limit: '4 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -687,10 +692,11 @@ export default [
 		// goes in a block, 0.1 KB; a whole row pressed, 0.5 KB; the slower and loop durations of
 		// the theme, 0.02 KB; a dialog that keeps to the window and scrolls inside it, 0.01 KB; a
 		// Select's list no taller than the room beside its field when the window is short, 0.2 KB;
-		// a loading Button in forced colours, 0.05 KB.
+		// a loading Button in forced colours, 0.05 KB; a Select's list at once from the keyboard, with
+		// taller rows on touch, 0.04 KB.
 		name: 'typical app (UIProvider, monolith, Button, TextField, Select, Table, Dialog, toasts)',
 		code: "export { UIProvider, Button, TextField, Select, Table, Dialog, useToast } from '@sveltier/ui';\nexport { monolith } from '@sveltier/ui/themes/monolith';",
 		external: [/fallback\.js$/, /\/core\/toast\/ToastOutlet/],
-		limit: '25.8 KB'
+		limit: '25.85 KB'
 	}
 ];

@@ -10,13 +10,15 @@ for (const path of PAGES) {
 			await page.goto(path);
 			await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'system');
 			// Contrast is judged on what a reader sees once things settle: an entrance fade that is
-			// half way through would read as low contrast. Endless animations are left running.
+			// half way through would read as low contrast. Endless animations are left running, and so
+			// are those a scroll position drives, which never end.
 			await page.waitForFunction(() =>
 				document
 					.getAnimations()
 					.every(
 						(animation) =>
 							animation.playState !== 'running' ||
+							animation.timeline !== document.timeline ||
 							animation.effect?.getTiming().iterations === Infinity
 					)
 			);

@@ -50,8 +50,15 @@
 
 	// Which item takes focus as the menu opens: the last after ArrowUp, else the first.
 	let from = $state<'first' | 'last'>('first');
-	function show(start: 'first' | 'last') {
+	// From the keyboard it shows and goes at once: whoever works there opens it often, and is
+	// already on their way to an item. It holds for one opening, as the app may open the next.
+	let instant = false;
+	$effect(() => {
+		if (!open) instant = false;
+	});
+	function show(start: 'first' | 'last', keyed: boolean) {
 		from = start;
+		if (!open) instant = keyed;
 		// Already open: the arrow keys on the control still move into it.
 		if (open && ref) {
 			const enabled = ref.querySelectorAll<HTMLElement>(ENABLED);
@@ -65,11 +72,12 @@
 		'aria-haspopup': 'menu',
 		'aria-expanded': open,
 		'aria-controls': open ? id : undefined,
-		onclick: () => (open ? close('action') : show('first')),
+		// Enter and Space click with no pointer, so with a detail of 0.
+		onclick: (event) => (open ? close('action') : show('first', event.detail === 0)),
 		onkeydown: (event) => {
 			if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
 			event.preventDefault();
-			show(event.key === 'ArrowUp' ? 'last' : 'first');
+			show(event.key === 'ArrowUp' ? 'last' : 'first', true);
 		},
 		[ANCHOR]: capture
 	});
@@ -104,6 +112,7 @@
 	class={['sv-menu', sharedClasses(p, 'Menu'), className]}
 	place={anchored({ anchor, side, align })}
 	source={() => anchor}
+	instant={() => instant}
 	inside={() => [anchor]}
 	{close}
 	{choose}

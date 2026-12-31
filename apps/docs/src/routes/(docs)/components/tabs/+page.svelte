@@ -15,7 +15,8 @@
 	<h2 id="usage">Usage</h2>
 	<p>
 		Give the tabs as <code>items</code>, bind the <code>value</code>, and render the selected tab's
-		content in the <code>panel</code> snippet, which receives that item. A long row of tabs scrolls.
+		content in the <code>panel</code> snippet, which receives that item. A long row of tabs scrolls,
+		fades at an end that hides more of them, and brings the chosen tab in whole.
 		<code>grow</code> shares the width equally. Choosing a tab slides the underline over from the tab
 		that was selected.
 	</p>

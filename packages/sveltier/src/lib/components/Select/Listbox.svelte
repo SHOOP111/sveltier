@@ -20,6 +20,7 @@
 		option,
 		empty,
 		height,
+		instant,
 		onpick,
 		onhover,
 		onclose
@@ -38,6 +39,8 @@
 		empty: string;
 		/** The most height of the list, a CSS length; the stylesheet's when not given. */
 		height?: string;
+		/** Whether it shows and goes at once, as it does from the keyboard. */
+		instant: boolean;
 		onpick: (index: number) => void;
 		onhover: (index: number) => void;
 		onclose: (reason: DismissReason) => void;
@@ -145,7 +148,7 @@
 	{@attach phone ? hang : anchored({ anchor })}
 	{@attach dismissable({ ondismiss: onclose, inside: () => [anchor] })}
 	{@attach enter}
-	transition:grow={{ from: () => anchor }}
+	transition:grow={{ from: () => anchor, duration: instant ? 0 : undefined }}
 >
 	{#each runs as run, r (r)}
 		{#if run.group === undefined}

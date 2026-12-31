@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { Button, Icon, ThemeProvider } from '@sveltier/ui';
 	import { pageHref } from '#lib/docs/href.js';
+	import SwapIcon from '#lib/docs/SwapIcon.svelte';
 	import AgentReplay from './AgentReplay.svelte';
 	import './hero.css';
 
@@ -75,7 +76,7 @@
 					aria-label={copied ? 'Copied' : 'Copy the install command'}
 					onclick={copy}
 				>
-					<Icon path={copied ? CHECK : COPY} size="xs" />
+					<SwapIcon path={COPY} done={CHECK} on={copied} size="xs" />
 				</button>
 			</div>
 			<p class="hero__agents">

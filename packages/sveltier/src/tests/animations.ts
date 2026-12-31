@@ -4,9 +4,13 @@ import { expect } from 'vitest';
 
 export type Frame = Record<string, string | number | null | undefined>;
 
-/** Animations from script, not the CSS transitions of hover and focus. */
+/** Animations from script, not the stylesheets' transitions and keyframes. */
 export const scripted = (): Animation[] =>
-	document.getAnimations().filter((animation) => !(animation instanceof CSSTransition));
+	document
+		.getAnimations()
+		.filter(
+			(animation) => !(animation instanceof CSSTransition || animation instanceof CSSAnimation)
+		);
 
 /**
  * The first frame of the element's running animation (or of its pseudo-element's), returned once

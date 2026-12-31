@@ -72,6 +72,8 @@
 	const chosen = $derived(ordered.find((item) => item.value === value));
 	let open = $state(false);
 	let active = $state(-1);
+	// From the keyboard the list shows and goes at once; under the pointer it grows.
+	let instant = $state(false);
 	// Whether the user has typed since a value was chosen. Until then the field shows the chosen
 	// label and the list every item, not only those matching that label.
 	let typed = $state(false);
@@ -113,10 +115,11 @@
 	};
 
 	// Opening points at the chosen option, else the first (or, going up, the last) one.
-	function show(end: 'first' | 'last' = 'first') {
+	function show(end: 'first' | 'last', keyed: boolean) {
 		if (inert) return;
 		const index = shown.findIndex((item) => item.value === value);
 		active = index >= 0 ? index : edge(shown, end);
+		instant = keyed;
 		open = true;
 	}
 
@@ -141,14 +144,15 @@
 		typed = true;
 		query = event.currentTarget.value;
 		active = edge(shown, 'first');
+		if (!open) instant = true;
 		open = true;
 	}
 
 	function keydown(event: KeyboardEvent) {
 		if (inert || event.defaultPrevented) return;
 		const moves: Record<string, (() => void) | undefined> = {
-			ArrowDown: () => (open ? (active = moveBy(shown, active, 1)) : show('first')),
-			ArrowUp: () => (open ? (active = moveBy(shown, active, -1)) : show('last')),
+			ArrowDown: () => (open ? (active = moveBy(shown, active, 1)) : show('first', true)),
+			ArrowUp: () => (open ? (active = moveBy(shown, active, -1)) : show('last', true)),
 			PageDown: open ? () => (active = moveBy(shown, active, 10)) : undefined,
 			PageUp: open ? () => (active = moveBy(shown, active, -10)) : undefined,
 			// Enter while an input method composes a word (Vietnamese, Japanese) confirms the word.
@@ -187,7 +191,7 @@
 
 	function toggle() {
 		if (open) open = false;
-		else show();
+		else show('first', false);
 	}
 
 	// Coming to the field selects the chosen label, so what is typed replaces it, as in an address
@@ -280,6 +284,7 @@
 		{option}
 		empty={loading ? locale.t('loading') : locale.t('noMatches')}
 		height={listHeight}
+		{instant}
 		onpick={choose}
 		onhover={(index) => (active = index)}
 		onclose={() => (open = false)}

@@ -21,6 +21,8 @@
 /* The bench: controls over a tab strip over the running app. */
 .examples__bench {
 	display: grid;
+	/* No wider than the page, so the theme packs and the tabs scroll inside it on a phone. */
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--sv-space-21);
 	padding: var(--sv-space-13);
 	border: var(--sv-hairline) solid var(--sv-color-border-soft);

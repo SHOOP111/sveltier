@@ -64,6 +64,8 @@
 	const inert = $derived(p.disabled || readonly);
 	let open = $state(false);
 	let active = $state(-1);
+	// From the keyboard the list shows and goes at once; under the pointer it grows.
+	let instant = $state(false);
 
 	const field = createField<T | null>({
 		value: () => value ?? null,
@@ -102,9 +104,10 @@
 		return index >= 0 ? index : edge(ordered, 'first');
 	};
 
-	function show(at: number) {
+	function show(at: number, keyed = true) {
 		if (inert) return;
 		active = at;
+		instant = keyed;
 		open = true;
 	}
 
@@ -221,7 +224,7 @@
 			aria-required={isRequired || undefined}
 			aria-disabled={isDisabled || undefined}
 			aria-readonly={isReadonly || undefined}
-			onclick={() => (open ? (open = false) : show(start()))}
+			onclick={(event) => (open ? (open = false) : show(start(), event.detail === 0))}
 			onkeydown={keydown}
 			{@attach findBox}
 		>
@@ -247,6 +250,7 @@
 		{option}
 		empty={locale.t('noMatches')}
 		height={listHeight}
+		{instant}
 		onpick={choose}
 		onhover={(index) => (active = index)}
 		onclose={() => (open = false)}

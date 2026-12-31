@@ -88,10 +88,6 @@
 		max-block-size: min(var(--sv-listbox-height, 100dvh), var(--sv-listbox-room, 61.8dvh));
 	}
 
-	.sv-listbox--phone .sv-listbox__option {
-		min-block-size: var(--sv-control-md);
-	}
-
 	/* An option: a check where the chosen one is, then its label and description. */
 	.sv-listbox__option {
 		display: flex;
@@ -107,6 +103,26 @@
 
 	.sv-listbox__option[aria-selected='true'] {
 		background-color: color-mix(in oklch, currentColor var(--sv-state-press), transparent);
+	}
+
+	/* A press deepens the highlight by φ; under a finger, which has none, it is the first sign. */
+	.sv-listbox__option:where(:not([aria-disabled='true'])):active {
+		background-color: color-mix(
+			in oklch,
+			currentColor calc(var(--sv-state-press) * 1.618),
+			transparent
+		);
+	}
+
+	/* Rows a finger can hit: on a phone, and on any touch screen. */
+	.sv-listbox--phone .sv-listbox__option {
+		min-block-size: var(--sv-control-md);
+	}
+
+	@media (pointer: coarse) {
+		.sv-listbox__option {
+			min-block-size: var(--sv-control-md);
+		}
 	}
 
 	.sv-listbox__option[aria-disabled='true'] {

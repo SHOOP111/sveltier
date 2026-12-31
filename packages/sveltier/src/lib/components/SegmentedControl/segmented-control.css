@@ -83,6 +83,13 @@
 		white-space: nowrap;
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
+		transition: transform var(--sv-duration-fast) var(--sv-ease);
+	}
+
+	/* A press gives, as a Button does, and lights the label of an option not chosen yet. */
+	.sv-segmented__option:where(:enabled):active {
+		color: var(--sv-color-text);
+		transform: scale(var(--sv-press-scale));
 	}
 
 	.sv-segmented__option[aria-checked='true'] {
