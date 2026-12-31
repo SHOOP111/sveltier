@@ -7,6 +7,7 @@
 	import type { Rule } from '../../core/form/types.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import Field from '../Field/Field.svelte';
+	import { pressesBox } from '../Field/press.js';
 	import './native-select.css';
 	import type { NativeSelectDefaults, NativeSelectProps } from './types.js';
 
@@ -71,6 +72,17 @@
 		onchange?.(value ?? null);
 	}
 
+	// The select fills the box, so a press opens it natively, all but on what comes before it.
+	// That one opens where the browser has showPicker(), and focuses the select elsewhere.
+	function press(event: MouseEvent) {
+		if (!ref || p.disabled || event.target === ref || !pressesBox(event, ref)) return;
+		try {
+			ref.showPicker?.();
+		} catch {
+			// A frame from another site may not open it: the press has focused it, and keys do.
+		}
+	}
+
 	// Leaving means focus went outside the field.
 	function leave(event: FocusEvent) {
 		const root = event.currentTarget as HTMLElement;
@@ -94,6 +106,7 @@
 	{style}
 	oninput={field.changed}
 	onchange={chose}
+	onclick={press}
 	onfocusout={leave}
 >
 	{#snippet children(attributes)}

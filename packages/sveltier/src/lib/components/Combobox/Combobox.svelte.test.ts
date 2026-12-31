@@ -1,3 +1,4 @@
+import { createRawSnippet } from 'svelte';
 import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
@@ -16,7 +17,40 @@ const active = () => {
 };
 const value = () => page.getByTestId('value');
 
+/** Where a press on the field's box may land: x from the start edge, or from the end if negative. */
+const pressAt = async (x: number) => {
+	const box = document.querySelector<HTMLElement>('.sv-field__box')!;
+	const { width, height } = box.getBoundingClientRect();
+	const position = { x: x < 0 ? width + x : x, y: height / 2 };
+	await page.elementLocator(box).click({ position });
+};
+const icon = createRawSnippet(() => ({ render: () => '<svg width="16" height="16"></svg>' }));
+const clear = createRawSnippet(() => ({ render: () => '<button type="button">Clear</button>' }));
+
 describe('Combobox', () => {
+	it('opens and closes from anywhere in its box, but not from a button of the app in it', async () => {
+		await render(ComboboxHarness, { prepend: icon, append: clear });
+		// The start edge, the icon, the text, the arrow and the end edge.
+		for (const x of [3, 20, 90, -20, -3]) {
+			await pressAt(x);
+			await expect.element(combobox()).toHaveAttribute('aria-expanded', 'true');
+			await expect.element(combobox()).toHaveFocus();
+			await pressAt(x);
+			await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+		}
+		await page.getByRole('button', { name: 'Clear' }).click();
+		await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	it('stays closed under a press on its edge while disabled or read-only', async () => {
+		const screen = await render(ComboboxHarness, { disabled: true });
+		await pressAt(-3);
+		await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+		await screen.rerender({ disabled: false, readonly: true });
+		await pressAt(-3);
+		await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+	});
+
 	it('filters as the user types, ignoring case and diacritics, and points at the first match', async () => {
 		await render(ComboboxHarness, {});
 		await combobox().fill('ha noi');
