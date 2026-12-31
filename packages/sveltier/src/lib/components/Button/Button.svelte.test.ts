@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import ButtonHarness from '../../../tests/fixtures/ButtonHarness.svelte';
 
@@ -71,6 +71,30 @@ describe('Button', () => {
 		expect(onclick).not.toHaveBeenCalled();
 		expect(onsubmit).not.toHaveBeenCalled();
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'shows its spinner in place of the label in forced colours',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				await render(ButtonHarness, { loading: true, variant: 'flat' });
+				const spinner = getComputedStyle(element().querySelector('.sv-button__loader')!);
+				expect(style().color).toBe('rgba(0, 0, 0, 0)');
+				expect(spinner.borderRightColor).toBe('rgba(0, 0, 0, 0)');
+				expect(spinner.borderTopColor).toBe(paint('ButtonText'));
+				expect(style().boxShadow).toBe('none');
+				// The ring too keeps to the user's colours, on whatever background they chose.
+				await userEvent.keyboard('{Tab}');
+				await expect.element(button()).toHaveFocus();
+				expect(style().outlineColor).toBe(paint('Highlight'));
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 
 	it('keeps the width of its label while loading', async () => {
 		const screen = await render(ButtonHarness, {});

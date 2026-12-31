@@ -93,6 +93,15 @@
 		cursor: pointer;
 	}
 
+	/* A press lands on it anywhere at the chip's end, from the label on, and over 24px at least. */
+	.sv-chip__close::after {
+		content: '';
+		position: absolute;
+		inset-block: calc((1.618em - max(1.5rem, var(--sv-size-height) * var(--sv-density))) / 2);
+		inset-inline: calc(var(--sv-size-text) * -0.382)
+			min(-0.191em, 0.382em - var(--sv-size-height) * var(--sv-density) * 0.382);
+	}
+
 	.sv-chip__close svg {
 		inline-size: 1em;
 		block-size: 1em;

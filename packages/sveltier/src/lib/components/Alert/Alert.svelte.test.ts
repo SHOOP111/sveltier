@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import AlertHarness from '../../../tests/fixtures/AlertHarness.svelte';
+import { pressTarget } from '../../../tests/press-target.js';
 
 const alert = () => page.getByTestId('alert').query() as HTMLElement | null;
 const icon = () => alert()?.querySelector('.sv-alert__icon svg');
@@ -52,6 +53,22 @@ describe('Alert', () => {
 		await expect.poll(alert).toBeNull();
 		expect(onclose).toHaveBeenCalledOnce();
 		expect(page.getByTestId('open').element().textContent).toBe('false');
+	});
+
+	it('takes a press beside its close button, within the alert', async () => {
+		const screen = await render(AlertHarness, { closable: true });
+		const close = page.getByRole('button', { name: 'Close' }).element();
+		const target = pressTarget(close);
+		expect(target.width).toBeGreaterThanOrEqual(44);
+		expect(target.height).toBeGreaterThanOrEqual(34);
+		// At every density it stops at the message, whose end may be a link or an action.
+		for (const density of ['dense', 'comfortable'] as const) {
+			await screen.rerender({ density });
+			const content = alert()!.querySelector('.sv-alert__content')!.getBoundingClientRect();
+			const button = close.getBoundingClientRect();
+			const last = document.elementFromPoint(content.right - 1, button.top + button.height / 2);
+			expect(close.contains(last)).toBe(false);
+		}
 	});
 
 	it('names its close button', async () => {

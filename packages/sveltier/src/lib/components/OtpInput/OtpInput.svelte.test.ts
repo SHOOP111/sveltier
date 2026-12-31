@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import OtpInputHarness from '../../../tests/fixtures/OtpInputHarness.svelte';
 
@@ -23,6 +23,25 @@ describe('OtpInput', () => {
 		expect(boxes()).toHaveLength(6);
 		expect(boxes().every((box) => box.getAttribute('aria-hidden') === 'true')).toBe(true);
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'keeps the text of its input hidden behind the boxes in forced colours',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				await render(OtpInputHarness);
+				await textbox().click();
+				await userEvent.keyboard('48');
+				expect(drawn()).toBe('48____');
+				expect(getComputedStyle(input()).color).toBe('rgba(0, 0, 0, 0)');
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 
 	it('fills a box per digit typed, drops other characters, and binds the code', async () => {
 		await render(OtpInputHarness);

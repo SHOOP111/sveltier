@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import ChipHarness from '../../../tests/fixtures/ChipHarness.svelte';
 import ChipHintHarness from '../../../tests/fixtures/ChipHintHarness.svelte';
 import ChipOwnedHarness from '../../../tests/fixtures/ChipOwnedHarness.svelte';
+import { pressTarget } from '../../../tests/press-target.js';
 
 const chip = () => page.getByTestId('chip').element() as HTMLElement;
 const state = () => page.getByTestId('state').element().textContent;
@@ -112,6 +113,25 @@ describe('Chip', () => {
 		expect(chip().hasAttribute('href')).toBe(false);
 		expect(chip().getAttribute('aria-disabled')).toBe('true');
 	});
+
+	it.each([
+		{ size: 'sm', density: 'default', height: 32 },
+		{ size: 'xl', density: 'default', height: 66 },
+		{ size: 'xs', density: 'dense', height: 23.5 }
+	] as const)(
+		'closes from a press anywhere at its end, $size and $density',
+		async ({ size, density, height }) => {
+			await render(ChipHarness, { closable: true, size, density });
+			const close = page.getByRole('button', { name: 'Close' }).element();
+			const target = pressTarget(close);
+			expect(target.height).toBeGreaterThanOrEqual(height);
+			expect(target.width).toBeGreaterThanOrEqual(23.5);
+			// The label keeps its own presses: text to select, not a way to remove the chip.
+			const label = chip().querySelector('.sv-chip__label')!.getBoundingClientRect();
+			const last = document.elementFromPoint(label.right - 1, label.top + label.height / 2);
+			expect(close.contains(last)).toBe(false);
+		}
+	);
 
 	it('has a close button that calls onclose, named for what it removes', async () => {
 		const onclose = vi.fn();

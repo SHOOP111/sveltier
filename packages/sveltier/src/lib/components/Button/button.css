@@ -130,6 +130,18 @@
 		cursor: wait;
 	}
 
+	/* Forced colours would paint the label and close the ring: the button takes theirs itself. */
+	@media (forced-colors: active) {
+		.sv-button.sv-button--loading {
+			--sv-variant-bg: ButtonFace;
+			--sv-variant-fg: ButtonText;
+			--sv-variant-border: ButtonText;
+			outline-color: Highlight;
+			box-shadow: none;
+			forced-color-adjust: none;
+		}
+	}
+
 	.sv-button__loader {
 		position: absolute;
 		inset: 0;
