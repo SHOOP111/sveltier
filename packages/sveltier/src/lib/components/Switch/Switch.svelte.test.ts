@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SwitchHarness from '../../../tests/fixtures/SwitchHarness.svelte';
 import RefusedChoices from '../../../tests/fixtures/RefusedChoices.svelte';
@@ -84,6 +84,29 @@ describe('Switch', () => {
 		await page.getByRole('button', { name: 'Reset' }).click();
 		await expect.element(shown('checked')).toHaveTextContent('true');
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'draws the track and the thumb in forced colours, on and off',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				const screen = await render(SwitchHarness);
+				expect(getComputedStyle(track()).borderTopColor).not.toBe('rgba(0, 0, 0, 0)');
+				expect(getComputedStyle(thumb()).borderTopColor).not.toBe('rgba(0, 0, 0, 0)');
+				await screen.rerender({ checked: true });
+				const fill = getComputedStyle(track(), '::before').backgroundColor;
+				// The fill is the highlight colour, not the page background the track sits on,
+				// and the thumb is drawn in the colour that goes on top of it.
+				expect(fill).not.toBe(getComputedStyle(track()).backgroundColor);
+				expect(getComputedStyle(thumb()).backgroundColor).not.toBe(fill);
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 
 	it('cannot be toggled while disabled', async () => {
 		await render(SwitchHarness, { disabled: true });

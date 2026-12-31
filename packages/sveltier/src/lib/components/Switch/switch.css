@@ -117,4 +117,47 @@
 	.sv-choice--invalid > .sv-choice__row .sv-switch__track {
 		background-color: var(--sv-color-error);
 	}
+
+	/*
+	 * Forced colours drop the fills, so the track is drawn with the system colours instead:
+	 * an outlined track when off, a Highlight track when on, and a thumb that stands out
+	 * from both. The hover layer goes, as it would only wash the track out.
+	 */
+	@media (forced-colors: active) {
+		.sv-switch__track {
+			border-color: ButtonText;
+			background-color: Canvas;
+		}
+
+		.sv-switch__track::after {
+			background-color: transparent;
+		}
+
+		.sv-switch__thumb {
+			border-color: ButtonText;
+			background-color: Canvas;
+		}
+
+		.sv-switch__input:checked + .sv-switch__track::before {
+			background-color: Highlight;
+		}
+
+		.sv-switch__input:checked + .sv-switch__track .sv-switch__thumb {
+			border-color: HighlightText;
+			background-color: HighlightText;
+		}
+
+		.sv-switch__input:disabled + .sv-switch__track,
+		.sv-switch__input:disabled + .sv-switch__track .sv-switch__thumb {
+			border-color: GrayText;
+		}
+
+		.sv-switch__input:checked:disabled + .sv-switch__track::before {
+			background-color: GrayText;
+		}
+
+		.sv-switch__input:focus-visible + .sv-switch__track {
+			outline-color: Highlight;
+		}
+	}
 }
