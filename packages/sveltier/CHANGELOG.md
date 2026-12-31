@@ -1,5 +1,13 @@
 # @sveltier/ui
 
+## 1.2.3
+
+### Patch Changes
+
+- 27527c2: `anchored()` places a scrolling element that fits neither above nor below its anchor on the side with more room, no taller than the room there. In a short window, such as a phone held sideways, the lists of `Select` and `Combobox`, `Menu`, `Popover` and the date pickers are placed beside the control that opened them and scroll inside, where they ran past the window's edge or over the control.
+- 9b0c3ea: `Menu` outlines the focused item in forced colours (Windows High Contrast), so you can see which item the arrow keys move to.
+- fed0c6e: Tabs: mark the selected tab in forced colours (Windows High Contrast).
+
 ## 1.2.2
 
 ### Patch Changes
