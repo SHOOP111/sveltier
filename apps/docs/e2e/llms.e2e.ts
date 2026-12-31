@@ -28,6 +28,8 @@ test('llms.txt indexes every docs page', async ({ request }) => {
 		'- [Button](./components/button): A button, or a link that looks like one'
 	);
 	expect(text).toContain('(./llms-full.txt)');
+	expect(text).toContain('- [Agent skills](https://github.com/sveltier/skills)');
+	expect(text).toContain('`npx skills add sveltier/skills`');
 });
 
 test('llms-full.txt has every component with its props, from the types', async ({ request }) => {

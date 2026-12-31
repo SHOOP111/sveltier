@@ -6,6 +6,7 @@
 	import Logo from '#lib/brand/Logo.svelte';
 	import Hero from '#lib/landing/Hero.svelte';
 	import { reveal, spotlight } from '#lib/landing/reveal.js';
+	import Skills from '#lib/landing/Skills.svelte';
 	import Stats from '#lib/landing/Stats.svelte';
 	import { Button } from '@sveltier/ui';
 	import '#lib/landing/landing.css';
@@ -41,6 +42,7 @@
 	<Examples />
 	<div class="landing-wrap landing-body">
 		<AgentReady />
+		<Skills />
 		<section class="landing-join" aria-labelledby="join-title" data-reveal>
 			<div class="landing-join__glow" aria-hidden="true"></div>
 			<div class="hero__grid" aria-hidden="true"></div>

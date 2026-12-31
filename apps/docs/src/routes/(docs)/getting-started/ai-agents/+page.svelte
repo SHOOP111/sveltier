@@ -3,6 +3,7 @@
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
 	import { pageHref } from '#lib/docs/href.js';
+	import { SKILLS_INSTALL } from '#lib/docs/skills.js';
 
 	const TYPE_ERROR = `<Button variant="ghost">Save</Button>
 <!-- Type '"ghost"' is not assignable to type
@@ -153,11 +154,10 @@ Screenshots, to look at the pages:
 
 	<h2 id="skills">Skills for any Svelte app</h2>
 	<p>
-		For a Svelte 5 app that does not use Sveltier, the five design languages also come as agent
-		skills and plain CSS token files, at
-		<a href="https://github.com/sveltier/skills" rel="external">github.com/sveltier/skills</a>: one
-		skill to design a page from a language's tokens, one to review an interface, and one for motion.
-		In an app that has Sveltier, those skills use its components and theme packs.
+		Five <a href={resolve('getting-started/agent-skills')}>agent skills</a> teach an agent to design,
+		review and animate an interface. They work in a Svelte 5 app that does not use Sveltier, with the
+		five design languages as plain CSS token files; in an app that has Sveltier, they use its components
+		and theme packs.
 	</p>
-	<Code title="Terminal" lang="sh" code="npx skills add sveltier/skills" />
+	<Code title="Terminal" lang="sh" code={SKILLS_INSTALL} />
 </DocPage>
