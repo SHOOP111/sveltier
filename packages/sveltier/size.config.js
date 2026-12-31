@@ -381,11 +381,11 @@ export default [
 	},
 	{
 		// Its own code: the options with the placeholder and the reset target, a choice its owner
-		// refused put back, and the arrow, an inline SVG mask in the CSS. The Field and the shared
-		// validation are measured apart.
+		// refused put back, and the arrow, an inline SVG mask in the CSS. A press at an edge or on the
+		// icon before it opens it too (0.1 KB). The Field and the shared validation are measured apart.
 		name: 'NativeSelect',
 		code: "export { NativeSelect } from '@sveltier/ui';",
-		limit: '1.85 KB',
+		limit: '2 KB',
 		external: [/\/core\//, /\/components\/Field\//]
 	},
 	{
@@ -680,7 +680,7 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '94 KB'
+		limit: '94.25 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two
@@ -693,10 +693,10 @@ export default [
 		// the theme, 0.02 KB; a dialog that keeps to the window and scrolls inside it, 0.01 KB; a
 		// Select's list no taller than the room beside its field when the window is short, 0.2 KB;
 		// a loading Button in forced colours, 0.05 KB; a Select's list at once from the keyboard, with
-		// taller rows on touch, 0.04 KB.
+		// taller rows on touch, 0.04 KB; a Select opened from anywhere in its box, 0.05 KB.
 		name: 'typical app (UIProvider, monolith, Button, TextField, Select, Table, Dialog, toasts)',
 		code: "export { UIProvider, Button, TextField, Select, Table, Dialog, useToast } from '@sveltier/ui';\nexport { monolith } from '@sveltier/ui/themes/monolith';",
 		external: [/fallback\.js$/, /\/core\/toast\/ToastOutlet/],
-		limit: '25.85 KB'
+		limit: '25.95 KB'
 	}
 ];

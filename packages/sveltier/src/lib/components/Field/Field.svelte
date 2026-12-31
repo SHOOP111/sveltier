@@ -6,6 +6,7 @@
 	import { motion, rise } from '../../primitives/motion/motion.js';
 	import '../../styles/field-text.css';
 	import './field.css';
+	import { FOCUSABLE } from './press.js';
 	import { FIELD_VARIANTS, type FieldDefaults, type FieldProps } from './types.js';
 
 	let {
@@ -45,8 +46,6 @@
 
 	// A press anywhere in the box focuses the control, as a press on the label does, except on
 	// something that takes focus itself (the control, a button in `append`).
-	const FOCUSABLE = 'input, textarea, select, button, a[href], [tabindex]';
-
 	function press(event: PointerEvent) {
 		const box = event.currentTarget as HTMLElement;
 		const hit = (event.target as Element).closest(FOCUSABLE);

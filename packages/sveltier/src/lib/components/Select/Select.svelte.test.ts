@@ -1,3 +1,4 @@
+import { createRawSnippet } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
@@ -24,7 +25,53 @@ const settled = async () => {
 	await expect.poll(() => listbox().element().getAnimations().length).toBe(0);
 };
 
+/** Where a press on the field's box may land: x from the start edge, or from the end if negative. */
+const pressAt = async (x: number) => {
+	const box = document.querySelector<HTMLElement>('.sv-field__box')!;
+	const { width, height } = box.getBoundingClientRect();
+	const position = { x: x < 0 ? width + x : x, y: height / 2 };
+	await page.elementLocator(box).click({ position });
+};
+const icon = createRawSnippet(() => ({ render: () => '<svg width="16" height="16"></svg>' }));
+const clear = createRawSnippet(() => ({ render: () => '<button type="button">Clear</button>' }));
+
 describe('Select', () => {
+	it('opens and closes from anywhere in its box, but not from a button of the app in it', async () => {
+		await render(SelectHarness, { prepend: icon, append: clear });
+		// The start edge, the icon, the text, the arrow and the end edge.
+		for (const x of [3, 20, 90, -20, -3]) {
+			await pressAt(x);
+			await expect.element(combobox()).toHaveAttribute('aria-expanded', 'true');
+			await expect.element(combobox()).toHaveFocus();
+			await pressAt(x);
+			await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+		}
+		await page.getByRole('button', { name: 'Clear' }).click();
+		await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	it('leaves presses on the label, the hint, and a dialog or a field inside it to them', async () => {
+		const inside = createRawSnippet(() => ({
+			render: () =>
+				'<span><dialog open style="position: static">Help</dialog><i class="sv-field__box">kg</i></span>'
+		}));
+		await render(SelectHarness, { append: inside, hint: 'Where to trade' });
+		const texts = ['Help', 'kg', 'Where to trade'].map((text) => page.getByText(text));
+		for (const target of [...texts, page.getByText('Market', { exact: true })]) {
+			await target.click();
+			await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+		}
+	});
+
+	it('stays closed under a press on its edge while disabled or read-only', async () => {
+		const screen = await render(SelectHarness, { disabled: true });
+		await pressAt(-3);
+		await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+		await screen.rerender({ disabled: false, readonly: true });
+		await pressAt(-3);
+		await expect.element(combobox()).toHaveAttribute('aria-expanded', 'false');
+	});
+
 	it('opens a labelled list of options in groups, pointing at the first one', async () => {
 		await render(SelectHarness, {});
 		await combobox().click();

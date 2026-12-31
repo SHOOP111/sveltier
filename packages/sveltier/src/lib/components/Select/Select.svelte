@@ -7,6 +7,7 @@
 	import type { Rule } from '../../core/form/types.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import Field from '../Field/Field.svelte';
+	import { pressesBox } from '../Field/press.js';
 	import Listbox from './Listbox.svelte';
 	import { edge, inGroupOrder, moveBy, typeaheadIndex } from './options.js';
 	import './select.css';
@@ -171,6 +172,13 @@
 		}
 	}
 
+	// The whole box opens and closes the list, the arrow and the edges too.
+	function press(event: MouseEvent) {
+		if (!pressesBox(event, ref)) return;
+		if (open) open = false;
+		else show(start(), event.detail === 0);
+	}
+
 	// Leaving means focus went outside the field, not into it.
 	function leave(event: FocusEvent) {
 		const root = event.currentTarget as HTMLElement;
@@ -199,6 +207,7 @@
 	append={end}
 	class={['sv-select', open && 'sv-select--open', className]}
 	{style}
+	onclick={press}
 	onfocusout={leave}
 >
 	{#snippet children({
@@ -224,7 +233,6 @@
 			aria-required={isRequired || undefined}
 			aria-disabled={isDisabled || undefined}
 			aria-readonly={isReadonly || undefined}
-			onclick={(event) => (open ? (open = false) : show(start(), event.detail === 0))}
 			onkeydown={keydown}
 			{@attach findBox}
 		>

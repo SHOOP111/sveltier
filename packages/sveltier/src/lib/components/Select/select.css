@@ -1,6 +1,12 @@
 @layer sv.tokens, sv.base, sv.components, sv.utilities;
 
 @layer sv.components {
+	/* A hand over a Select's box, which opens the list. A Combobox is typed in: only its arrow. */
+	.sv-select:where(:not(.sv-field--disabled, .sv-field--readonly)) > .sv-field__box,
+	.sv-combobox:where(:not(.sv-field--disabled, .sv-field--readonly)) .sv-select__caret {
+		cursor: pointer;
+	}
+
 	/* The field shows the chosen label on one line, cut short with an ellipsis. */
 	.sv-select__control {
 		display: flex;
@@ -9,16 +15,7 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		cursor: pointer;
 		user-select: none;
-	}
-
-	.sv-field--disabled .sv-select__control {
-		cursor: not-allowed;
-	}
-
-	.sv-field--readonly .sv-select__control {
-		cursor: default;
 	}
 
 	.sv-select__placeholder {
@@ -40,17 +37,6 @@
 
 	.sv-select--open .sv-select__caret {
 		transform: rotate(180deg);
-	}
-
-	/* A Combobox's caret opens and closes the list under the pointer. */
-	.sv-combobox__toggle {
-		display: flex;
-		cursor: pointer;
-	}
-
-	.sv-field--disabled .sv-combobox__toggle,
-	.sv-field--readonly .sv-combobox__toggle {
-		cursor: inherit;
 	}
 
 	/*

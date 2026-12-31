@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { createRawSnippet } from 'svelte';
+import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import NativeSelectHarness from '../../../tests/fixtures/NativeSelectHarness.svelte';
@@ -9,6 +10,28 @@ const element = () => select().element() as HTMLSelectElement;
 const value = () => page.getByTestId('value');
 
 describe('NativeSelect', () => {
+	it('takes a press anywhere in its box, and opens from an icon before it', async () => {
+		const screen = await render(NativeSelectHarness, {});
+		const box = document.querySelector<HTMLElement>('.sv-field__box')!;
+		const { left, right, top, height } = box.getBoundingClientRect();
+		for (const x of [left + 3, right - 20, right - 3]) {
+			expect(document.elementFromPoint(x, top + height / 2)).toBe(element());
+		}
+		const icon = createRawSnippet(() => ({ render: () => '<svg width="16" height="16"></svg>' }));
+		await screen.rerender({ prepend: icon });
+		const showPicker = vi.fn();
+		element().showPicker = showPicker;
+		await page.elementLocator(box).click({ position: { x: 20, y: height / 2 } });
+		expect(showPicker).toHaveBeenCalledOnce();
+		await expect.element(select()).toHaveFocus();
+		// On the select itself the browser opens it.
+		element().dispatchEvent(new MouseEvent('click', { bubbles: true }));
+		expect(showPicker).toHaveBeenCalledOnce();
+		await screen.rerender({ disabled: true });
+		await page.elementLocator(box).click({ position: { x: 20, y: height / 2 } });
+		expect(showPicker).toHaveBeenCalledOnce();
+	});
+
 	it('is a labelled select whose value binds both ways', async () => {
 		const screen = await render(NativeSelectHarness, { value: 'vn' });
 		expect(element().tagName).toBe('SELECT');

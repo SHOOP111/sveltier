@@ -1,15 +1,33 @@
 @layer sv.tokens, sv.base, sv.components, sv.utilities;
 
 @layer sv.components {
+	.sv-native-select {
+		--sv-native-select-pad: calc(var(--sv-size-height) * var(--sv-density) * 0.382);
+	}
+
+	.sv-native-select:where(.sv-variant-text, .sv-variant-plain) {
+		--sv-native-select-pad: 0px;
+	}
+
 	.sv-native-select > .sv-field__box {
 		cursor: pointer;
 	}
 
-	/* Room at the end for the arrow, which the text never runs under. */
+	/*
+	 * The select reaches over the box's padding, so a press at an edge opens it too. Room at the
+	 * end for the arrow, which the text never runs under.
+	 */
 	.sv-native-select .sv-field__control {
-		padding-inline-end: calc(1.272em + var(--sv-space-8));
+		margin-inline: calc(var(--sv-native-select-pad) * -1);
+		padding-inline: var(--sv-native-select-pad)
+			calc(var(--sv-native-select-pad) + 1.272em + var(--sv-space-8));
 		text-overflow: ellipsis;
 		cursor: inherit;
+	}
+
+	.sv-native-select .sv-field__prepend + .sv-field__control {
+		margin-inline-start: 0;
+		padding-inline-start: 0;
 	}
 
 	/* The placeholder reads as one, as in a text field; the list keeps the text colour. */
@@ -29,7 +47,7 @@
 		content: '';
 		position: absolute;
 		inset-block: 0;
-		inset-inline-end: calc(var(--sv-size-height) * var(--sv-density) * 0.382);
+		inset-inline-end: var(--sv-native-select-pad);
 		inline-size: 1.272em;
 		block-size: 1.272em;
 		margin-block: auto;
@@ -37,9 +55,5 @@
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
 			center / contain no-repeat;
 		pointer-events: none;
-	}
-
-	.sv-native-select:where(.sv-variant-text, .sv-variant-plain) > .sv-field__box::before {
-		inset-inline-end: 0;
 	}
 }

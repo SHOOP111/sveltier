@@ -7,6 +7,7 @@
 	import type { Rule } from '../../core/form/types.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import Field from '../Field/Field.svelte';
+	import { pressesBox } from '../Field/press.js';
 	import Listbox from '../Select/Listbox.svelte';
 	import {
 		edge,
@@ -189,7 +190,9 @@
 		field.left();
 	}
 
-	function toggle() {
+	// The whole box opens and closes the list, the arrow and the edges too.
+	function press(event: MouseEvent) {
+		if (!pressesBox(event, ref)) return;
 		if (open) open = false;
 		else show('first', false);
 	}
@@ -222,10 +225,9 @@
 
 {#snippet end()}
 	{@render append?.()}
-	<!-- A pointer convenience: the keyboard opens the list with the arrows. -->
-	<span class="sv-combobox__toggle" aria-hidden="true" onpointerdown={() => !inert && toggle()}>
-		<svg class="sv-select__caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" /></svg>
-	</span>
+	<svg class="sv-select__caret" viewBox="0 0 24 24" aria-hidden="true"
+		><path d="M7 10l5 5 5-5" /></svg
+	>
 {/snippet}
 
 <Field
@@ -240,6 +242,7 @@
 	append={end}
 	class={['sv-combobox', open && 'sv-select--open', className]}
 	{style}
+	onclick={press}
 	onfocusout={leave}
 >
 	{#snippet children(attributes)}
@@ -265,7 +268,6 @@
 			onmousedown={mousedown}
 			onfocus={focus}
 			onmouseup={mouseup}
-			onclick={() => !inert && toggle()}
 			{@attach findBox}
 		/>
 		{#if name}<input type="hidden" {name} disabled={p.disabled} value={value ?? ''} />{/if}
