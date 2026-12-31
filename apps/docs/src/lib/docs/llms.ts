@@ -565,6 +565,13 @@ const SECTIONS: Array<[string, Entry[]]> = [
 	['Primitives', PRIMITIVES]
 ];
 
+/** The components and primitives documented on a page. */
+export const documentedNames = (path: string): string[] =>
+	SECTIONS.flatMap(([, entries]) => entries)
+		.filter((entry) => entry.path === path)
+		// One entry can cover several: "List and ListItem", "Toast (useToast)".
+		.flatMap((entry) => entry.name.split(/, | and | \(|\)/).filter(Boolean));
+
 /** Docs paths that have a Markdown page: one per page, several entries may share it. */
 export const MARKDOWN_PAGES: string[] = [
 	...new Set(SECTIONS.flatMap(([, entries]) => entries.map((entry) => entry.path)))

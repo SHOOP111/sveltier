@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { AppBar, List, ListItem, SegmentedControl, Select, useTheme } from '@sveltier/ui';
 	import Logo from '../brand/Logo.svelte';
+	import Search from './Search.svelte';
 	import { PACKS, THEMES, parseChoice, type Mode, type PackId } from '../site.js';
 
 	/** Pack used while the mode is "system" (explicit choices carry their own pack). */
@@ -59,6 +60,7 @@
 			<ListItem title="GitHub" href="https://github.com/sveltier/sveltier" rel="external" />
 		</List>
 	{/snippet}
+	<Search />
 	{#snippet actions()}
 		<div class="docs-bar__controls">
 			<Select

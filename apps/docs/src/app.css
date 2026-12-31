@@ -334,6 +334,32 @@ a:not([class*='sv-']) {
 	margin-inline-end: auto;
 }
 
+/* The search opens from what looks like a search box, with its keys at the end. */
+.docs-bar .sv-app-bar__content {
+	justify-content: end;
+}
+
+/* Two classes, to come after the button's own border colour: it matches the theme field beside it. */
+.docs-bar .docs-search {
+	--sv-variant-border: var(--sv-color-border-strong);
+
+	inline-size: 13rem;
+	justify-content: start;
+	color: var(--sv-color-text-muted);
+}
+
+.docs-search svg {
+	flex: none;
+	inline-size: 1.272em;
+	block-size: 1.272em;
+}
+
+.docs-search kbd {
+	margin-inline-start: auto;
+	color: var(--sv-color-text-subtle);
+	font: var(--sv-text-xs) / 1 var(--sv-font-data);
+}
+
 .docs-bar__controls {
 	display: flex;
 	align-items: center;
@@ -449,6 +475,24 @@ a:not([class*='sv-']) {
 	}
 	.docs-bar .sv-app-bar__prepend {
 		margin-inline-end: auto;
+	}
+}
+
+/* Where the bar is short of room the search is its icon. */
+@media (max-width: 48rem) {
+	.docs-bar .docs-search {
+		inline-size: auto;
+	}
+	.docs-search kbd {
+		display: none;
+	}
+	.docs-search__label {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 }
 
@@ -619,6 +663,22 @@ a:not([class*='sv-']) {
 	border-collapse: collapse;
 	font-size: var(--sv-text-sm);
 	line-height: var(--sv-leading-snug);
+}
+
+/* The row a search or a link leads to. */
+.docs-api tr {
+	scroll-margin-block-start: var(--sv-space-34);
+}
+
+.docs-api tr[data-found] {
+	background-color: color-mix(in oklch, var(--sv-color-primary) 8%, transparent);
+}
+
+@media (forced-colors: active) {
+	.docs-api tr[data-found] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
 }
 
 .docs-api th {
