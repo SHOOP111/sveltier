@@ -6,7 +6,6 @@
 	import {
 		Button,
 		DefaultsProvider,
-		Icon,
 		SegmentedControl,
 		Tabs,
 		ThemeProvider,
@@ -15,6 +14,7 @@
 	} from '@sveltier/ui';
 	import { onMount } from 'svelte';
 	import { pageHref } from '#lib/docs/href.js';
+	import SwapIcon from '#lib/docs/SwapIcon.svelte';
 	import { PACKS, type Mode, type PackId } from '../site.js';
 	import Dashboard from './apps/Dashboard.svelte';
 	import Inbox from './apps/Inbox.svelte';
@@ -113,7 +113,11 @@
 					Use {name} on this site
 				</Button>
 				<Button size="sm" variant="outlined" color="neutral" onclick={copy}>
-					{#snippet prepend()}<Icon path={copied ? mdiCheck : mdiContentCopy} />{/snippet}
+					{#snippet prepend()}<SwapIcon
+							path={mdiContentCopy}
+							done={mdiCheck}
+							on={copied}
+						/>{/snippet}
 					{copied ? 'Copied' : 'Copy a prompt for your agent'}
 				</Button>
 			</div>
