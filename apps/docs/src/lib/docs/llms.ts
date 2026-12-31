@@ -74,6 +74,7 @@ import { install, setup } from '#lib/snippets/theme.js';
 import type { ApiRow } from './api.js';
 import { NAV } from './nav.js';
 import { pageExamples, type PageExample } from './page-examples.js';
+import { SKILLS_INSTALL, SKILLS_REPO } from './skills.js';
 
 interface Entry {
 	name: string;
@@ -488,6 +489,7 @@ export function llmsIndex(link: (path: string) => string): string {
 		`- [Full reference](${link('llms-full.txt')}): setup, conventions, and every component's props, generated from its types`,
 		`- [DESIGN.md of a theme pack](${link('design/monolith.md')}): how an app on the pack as it ships looks, its colours, type, space, corners and motion, each with its \`--sv-*\` variable, at design/<monolith|heritage|aurora|maison|milano>.md; \`npx sveltier init\` copies the app's one to its DESIGN.md`,
 		`- [Component gallery](${link('examples/gallery/light/brand/default')}): every component in its main states, one page per mode, accent and density at examples/gallery/<light|dark>/<brand|amber>/<compact|default|comfortable>`,
+		`- [Agent skills](${SKILLS_REPO}): five skills to design, review and animate the interface of any Svelte 5 app, with or without Sveltier; \`${SKILLS_INSTALL}\` installs them, and in an app that has Sveltier they use its components and theme packs`,
 		''
 	].join('\n');
 }

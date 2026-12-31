@@ -4,29 +4,14 @@
 	import { resolve } from '$app/paths';
 	import { Button, Icon, ThemeProvider } from '@sveltier/ui';
 	import { pageHref } from '#lib/docs/href.js';
-	import SwapIcon from '#lib/docs/SwapIcon.svelte';
 	import AgentReplay from './AgentReplay.svelte';
+	import CopyCommand from './CopyCommand.svelte';
 	import './hero.css';
 
 	const AGENTS = ['Claude Code', 'Cursor', 'Codex', 'Copilot'];
 
 	const INSTALL = 'pnpm add @sveltier/ui';
 	const ARROW = 'M8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6z';
-	const COPY =
-		'M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z';
-	const CHECK = 'M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z';
-
-	let copied = $state(false);
-
-	async function copy() {
-		try {
-			await navigator.clipboard.writeText(INSTALL);
-			copied = true;
-			setTimeout(() => (copied = false), 1600);
-		} catch {
-			// Clipboard blocked; the command stays selectable.
-		}
-	}
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
@@ -67,18 +52,7 @@
 				>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			</div>
-			<div class="hero__install">
-				<span class="hero__prompt" aria-hidden="true">$</span>
-				<code>{INSTALL}</code>
-				<button
-					type="button"
-					class="hero__copy-button"
-					aria-label={copied ? 'Copied' : 'Copy the install command'}
-					onclick={copy}
-				>
-					<SwapIcon path={COPY} done={CHECK} on={copied} size="xs" />
-				</button>
-			</div>
+			<CopyCommand command={INSTALL} label="Copy the install command" />
 			<p class="hero__agents">
 				<span>Works with</span>
 				{#each AGENTS as agent (agent)}<kbd>{agent}</kbd>{/each}

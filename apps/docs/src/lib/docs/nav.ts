@@ -25,6 +25,7 @@ export const NAV: NavGroup[] = [
 			{ title: 'Fonts', path: 'getting-started/fonts' },
 			{ title: 'Server-side rendering', path: 'getting-started/server-rendering' },
 			{ title: 'AI coding agents', path: 'getting-started/ai-agents' },
+			{ title: 'Agent skills', path: 'getting-started/agent-skills' },
 			{ title: 'Versioning', path: 'getting-started/versioning' },
 			{ title: 'FAQ', path: 'getting-started/faq' }
 		]

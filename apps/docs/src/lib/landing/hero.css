@@ -207,53 +207,6 @@
 	color: var(--sv-color-text);
 }
 
-.hero__install {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--sv-space-8);
-	padding: var(--sv-space-3) var(--sv-space-3) var(--sv-space-3) var(--sv-space-13);
-	border: var(--sv-hairline) solid var(--sv-color-border-soft);
-	border-radius: var(--sv-radius-md);
-	background-color: color-mix(in oklch, var(--sv-color-surface-raised) 85%, transparent);
-	box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06);
-	font: var(--sv-text-sm) / 1 var(--sv-font-data);
-}
-
-.hero__prompt {
-	color: var(--brand-orange);
-	user-select: none;
-}
-
-.hero__copy-button {
-	display: grid;
-	place-items: center;
-	inline-size: 2rem;
-	block-size: 2rem;
-	border: 0;
-	border-radius: calc(var(--sv-radius-md) - 2px);
-	background: none;
-	color: var(--sv-color-text-muted);
-	cursor: pointer;
-	transition:
-		color var(--sv-duration-fast) var(--sv-ease),
-		background-color var(--sv-duration-fast) var(--sv-ease),
-		transform var(--sv-duration-fast) var(--sv-ease);
-}
-
-.hero__copy-button:hover {
-	background-color: color-mix(in oklch, var(--sv-color-text) 8%, transparent);
-	color: var(--sv-color-text);
-}
-
-.hero__copy-button:active {
-	transform: scale(var(--sv-press-scale));
-}
-
-.hero__copy-button:focus-visible {
-	outline: var(--sv-focus-width) solid var(--sv-color-primary);
-	outline-offset: var(--sv-focus-offset);
-}
-
 /* The agents it is written for, as keycaps. */
 .hero__agents {
 	display: flex;

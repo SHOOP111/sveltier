@@ -226,3 +226,36 @@ test('the example tabs stay on a phone and scroll to the last one', async ({ pag
 		.poll(async () => right(await list.getByRole('tab', { name: 'Settings' }).boundingBox()))
 		.toBeLessThanOrEqual(320);
 });
+
+test('the skills for any Svelte app have their command and lead to their page', async ({
+	page
+}) => {
+	await page.goto('/');
+	const skills = page.getByRole('region', { name: 'Teach your agent to design' });
+	await expect(skills.getByText('npx skills add sveltier/skills')).toBeVisible();
+	await expect(skills.getByRole('button', { name: 'Copy the skills command' })).toBeVisible();
+	// The section rises as it comes into view: a click before that would land beside the link.
+	await skills.scrollIntoViewIfNeeded();
+	await expect(skills).toHaveAttribute('data-revealed', '');
+	await skills.getByRole('link', { name: 'See the skills' }).click();
+	await expect(page).toHaveURL(/\/getting-started\/agent-skills$/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Agent skills' })).toBeVisible();
+});
+
+test('every picture of the agent skills loads at the size the page keeps for it', async ({
+	page
+}) => {
+	for (const path of ['/', '/getting-started/agent-skills']) {
+		await page.goto(path);
+		const pictures = page.locator('img[src*="skills/"]');
+		expect(await pictures.count()).toBeGreaterThanOrEqual(5);
+		for (const picture of await pictures.all()) {
+			await picture.scrollIntoViewIfNeeded();
+			await expect
+				.poll(() =>
+					picture.evaluate((node: HTMLImageElement) => node.naturalWidth / node.naturalHeight)
+				)
+				.toBeCloseTo(1120 / 700, 2);
+		}
+	}
+});
