@@ -96,6 +96,14 @@ describe('Popover', () => {
 		await expect.element(trigger()).toHaveFocus();
 	});
 
+	it('shows the focus ring when it takes focus from the keyboard', async () => {
+		await render(PopoverHarness, { fields: false, withActions: false });
+		page.getByRole('button', { name: 'Before' }).element().focus();
+		await userEvent.keyboard('{Tab}{Enter}');
+		await expect.element(popover()).toHaveFocus();
+		expect(getComputedStyle(popover().element()).outlineStyle).toBe('solid');
+	});
+
 	it('takes focus again when opened while it is still closing', async () => {
 		await render(PopoverHarness);
 		await trigger().click();

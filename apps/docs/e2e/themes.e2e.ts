@@ -25,6 +25,8 @@ test('each pack tile paints its own nested theme, type included', async ({ page 
 
 test('applying a pack themes the whole site and is remembered', async ({ page }) => {
 	await page.goto('/theme-packs');
+	// The root theme is applied after mount: before that, a press does nothing.
+	await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'system');
 	await page
 		.getByRole('group', { name: 'Apply Maison' })
 		.getByRole('button', { name: 'Dark' })
@@ -70,6 +72,7 @@ test('token tables report live values', async ({ page }) => {
 test('reduced motion wins over theme durations', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
 	await page.goto('/theme-packs/maison');
+	await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'system');
 	await page.getByRole('button', { name: 'Use Maison light' }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'maison-light');
 	expect(parseFloat(await htmlVar(page, '--sv-duration-slow'))).toBeLessThan(1);

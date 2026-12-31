@@ -115,7 +115,7 @@ export default [
 		// CSS (five variants on one state layer, bevel, spinner): over the first 1.5 KB guess.
 		name: 'Button',
 		code: "export { Button } from '@sveltier/ui';",
-		limit: '2.2 KB',
+		limit: '2.25 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -128,9 +128,10 @@ export default [
 		external: [/\/core\//]
 	},
 	{
+		// Its close button takes a press from the space around it.
 		name: 'Alert',
 		code: "export { Alert } from '@sveltier/ui';",
-		limit: '2.75 KB',
+		limit: '2.8 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -200,10 +201,11 @@ export default [
 		external: [/\/core\//]
 	},
 	{
-		// A tag, a toggle, an action and a link in one, with a close button and its own state layer.
+		// A tag, a toggle, an action and a link in one, with its own state layer and a close button
+		// that takes a press anywhere at its end.
 		name: 'Chip',
 		code: "export { Chip } from '@sveltier/ui';",
-		limit: '3.1 KB',
+		limit: '3.15 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -684,10 +686,11 @@ export default [
 		// a table's rows as blocks and a Select's list across a phone, 1.35 KB; where each column
 		// goes in a block, 0.1 KB; a whole row pressed, 0.5 KB; the slower and loop durations of
 		// the theme, 0.02 KB; a dialog that keeps to the window and scrolls inside it, 0.01 KB; a
-		// Select's list no taller than the room beside its field when the window is short, 0.2 KB.
+		// Select's list no taller than the room beside its field when the window is short, 0.2 KB;
+		// a loading Button in forced colours, 0.05 KB.
 		name: 'typical app (UIProvider, monolith, Button, TextField, Select, Table, Dialog, toasts)',
 		code: "export { UIProvider, Button, TextField, Select, Table, Dialog, useToast } from '@sveltier/ui';\nexport { monolith } from '@sveltier/ui/themes/monolith';",
 		external: [/fallback\.js$/, /\/core\/toast\/ToastOutlet/],
-		limit: '25.72 KB'
+		limit: '25.8 KB'
 	}
 ];

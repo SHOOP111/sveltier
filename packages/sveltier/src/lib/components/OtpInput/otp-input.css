@@ -122,6 +122,8 @@
 		background: transparent;
 		color: transparent;
 		caret-color: transparent;
+		/* Forced colours would paint its text over the boxes. */
+		forced-color-adjust: none;
 		font: inherit;
 		font-size: max(1rem, var(--sv-size-text));
 		appearance: none;

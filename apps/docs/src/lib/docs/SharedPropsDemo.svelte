@@ -30,6 +30,7 @@
 		<SegmentedControl
 			aria-label="Density"
 			size="sm"
+			wrap
 			options={options(DENSITIES)}
 			bind:value={density}
 		/>

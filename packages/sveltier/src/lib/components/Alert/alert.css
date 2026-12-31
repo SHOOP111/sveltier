@@ -65,6 +65,13 @@
 		cursor: pointer;
 	}
 
+	/* A press lands on it from the space around it too, within the alert's padding. */
+	.sv-alert__close::after {
+		content: '';
+		position: absolute;
+		inset: calc(var(--sv-space-8) * var(--sv-density) * -1) calc(var(--sv-space-13) * -1);
+	}
+
 	.sv-alert__close svg {
 		inline-size: 1em;
 		block-size: 1em;

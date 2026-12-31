@@ -18,7 +18,6 @@
 		overscroll-behavior: contain;
 		border: var(--sv-hairline) solid var(--sv-color-border-soft);
 		border-radius: var(--sv-rounded, var(--sv-radius-lg));
-		outline: none;
 		background-color: var(--sv-color-surface);
 		box-shadow: var(--sv-shadow);
 		color: var(--sv-color-text);
